@@ -1,0 +1,52 @@
+import { notFound } from "next/navigation";
+import { MemorizationDetailClient } from "@/components/memorization-detail-client";
+import { MobileShell } from "@/components/mobile-shell";
+import { SwipeNavigator } from "@/components/swipe-navigator";
+import { TranslatedInline } from "@/components/translated-inline";
+import {
+  getKoreanCertRecipeNeighbors,
+  getKoreanCertRecipes,
+  getRecipeBySlug,
+} from "@/lib/korean-cert-data";
+
+export default async function PracticeDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [recipe, neighbors, recipes] = await Promise.all([
+    getRecipeBySlug(slug),
+    getKoreanCertRecipeNeighbors(slug),
+    getKoreanCertRecipes(),
+  ]);
+
+  if (!recipe) {
+    notFound();
+  }
+
+  return (
+    <MobileShell currentPath="/practice" backHref="/practice">
+      <SwipeNavigator
+        prevHref={neighbors.prev ? `/practice/${neighbors.prev.slug}` : null}
+        nextHref={neighbors.next ? `/practice/${neighbors.next.slug}` : null}
+      >
+        <section className="detail-card">
+          <div className="recipe-topline">
+            <div>
+              <h1 className="detail-title">
+                <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
+              </h1>
+              <p className="detail-subtitle">
+                #{String(recipe.officialNumber).padStart(2, "0")} ·{" "}
+                <TranslatedInline ko="빈칸 카드" en="Fill-in Card" />
+              </p>
+            </div>
+          </div>
+
+          <MemorizationDetailClient recipe={recipe} mode="reveal" />
+        </section>
+      </SwipeNavigator>
+    </MobileShell>
+  );
+}

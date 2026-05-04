@@ -1,0 +1,4443 @@
+{
+  "source": "KOREAN_CERT",
+  "generatedAt": "2026-04-30T09:03:12.183Z",
+  "counts": {
+    "recipes": 40,
+    "glasses": 11,
+    "techniques": 6,
+    "garnishes": 14,
+    "ingredients": 54,
+    "tags": 53,
+    "recipeIngredients": 142,
+    "recipeGarnishes": 26,
+    "recipeTags": 200,
+    "recipeSteps": 120
+  },
+  "tables": {
+    "recipes": [
+      {
+        "slug": "pousse-cafe",
+        "source": "KOREAN_CERT",
+        "officialNumber": 1,
+        "sortOrder": 1,
+        "nameKo": "푸스 카페",
+        "nameEn": "Pousse Cafe",
+        "descriptionKo": null,
+        "instructionsKo": "스템드 리큐어 글라스에 재료를 층이 무너지지 않도록 순서대로 조심스럽게 띄운다.\n각 층이 분리되도록 천천히 완성한다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "stemmed-liqueur-glass",
+        "techniqueSlug": "float",
+        "isAlcoholic": true,
+        "notes": "Technique is a best-effort first pass and should be reviewed."
+      },
+      {
+        "slug": "manhattan",
+        "source": "KOREAN_CERT",
+        "officialNumber": 2,
+        "sortOrder": 2,
+        "nameKo": "맨해튼",
+        "nameEn": "Manhattan",
+        "descriptionKo": null,
+        "instructionsKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "stir",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "dry-martini",
+        "source": "KOREAN_CERT",
+        "officialNumber": 3,
+        "sortOrder": 3,
+        "nameKo": "드라이 마티니",
+        "nameEn": "Dry Martini",
+        "descriptionKo": null,
+        "instructionsKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n그린 올리브로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "stir",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "old-fashioned",
+        "source": "KOREAN_CERT",
+        "officialNumber": 4,
+        "sortOrder": 4,
+        "nameKo": "올드 패션드",
+        "nameEn": "Old Fashioned",
+        "descriptionKo": null,
+        "instructionsKo": "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n오렌지와 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "old-fashioned-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "brandy-alexander",
+        "source": "KOREAN_CERT",
+        "officialNumber": 5,
+        "sortOrder": 5,
+        "nameKo": "브랜디 알렉산더",
+        "nameEn": "Brandy Alexander",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n넛맥을 가볍게 뿌려 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "singapore-sling",
+        "source": "KOREAN_CERT",
+        "officialNumber": 6,
+        "sortOrder": 6,
+        "nameKo": "싱가포르 슬링",
+        "nameEn": "Singapore Sling",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n필스너 글라스에 따라 서비스 잔에 따라낸다.\n오렌지와 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "footed-pilsner-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "black-russian",
+        "source": "KOREAN_CERT",
+        "officialNumber": 7,
+        "sortOrder": 7,
+        "nameKo": "블랙 러시안",
+        "nameEn": "Black Russian",
+        "descriptionKo": null,
+        "instructionsKo": "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "old-fashioned-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "margarita",
+        "source": "KOREAN_CERT",
+        "officialNumber": 8,
+        "sortOrder": 8,
+        "nameKo": "마가리타",
+        "nameEn": "Margarita",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n잔 가장자리에 소금 리밍 후 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "rusty-nail",
+        "source": "KOREAN_CERT",
+        "officialNumber": 9,
+        "sortOrder": 9,
+        "nameKo": "러스티 네일",
+        "nameEn": "Rusty Nail",
+        "descriptionKo": null,
+        "instructionsKo": "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "old-fashioned-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "whiskey-sour",
+        "source": "KOREAN_CERT",
+        "officialNumber": 10,
+        "sortOrder": 10,
+        "nameKo": "위스키 사워",
+        "nameEn": "Whiskey Sour",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 기본 재료를 넣고 충분히 셰이크한다.\n사워 글라스에 따라 서비스 잔에 따른 뒤 탄산 또는 보충 재료를 더한다.\n레몬과 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "sour-glass",
+        "techniqueSlug": "shake-build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "new-york",
+        "source": "KOREAN_CERT",
+        "officialNumber": 11,
+        "sortOrder": 11,
+        "nameKo": "뉴욕",
+        "nameEn": "New York",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n레몬 트위스트로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "daiquiri",
+        "source": "KOREAN_CERT",
+        "officialNumber": 12,
+        "sortOrder": 12,
+        "nameKo": "다이키리",
+        "nameEn": "Daiquiri",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "b-52",
+        "source": "KOREAN_CERT",
+        "officialNumber": 13,
+        "sortOrder": 13,
+        "nameKo": "B-52",
+        "nameEn": "B-52",
+        "descriptionKo": null,
+        "instructionsKo": "셰리 글라스에 재료를 층이 무너지지 않도록 순서대로 조심스럽게 띄운다.\n각 층이 분리되도록 천천히 완성한다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "sherry-glass",
+        "techniqueSlug": "float",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "june-bug",
+        "source": "KOREAN_CERT",
+        "officialNumber": 14,
+        "sortOrder": 14,
+        "nameKo": "준 벅",
+        "nameEn": "June Bug",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n콜린스 글라스에 따라 서비스 잔에 따라낸다.\n파인애플과 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "collins-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "bacardi-cocktail",
+        "source": "KOREAN_CERT",
+        "officialNumber": 15,
+        "sortOrder": 15,
+        "nameKo": "바카디 칵테일",
+        "nameEn": "Bacardi Cocktail",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "cuba-libre",
+        "source": "KOREAN_CERT",
+        "officialNumber": 16,
+        "sortOrder": 16,
+        "nameKo": "쿠바 리브레",
+        "nameEn": "Cuba Libre",
+        "descriptionKo": null,
+        "instructionsKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n레몬 웨지로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "highball-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "grasshopper",
+        "source": "KOREAN_CERT",
+        "officialNumber": 17,
+        "sortOrder": 17,
+        "nameKo": "그래스호퍼",
+        "nameEn": "Grasshopper",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n샴페인 소서 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "champagne-glass-saucer",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "seabreeze",
+        "source": "KOREAN_CERT",
+        "officialNumber": 18,
+        "sortOrder": 18,
+        "nameKo": "시브리즈",
+        "nameEn": "Seabreeze",
+        "descriptionKo": null,
+        "instructionsKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n라임 또는 레몬으로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "highball-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "apple-martini",
+        "source": "KOREAN_CERT",
+        "officialNumber": 19,
+        "sortOrder": 19,
+        "nameKo": "애플 마티니",
+        "nameEn": "Apple Martini",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n사과 슬라이스로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "negroni",
+        "source": "KOREAN_CERT",
+        "officialNumber": 20,
+        "sortOrder": 20,
+        "nameKo": "네그로니",
+        "nameEn": "Negroni",
+        "descriptionKo": null,
+        "instructionsKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.\n올드 패션드 글라스에 따라 서비스 잔에 따라낸다.\n레몬 트위스트로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "old-fashioned-glass",
+        "techniqueSlug": "stir",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "long-island-iced-tea",
+        "source": "KOREAN_CERT",
+        "officialNumber": 21,
+        "sortOrder": 21,
+        "nameKo": "롱 아일랜드 아이스 티",
+        "nameEn": "Long Island Iced Tea",
+        "descriptionKo": null,
+        "instructionsKo": "콜린스 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n라임 또는 레몬으로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "collins-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "sidecar",
+        "source": "KOREAN_CERT",
+        "officialNumber": 22,
+        "sortOrder": 22,
+        "nameKo": "사이드카",
+        "nameEn": "Sidecar",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "mai-tai",
+        "source": "KOREAN_CERT",
+        "officialNumber": 23,
+        "sortOrder": 23,
+        "nameKo": "마이 타이",
+        "nameEn": "Mai Tai",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n필스너 글라스에 따라 서비스 잔에 따라낸다.\n파인애플과 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "footed-pilsner-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "pina-colada",
+        "source": "KOREAN_CERT",
+        "officialNumber": 24,
+        "sortOrder": 24,
+        "nameKo": "피나 콜라다",
+        "nameEn": "Pina Colada",
+        "descriptionKo": null,
+        "instructionsKo": "블렌더에 얼음과 재료를 넣고 곱게 블렌드한다.\n필스너 글라스에 따라 서비스 잔에 붓는다.\n파인애플과 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "footed-pilsner-glass",
+        "techniqueSlug": "blend",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "cosmopolitan",
+        "source": "KOREAN_CERT",
+        "officialNumber": 25,
+        "sortOrder": 25,
+        "nameKo": "코스모폴리탄",
+        "nameEn": "Cosmopolitan",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n레몬 또는 라임 트위스트로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "moscow-mule",
+        "source": "KOREAN_CERT",
+        "officialNumber": 26,
+        "sortOrder": 26,
+        "nameKo": "모스코 뮬",
+        "nameEn": "Moscow Mule",
+        "descriptionKo": null,
+        "instructionsKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n라임 또는 레몬으로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "highball-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "apricot-cocktail",
+        "source": "KOREAN_CERT",
+        "officialNumber": 27,
+        "sortOrder": 27,
+        "nameKo": "애프리콧 칵테일",
+        "nameEn": "Apricot Cocktail",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "honeymoon",
+        "source": "KOREAN_CERT",
+        "officialNumber": 28,
+        "sortOrder": 28,
+        "nameKo": "허니문",
+        "nameEn": "Honeymoon",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "blue-hawaiian",
+        "source": "KOREAN_CERT",
+        "officialNumber": 29,
+        "sortOrder": 29,
+        "nameKo": "블루 하와이안",
+        "nameEn": "Blue Hawaiian",
+        "descriptionKo": null,
+        "instructionsKo": "블렌더에 얼음과 재료를 넣고 곱게 블렌드한다.\n필스너 글라스에 따라 서비스 잔에 붓는다.\n파인애플과 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "footed-pilsner-glass",
+        "techniqueSlug": "blend",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "kir",
+        "source": "KOREAN_CERT",
+        "officialNumber": 30,
+        "sortOrder": 30,
+        "nameKo": "키르",
+        "nameEn": "Kir",
+        "descriptionKo": null,
+        "instructionsKo": "화이트 와인 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n레몬 트위스트로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "white-wine-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "tequila-sunrise",
+        "source": "KOREAN_CERT",
+        "officialNumber": 31,
+        "sortOrder": 31,
+        "nameKo": "데킬라 선라이즈",
+        "nameEn": "Tequila Sunrise",
+        "descriptionKo": null,
+        "instructionsKo": "필스너 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "footed-pilsner-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "healing",
+        "source": "KOREAN_CERT",
+        "officialNumber": 32,
+        "sortOrder": 32,
+        "nameKo": "힐링",
+        "nameEn": "Healing",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n레몬 트위스트로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "jindo",
+        "source": "KOREAN_CERT",
+        "officialNumber": 33,
+        "sortOrder": 33,
+        "nameKo": "진도",
+        "nameEn": "Jindo",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "puppy-love",
+        "source": "KOREAN_CERT",
+        "officialNumber": 34,
+        "sortOrder": 34,
+        "nameKo": "퍼피 러브",
+        "nameEn": "Puppy Love",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n사과 슬라이스로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "geumsan",
+        "source": "KOREAN_CERT",
+        "officialNumber": 35,
+        "sortOrder": 35,
+        "nameKo": "금산",
+        "nameEn": "Geumsan",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.\n칵테일 글라스에 따라 서비스 잔에 따라낸다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "cocktail-glass",
+        "techniqueSlug": "shake",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "gochang",
+        "source": "KOREAN_CERT",
+        "officialNumber": 36,
+        "sortOrder": 36,
+        "nameKo": "고창",
+        "nameEn": "Gochang",
+        "descriptionKo": null,
+        "instructionsKo": "플루트 샴페인 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n가니쉬 없이 제공한다.",
+        "imageUrl": null,
+        "glassSlug": "flute-champagne-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "gin-fizz",
+        "source": "KOREAN_CERT",
+        "officialNumber": 37,
+        "sortOrder": 37,
+        "nameKo": "진 피즈",
+        "nameEn": "Gin Fizz",
+        "descriptionKo": null,
+        "instructionsKo": "셰이커에 얼음과 기본 재료를 넣고 충분히 셰이크한다.\n하이볼 글라스에 따라 서비스 잔에 따른 뒤 탄산 또는 보충 재료를 더한다.\n레몬 슬라이스로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "highball-glass",
+        "techniqueSlug": "shake-build",
+        "isAlcoholic": true,
+        "notes": ""
+      },
+      {
+        "slug": "fresh-lemon-squash",
+        "source": "KOREAN_CERT",
+        "officialNumber": 38,
+        "sortOrder": 38,
+        "nameKo": "프레시 레몬 스쿼시",
+        "nameEn": "Fresh Lemon Squash",
+        "descriptionKo": null,
+        "instructionsKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n레몬 슬라이스로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "highball-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": false,
+        "notes": ""
+      },
+      {
+        "slug": "virgin-fruit-punch",
+        "source": "KOREAN_CERT",
+        "officialNumber": 39,
+        "sortOrder": 39,
+        "nameKo": "버진 프루트 펀치",
+        "nameEn": "Virgin Fruit Punch",
+        "descriptionKo": null,
+        "instructionsKo": "필스너 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.\n필요하면 가볍게 저어 맛을 정리한다.\n파인애플과 체리로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "footed-pilsner-glass",
+        "techniqueSlug": "build",
+        "isAlcoholic": false,
+        "notes": ""
+      },
+      {
+        "slug": "boulevardier",
+        "source": "KOREAN_CERT",
+        "officialNumber": 40,
+        "sortOrder": 40,
+        "nameKo": "불바디에",
+        "nameEn": "Boulevardier",
+        "descriptionKo": null,
+        "instructionsKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.\n올드 패션드 글라스에 따라 서비스 잔에 따라낸다.\n오렌지 트위스트로 가니시한다.",
+        "imageUrl": null,
+        "glassSlug": "old-fashioned-glass",
+        "techniqueSlug": "stir",
+        "isAlcoholic": true,
+        "notes": ""
+      }
+    ],
+    "glasses": [
+      {
+        "slug": "stemmed-liqueur-glass",
+        "nameKo": "스템드 리큐어 글라스",
+        "nameEn": "Stemmed Liqueur Glass"
+      },
+      {
+        "slug": "cocktail-glass",
+        "nameKo": "칵테일 글라스",
+        "nameEn": "Cocktail Glass"
+      },
+      {
+        "slug": "old-fashioned-glass",
+        "nameKo": "올드 패션드 글라스",
+        "nameEn": "Old-fashioned Glass"
+      },
+      {
+        "slug": "footed-pilsner-glass",
+        "nameKo": "필스너 글라스",
+        "nameEn": "Footed Pilsner Glass"
+      },
+      {
+        "slug": "sour-glass",
+        "nameKo": "사워 글라스",
+        "nameEn": "Sour Glass"
+      },
+      {
+        "slug": "sherry-glass",
+        "nameKo": "셰리 글라스",
+        "nameEn": "Sherry Glass"
+      },
+      {
+        "slug": "collins-glass",
+        "nameKo": "콜린스 글라스",
+        "nameEn": "Collins Glass"
+      },
+      {
+        "slug": "highball-glass",
+        "nameKo": "하이볼 글라스",
+        "nameEn": "Highball Glass"
+      },
+      {
+        "slug": "champagne-glass-saucer",
+        "nameKo": "샴페인 소서 글라스",
+        "nameEn": "Champagne Glass (Saucer)"
+      },
+      {
+        "slug": "white-wine-glass",
+        "nameKo": "화이트 와인 글라스",
+        "nameEn": "White Wine Glass"
+      },
+      {
+        "slug": "flute-champagne-glass",
+        "nameKo": "플루트 샴페인 글라스",
+        "nameEn": "Flute Champagne Glass"
+      }
+    ],
+    "techniques": [
+      {
+        "slug": "float",
+        "nameKo": "플로트",
+        "nameEn": "Float"
+      },
+      {
+        "slug": "stir",
+        "nameKo": "스터",
+        "nameEn": "Stir"
+      },
+      {
+        "slug": "build",
+        "nameKo": "빌드",
+        "nameEn": "Build"
+      },
+      {
+        "slug": "shake",
+        "nameKo": "셰이크",
+        "nameEn": "Shake"
+      },
+      {
+        "slug": "shake-build",
+        "nameKo": "셰이크/빌드",
+        "nameEn": "Shake/Build"
+      },
+      {
+        "slug": "blend",
+        "nameKo": "블렌드",
+        "nameEn": "Blend"
+      }
+    ],
+    "garnishes": [
+      {
+        "slug": "cherry",
+        "nameKo": "체리",
+        "nameEn": "Cherry"
+      },
+      {
+        "slug": "green-olive",
+        "nameKo": "그린 올리브",
+        "nameEn": "Green Olive"
+      },
+      {
+        "slug": "orange-cherry",
+        "nameKo": "오렌지와 체리",
+        "nameEn": "Orange + Cherry"
+      },
+      {
+        "slug": "nutmeg",
+        "nameKo": "넛맥",
+        "nameEn": "Nutmeg"
+      },
+      {
+        "slug": "salt-rim",
+        "nameKo": "소금 리밍",
+        "nameEn": "Salt Rim"
+      },
+      {
+        "slug": "lemon-cherry",
+        "nameKo": "레몬과 체리",
+        "nameEn": "Lemon + Cherry"
+      },
+      {
+        "slug": "lemon-twist",
+        "nameKo": "레몬 트위스트",
+        "nameEn": "Lemon Twist"
+      },
+      {
+        "slug": "pineapple-cherry",
+        "nameKo": "파인애플과 체리",
+        "nameEn": "Pineapple + Cherry"
+      },
+      {
+        "slug": "lemon-wedge",
+        "nameKo": "레몬 웨지",
+        "nameEn": "Lemon Wedge"
+      },
+      {
+        "slug": "lime-lemon",
+        "nameKo": "라임 또는 레몬",
+        "nameEn": "Lime/Lemon"
+      },
+      {
+        "slug": "apple-slice",
+        "nameKo": "사과 슬라이스",
+        "nameEn": "Apple Slice"
+      },
+      {
+        "slug": "lemon-lime-twist",
+        "nameKo": "레몬 또는 라임 트위스트",
+        "nameEn": "Lemon/Lime Twist"
+      },
+      {
+        "slug": "lemon-slice",
+        "nameKo": "레몬 슬라이스",
+        "nameEn": "Lemon Slice"
+      },
+      {
+        "slug": "orange-twist",
+        "nameKo": "오렌지 트위스트",
+        "nameEn": "Orange Twist"
+      }
+    ],
+    "ingredients": [
+      {
+        "slug": "grenadine",
+        "nameKo": null,
+        "nameEn": "Grenadine",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "creme-de-menthe",
+        "nameKo": null,
+        "nameEn": "Crème de Menthe",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "brandy",
+        "nameKo": null,
+        "nameEn": "Brandy",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "bourbon",
+        "nameKo": null,
+        "nameEn": "Bourbon",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "sweet-vermouth",
+        "nameKo": null,
+        "nameEn": "Sweet Vermouth",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "bitters",
+        "nameKo": null,
+        "nameEn": "Bitters",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "gin",
+        "nameKo": null,
+        "nameEn": "Gin",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "dry-vermouth",
+        "nameKo": null,
+        "nameEn": "Dry Vermouth",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "sugar",
+        "nameKo": null,
+        "nameEn": "Sugar",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "soda",
+        "nameKo": null,
+        "nameEn": "Soda",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "creme-de-cacao",
+        "nameKo": null,
+        "nameEn": "Crème de Cacao",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "milk",
+        "nameKo": null,
+        "nameEn": "Milk",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "lemon",
+        "nameKo": null,
+        "nameEn": "Lemon",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "cherry-brandy",
+        "nameKo": null,
+        "nameEn": "Cherry Brandy",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "vodka",
+        "nameKo": null,
+        "nameEn": "Vodka",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "coffee-liqueur",
+        "nameKo": null,
+        "nameEn": "Coffee Liqueur",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "tequila",
+        "nameKo": null,
+        "nameEn": "Tequila",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "triple-sec",
+        "nameKo": null,
+        "nameEn": "Triple Sec",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "lime",
+        "nameKo": null,
+        "nameEn": "Lime",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "scotch",
+        "nameKo": null,
+        "nameEn": "Scotch",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "drambuie",
+        "nameKo": null,
+        "nameEn": "Drambuie",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "rum",
+        "nameKo": null,
+        "nameEn": "Rum",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "baileys",
+        "nameKo": null,
+        "nameEn": "Baileys",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "grand-marnier",
+        "nameKo": null,
+        "nameEn": "Grand Marnier",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "midori",
+        "nameKo": null,
+        "nameEn": "Midori",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "coconut-rum",
+        "nameKo": null,
+        "nameEn": "Coconut Rum",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "banana-liqueur",
+        "nameKo": null,
+        "nameEn": "Banana Liqueur",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "pineapple",
+        "nameKo": null,
+        "nameEn": "Pineapple",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "sour-mix",
+        "nameKo": null,
+        "nameEn": "Sour Mix",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "cola",
+        "nameKo": null,
+        "nameEn": "Cola",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "cranberry",
+        "nameKo": null,
+        "nameEn": "Cranberry",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "grapefruit",
+        "nameKo": null,
+        "nameEn": "Grapefruit",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "apple-liqueur",
+        "nameKo": null,
+        "nameEn": "Apple Liqueur",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "vermouth",
+        "nameKo": null,
+        "nameEn": "Vermouth",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "campari",
+        "nameKo": null,
+        "nameEn": "Campari",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "sour",
+        "nameKo": null,
+        "nameEn": "Sour",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "orange",
+        "nameKo": null,
+        "nameEn": "Orange",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "pina-mix",
+        "nameKo": null,
+        "nameEn": "Pina Mix",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "ginger-ale",
+        "nameKo": null,
+        "nameEn": "Ginger Ale",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "apricot-brandy",
+        "nameKo": null,
+        "nameEn": "Apricot Brandy",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "apple-brandy",
+        "nameKo": null,
+        "nameEn": "Apple Brandy",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "benedictine",
+        "nameKo": null,
+        "nameEn": "Benedictine",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "blue-curacao",
+        "nameKo": null,
+        "nameEn": "Blue Curacao",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "white-wine",
+        "nameKo": null,
+        "nameEn": "White Wine",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "cassis",
+        "nameKo": null,
+        "nameEn": "Cassis",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "orange-juice",
+        "nameKo": null,
+        "nameEn": "Orange Juice",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "gam-hong-ro",
+        "nameKo": null,
+        "nameEn": "Gam Hong Ro",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "hongju",
+        "nameKo": null,
+        "nameEn": "Hongju",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "grape-juice",
+        "nameKo": null,
+        "nameEn": "Grape Juice",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "raspberry",
+        "nameKo": null,
+        "nameEn": "Raspberry",
+        "category": null,
+        "isAlcoholic": false
+      },
+      {
+        "slug": "soju",
+        "nameKo": null,
+        "nameEn": "Soju",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "insamju",
+        "nameKo": null,
+        "nameEn": "Insamju",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "bokbunja",
+        "nameKo": null,
+        "nameEn": "Bokbunja",
+        "category": null,
+        "isAlcoholic": true
+      },
+      {
+        "slug": "sprite",
+        "nameKo": null,
+        "nameEn": "Sprite",
+        "category": null,
+        "isAlcoholic": false
+      }
+    ],
+    "tags": [
+      {
+        "kind": "label",
+        "slug": "korean-cert",
+        "nameKo": "korean-cert",
+        "nameEn": "korean-cert"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:stemmed-liqueur-glass",
+        "nameKo": "stemmed-liqueur-glass",
+        "nameEn": "stemmed-liqueur-glass"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:none",
+        "nameKo": "none",
+        "nameEn": "none"
+      },
+      {
+        "kind": "technique",
+        "slug": "technique:float",
+        "nameKo": "float",
+        "nameEn": "float"
+      },
+      {
+        "kind": "base",
+        "slug": "base:brandy",
+        "nameKo": "brandy",
+        "nameEn": "brandy"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:cocktail-glass",
+        "nameKo": "cocktail-glass",
+        "nameEn": "cocktail-glass"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:cherry",
+        "nameKo": "cherry",
+        "nameEn": "cherry"
+      },
+      {
+        "kind": "technique",
+        "slug": "technique:stir",
+        "nameKo": "stir",
+        "nameEn": "stir"
+      },
+      {
+        "kind": "base",
+        "slug": "base:bourbon",
+        "nameKo": "bourbon",
+        "nameEn": "bourbon"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:green-olive",
+        "nameKo": "green-olive",
+        "nameEn": "green-olive"
+      },
+      {
+        "kind": "base",
+        "slug": "base:gin",
+        "nameKo": "gin",
+        "nameEn": "gin"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:old-fashioned-glass",
+        "nameKo": "old-fashioned-glass",
+        "nameEn": "old-fashioned-glass"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:orange-cherry",
+        "nameKo": "orange-cherry",
+        "nameEn": "orange-cherry"
+      },
+      {
+        "kind": "technique",
+        "slug": "technique:build",
+        "nameKo": "build",
+        "nameEn": "build"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:nutmeg",
+        "nameKo": "nutmeg",
+        "nameEn": "nutmeg"
+      },
+      {
+        "kind": "technique",
+        "slug": "technique:shake",
+        "nameKo": "shake",
+        "nameEn": "shake"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:footed-pilsner-glass",
+        "nameKo": "footed-pilsner-glass",
+        "nameEn": "footed-pilsner-glass"
+      },
+      {
+        "kind": "base",
+        "slug": "base:vodka",
+        "nameKo": "vodka",
+        "nameEn": "vodka"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:salt-rim",
+        "nameKo": "salt-rim",
+        "nameEn": "salt-rim"
+      },
+      {
+        "kind": "base",
+        "slug": "base:tequila",
+        "nameKo": "tequila",
+        "nameEn": "tequila"
+      },
+      {
+        "kind": "base",
+        "slug": "base:scotch",
+        "nameKo": "scotch",
+        "nameEn": "scotch"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:sour-glass",
+        "nameKo": "sour-glass",
+        "nameEn": "sour-glass"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:lemon-cherry",
+        "nameKo": "lemon-cherry",
+        "nameEn": "lemon-cherry"
+      },
+      {
+        "kind": "technique",
+        "slug": "technique:shake-build",
+        "nameKo": "shake-build",
+        "nameEn": "shake-build"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:lemon-twist",
+        "nameKo": "lemon-twist",
+        "nameEn": "lemon-twist"
+      },
+      {
+        "kind": "base",
+        "slug": "base:rum",
+        "nameKo": "rum",
+        "nameEn": "rum"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:sherry-glass",
+        "nameKo": "sherry-glass",
+        "nameEn": "sherry-glass"
+      },
+      {
+        "kind": "base",
+        "slug": "base:coffee-liqueur",
+        "nameKo": "coffee-liqueur",
+        "nameEn": "coffee-liqueur"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:collins-glass",
+        "nameKo": "collins-glass",
+        "nameEn": "collins-glass"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:pineapple-cherry",
+        "nameKo": "pineapple-cherry",
+        "nameEn": "pineapple-cherry"
+      },
+      {
+        "kind": "base",
+        "slug": "base:coconut-rum",
+        "nameKo": "coconut-rum",
+        "nameEn": "coconut-rum"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:highball-glass",
+        "nameKo": "highball-glass",
+        "nameEn": "highball-glass"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:lemon-wedge",
+        "nameKo": "lemon-wedge",
+        "nameEn": "lemon-wedge"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:champagne-glass-saucer",
+        "nameKo": "champagne-glass-saucer",
+        "nameEn": "champagne-glass-saucer"
+      },
+      {
+        "kind": "base",
+        "slug": "base:creme-de-menthe",
+        "nameKo": "creme-de-menthe",
+        "nameEn": "creme-de-menthe"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:lime-lemon",
+        "nameKo": "lime-lemon",
+        "nameEn": "lime-lemon"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:apple-slice",
+        "nameKo": "apple-slice",
+        "nameEn": "apple-slice"
+      },
+      {
+        "kind": "technique",
+        "slug": "technique:blend",
+        "nameKo": "blend",
+        "nameEn": "blend"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:lemon-lime-twist",
+        "nameKo": "lemon-lime-twist",
+        "nameEn": "lemon-lime-twist"
+      },
+      {
+        "kind": "base",
+        "slug": "base:apricot-brandy",
+        "nameKo": "apricot-brandy",
+        "nameEn": "apricot-brandy"
+      },
+      {
+        "kind": "base",
+        "slug": "base:apple-brandy",
+        "nameKo": "apple-brandy",
+        "nameEn": "apple-brandy"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:white-wine-glass",
+        "nameKo": "white-wine-glass",
+        "nameEn": "white-wine-glass"
+      },
+      {
+        "kind": "base",
+        "slug": "base:white-wine",
+        "nameKo": "white-wine",
+        "nameEn": "white-wine"
+      },
+      {
+        "kind": "base",
+        "slug": "base:gam-hong-ro",
+        "nameKo": "gam-hong-ro",
+        "nameEn": "gam-hong-ro"
+      },
+      {
+        "kind": "base",
+        "slug": "base:hongju",
+        "nameKo": "hongju",
+        "nameEn": "hongju"
+      },
+      {
+        "kind": "base",
+        "slug": "base:soju",
+        "nameKo": "soju",
+        "nameEn": "soju"
+      },
+      {
+        "kind": "base",
+        "slug": "base:insamju",
+        "nameKo": "insamju",
+        "nameEn": "insamju"
+      },
+      {
+        "kind": "glass",
+        "slug": "glass:flute-champagne-glass",
+        "nameKo": "flute-champagne-glass",
+        "nameEn": "flute-champagne-glass"
+      },
+      {
+        "kind": "base",
+        "slug": "base:bokbunja",
+        "nameKo": "bokbunja",
+        "nameEn": "bokbunja"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:lemon-slice",
+        "nameKo": "lemon-slice",
+        "nameEn": "lemon-slice"
+      },
+      {
+        "kind": "base",
+        "slug": "base:lemon",
+        "nameKo": "lemon",
+        "nameEn": "lemon"
+      },
+      {
+        "kind": "base",
+        "slug": "base:orange",
+        "nameKo": "orange",
+        "nameEn": "orange"
+      },
+      {
+        "kind": "garnish",
+        "slug": "garnish:orange-twist",
+        "nameKo": "orange-twist",
+        "nameEn": "orange-twist"
+      }
+    ],
+    "recipeIngredients": [
+      {
+        "recipeSlug": "pousse-cafe",
+        "ingredientSlug": "grenadine",
+        "orderIndex": 1,
+        "amountText": "1/3",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "ingredientSlug": "creme-de-menthe",
+        "orderIndex": 2,
+        "amountText": "1/3",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "ingredientSlug": "brandy",
+        "orderIndex": 3,
+        "amountText": "1/3",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "manhattan",
+        "ingredientSlug": "bourbon",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "manhattan",
+        "ingredientSlug": "sweet-vermouth",
+        "orderIndex": 2,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "manhattan",
+        "ingredientSlug": "bitters",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "dash",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "ingredientSlug": "gin",
+        "orderIndex": 1,
+        "amountText": "2",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "ingredientSlug": "dry-vermouth",
+        "orderIndex": 2,
+        "amountText": "1/3",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "ingredientSlug": "bourbon",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "ingredientSlug": "sugar",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "ingredientSlug": "bitters",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "dash",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "ingredientSlug": "soda",
+        "orderIndex": 4,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "ingredientSlug": "brandy",
+        "orderIndex": 1,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "ingredientSlug": "creme-de-cacao",
+        "orderIndex": 2,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "ingredientSlug": "milk",
+        "orderIndex": 3,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "ingredientSlug": "gin",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "ingredientSlug": "lemon",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "ingredientSlug": "sugar",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "ingredientSlug": "soda",
+        "orderIndex": 4,
+        "amountText": "fill",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "ingredientSlug": "cherry-brandy",
+        "orderIndex": 5,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "black-russian",
+        "ingredientSlug": "vodka",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "black-russian",
+        "ingredientSlug": "coffee-liqueur",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "margarita",
+        "ingredientSlug": "tequila",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "margarita",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "margarita",
+        "ingredientSlug": "lime",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "ingredientSlug": "scotch",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "ingredientSlug": "drambuie",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "ingredientSlug": "bourbon",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "ingredientSlug": "lemon",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "ingredientSlug": "sugar",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "ingredientSlug": "soda",
+        "orderIndex": 4,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "new-york",
+        "ingredientSlug": "bourbon",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "new-york",
+        "ingredientSlug": "lime",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "new-york",
+        "ingredientSlug": "sugar",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "new-york",
+        "ingredientSlug": "grenadine",
+        "orderIndex": 4,
+        "amountText": "0.5",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "ingredientSlug": "rum",
+        "orderIndex": 1,
+        "amountText": "1.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "ingredientSlug": "lime",
+        "orderIndex": 2,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "ingredientSlug": "sugar",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "b-52",
+        "ingredientSlug": "coffee-liqueur",
+        "orderIndex": 1,
+        "amountText": "1/3",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "b-52",
+        "ingredientSlug": "baileys",
+        "orderIndex": 2,
+        "amountText": "1/3",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "b-52",
+        "ingredientSlug": "grand-marnier",
+        "orderIndex": 3,
+        "amountText": "1/3",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "june-bug",
+        "ingredientSlug": "midori",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "june-bug",
+        "ingredientSlug": "coconut-rum",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "june-bug",
+        "ingredientSlug": "banana-liqueur",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "june-bug",
+        "ingredientSlug": "pineapple",
+        "orderIndex": 4,
+        "amountText": "2",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "june-bug",
+        "ingredientSlug": "sour-mix",
+        "orderIndex": 5,
+        "amountText": "2",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "ingredientSlug": "rum",
+        "orderIndex": 1,
+        "amountText": "1.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "ingredientSlug": "lime",
+        "orderIndex": 2,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "ingredientSlug": "grenadine",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "ingredientSlug": "rum",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "ingredientSlug": "lime",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "ingredientSlug": "cola",
+        "orderIndex": 3,
+        "amountText": "fill",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "ingredientSlug": "creme-de-menthe",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "ingredientSlug": "creme-de-cacao",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "ingredientSlug": "milk",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "ingredientSlug": "vodka",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "ingredientSlug": "cranberry",
+        "orderIndex": 2,
+        "amountText": "3",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "ingredientSlug": "grapefruit",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "ingredientSlug": "vodka",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "ingredientSlug": "apple-liqueur",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "ingredientSlug": "lime",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "negroni",
+        "ingredientSlug": "gin",
+        "orderIndex": 1,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "negroni",
+        "ingredientSlug": "vermouth",
+        "orderIndex": 2,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "negroni",
+        "ingredientSlug": "campari",
+        "orderIndex": 3,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "ingredientSlug": "gin",
+        "orderIndex": 1,
+        "amountText": "0.5",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "ingredientSlug": "vodka",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "ingredientSlug": "rum",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "ingredientSlug": "tequila",
+        "orderIndex": 4,
+        "amountText": "0.5",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 5,
+        "amountText": "0.5",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "ingredientSlug": "sour",
+        "orderIndex": 6,
+        "amountText": "1.5",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "ingredientSlug": "cola",
+        "orderIndex": 7,
+        "amountText": "top",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "sidecar",
+        "ingredientSlug": "brandy",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "sidecar",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "sidecar",
+        "ingredientSlug": "lemon",
+        "orderIndex": 3,
+        "amountText": "0.25",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "ingredientSlug": "rum",
+        "orderIndex": 1,
+        "amountText": "1.25",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 2,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "ingredientSlug": "lime",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "ingredientSlug": "pineapple",
+        "orderIndex": 4,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "ingredientSlug": "orange",
+        "orderIndex": 5,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "ingredientSlug": "grenadine",
+        "orderIndex": 6,
+        "amountText": "0.25",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "ingredientSlug": "rum",
+        "orderIndex": 1,
+        "amountText": "1.25",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "ingredientSlug": "pina-mix",
+        "orderIndex": 2,
+        "amountText": "2",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "ingredientSlug": "pineapple",
+        "orderIndex": 3,
+        "amountText": "2",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "ingredientSlug": "vodka",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "ingredientSlug": "lime",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "ingredientSlug": "cranberry",
+        "orderIndex": 4,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "ingredientSlug": "vodka",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "ingredientSlug": "lime",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "ingredientSlug": "ginger-ale",
+        "orderIndex": 3,
+        "amountText": "fill",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "ingredientSlug": "apricot-brandy",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "ingredientSlug": "gin",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "ingredientSlug": "lemon",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "ingredientSlug": "orange",
+        "orderIndex": 4,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "ingredientSlug": "apple-brandy",
+        "orderIndex": 1,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "ingredientSlug": "benedictine",
+        "orderIndex": 2,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 3,
+        "amountText": "0.25",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "ingredientSlug": "lemon",
+        "orderIndex": 4,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "ingredientSlug": "rum",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "ingredientSlug": "blue-curacao",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "ingredientSlug": "coconut-rum",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "ingredientSlug": "pineapple",
+        "orderIndex": 4,
+        "amountText": "2.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "kir",
+        "ingredientSlug": "white-wine",
+        "orderIndex": 1,
+        "amountText": "3",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "kir",
+        "ingredientSlug": "cassis",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "ingredientSlug": "tequila",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "ingredientSlug": "orange-juice",
+        "orderIndex": 2,
+        "amountText": "fill",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "ingredientSlug": "grenadine",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "healing",
+        "ingredientSlug": "gam-hong-ro",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "healing",
+        "ingredientSlug": "benedictine",
+        "orderIndex": 2,
+        "amountText": "0.33",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "healing",
+        "ingredientSlug": "cassis",
+        "orderIndex": 3,
+        "amountText": "0.33",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "healing",
+        "ingredientSlug": "sour",
+        "orderIndex": 4,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "jindo",
+        "ingredientSlug": "hongju",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "jindo",
+        "ingredientSlug": "creme-de-menthe",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "jindo",
+        "ingredientSlug": "grape-juice",
+        "orderIndex": 3,
+        "amountText": "0.75",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "jindo",
+        "ingredientSlug": "raspberry",
+        "orderIndex": 4,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "ingredientSlug": "soju",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 2,
+        "amountText": "0.33",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "ingredientSlug": "apple-liqueur",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "ingredientSlug": "lime",
+        "orderIndex": 4,
+        "amountText": "0.33",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "geumsan",
+        "ingredientSlug": "insamju",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "geumsan",
+        "ingredientSlug": "coffee-liqueur",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "geumsan",
+        "ingredientSlug": "apple-liqueur",
+        "orderIndex": 3,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "geumsan",
+        "ingredientSlug": "lime",
+        "orderIndex": 4,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "gochang",
+        "ingredientSlug": "bokbunja",
+        "orderIndex": 1,
+        "amountText": "2",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "gochang",
+        "ingredientSlug": "triple-sec",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "gochang",
+        "ingredientSlug": "sprite",
+        "orderIndex": 3,
+        "amountText": "2",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "ingredientSlug": "gin",
+        "orderIndex": 1,
+        "amountText": "1.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "ingredientSlug": "lemon",
+        "orderIndex": 2,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "ingredientSlug": "sugar",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "ingredientSlug": "soda",
+        "orderIndex": 4,
+        "amountText": "fill",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "ingredientSlug": "lemon",
+        "orderIndex": 1,
+        "amountText": "1/2",
+        "unit": "ea",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "ingredientSlug": "sugar",
+        "orderIndex": 2,
+        "amountText": "2",
+        "unit": "tsp",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "ingredientSlug": "soda",
+        "orderIndex": 3,
+        "amountText": "fill",
+        "unit": null,
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "ingredientSlug": "orange",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "ingredientSlug": "pineapple",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "ingredientSlug": "cranberry",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "ingredientSlug": "grapefruit",
+        "orderIndex": 4,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "ingredientSlug": "lemon",
+        "orderIndex": 5,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "ingredientSlug": "grenadine",
+        "orderIndex": 6,
+        "amountText": "0.5",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "ingredientSlug": "bourbon",
+        "orderIndex": 1,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "ingredientSlug": "vermouth",
+        "orderIndex": 2,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "ingredientSlug": "campari",
+        "orderIndex": 3,
+        "amountText": "1",
+        "unit": "oz",
+        "note": null,
+        "isOptional": false
+      }
+    ],
+    "recipeGarnishes": [
+      {
+        "recipeSlug": "manhattan",
+        "garnishSlug": "cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "garnishSlug": "green-olive",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "garnishSlug": "orange-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "garnishSlug": "nutmeg",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "garnishSlug": "orange-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "margarita",
+        "garnishSlug": "salt-rim",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "garnishSlug": "lemon-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "new-york",
+        "garnishSlug": "lemon-twist",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "june-bug",
+        "garnishSlug": "pineapple-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "garnishSlug": "lemon-wedge",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "garnishSlug": "lime-lemon",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "garnishSlug": "apple-slice",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "negroni",
+        "garnishSlug": "lemon-twist",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "garnishSlug": "lime-lemon",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "garnishSlug": "pineapple-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "garnishSlug": "pineapple-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "garnishSlug": "lemon-lime-twist",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "garnishSlug": "lime-lemon",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "garnishSlug": "pineapple-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "kir",
+        "garnishSlug": "lemon-twist",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "healing",
+        "garnishSlug": "lemon-twist",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "garnishSlug": "apple-slice",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "garnishSlug": "lemon-slice",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "garnishSlug": "lemon-slice",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "garnishSlug": "pineapple-cherry",
+        "orderIndex": 1,
+        "note": null
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "garnishSlug": "orange-twist",
+        "orderIndex": 1,
+        "note": null
+      }
+    ],
+    "recipeTags": [
+      {
+        "recipeSlug": "pousse-cafe",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "tagSlug": "glass:stemmed-liqueur-glass"
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "tagSlug": "technique:float"
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "tagSlug": "base:brandy"
+      },
+      {
+        "recipeSlug": "manhattan",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "manhattan",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "manhattan",
+        "tagSlug": "garnish:cherry"
+      },
+      {
+        "recipeSlug": "manhattan",
+        "tagSlug": "technique:stir"
+      },
+      {
+        "recipeSlug": "manhattan",
+        "tagSlug": "base:bourbon"
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "tagSlug": "garnish:green-olive"
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "tagSlug": "technique:stir"
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "tagSlug": "base:gin"
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "tagSlug": "glass:old-fashioned-glass"
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "tagSlug": "garnish:orange-cherry"
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "tagSlug": "base:bourbon"
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "tagSlug": "garnish:nutmeg"
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "tagSlug": "base:brandy"
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "tagSlug": "glass:footed-pilsner-glass"
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "tagSlug": "garnish:orange-cherry"
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "tagSlug": "base:gin"
+      },
+      {
+        "recipeSlug": "black-russian",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "black-russian",
+        "tagSlug": "glass:old-fashioned-glass"
+      },
+      {
+        "recipeSlug": "black-russian",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "black-russian",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "black-russian",
+        "tagSlug": "base:vodka"
+      },
+      {
+        "recipeSlug": "margarita",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "margarita",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "margarita",
+        "tagSlug": "garnish:salt-rim"
+      },
+      {
+        "recipeSlug": "margarita",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "margarita",
+        "tagSlug": "base:tequila"
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "tagSlug": "glass:old-fashioned-glass"
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "tagSlug": "base:scotch"
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "tagSlug": "glass:sour-glass"
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "tagSlug": "garnish:lemon-cherry"
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "tagSlug": "technique:shake-build"
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "tagSlug": "base:bourbon"
+      },
+      {
+        "recipeSlug": "new-york",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "new-york",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "new-york",
+        "tagSlug": "garnish:lemon-twist"
+      },
+      {
+        "recipeSlug": "new-york",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "new-york",
+        "tagSlug": "base:bourbon"
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "tagSlug": "base:rum"
+      },
+      {
+        "recipeSlug": "b-52",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "b-52",
+        "tagSlug": "glass:sherry-glass"
+      },
+      {
+        "recipeSlug": "b-52",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "b-52",
+        "tagSlug": "technique:float"
+      },
+      {
+        "recipeSlug": "b-52",
+        "tagSlug": "base:coffee-liqueur"
+      },
+      {
+        "recipeSlug": "june-bug",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "june-bug",
+        "tagSlug": "glass:collins-glass"
+      },
+      {
+        "recipeSlug": "june-bug",
+        "tagSlug": "garnish:pineapple-cherry"
+      },
+      {
+        "recipeSlug": "june-bug",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "june-bug",
+        "tagSlug": "base:coconut-rum"
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "tagSlug": "base:rum"
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "tagSlug": "glass:highball-glass"
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "tagSlug": "garnish:lemon-wedge"
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "tagSlug": "base:rum"
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "tagSlug": "glass:champagne-glass-saucer"
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "tagSlug": "base:creme-de-menthe"
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "tagSlug": "glass:highball-glass"
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "tagSlug": "garnish:lime-lemon"
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "tagSlug": "base:vodka"
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "tagSlug": "garnish:apple-slice"
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "tagSlug": "base:vodka"
+      },
+      {
+        "recipeSlug": "negroni",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "negroni",
+        "tagSlug": "glass:old-fashioned-glass"
+      },
+      {
+        "recipeSlug": "negroni",
+        "tagSlug": "garnish:lemon-twist"
+      },
+      {
+        "recipeSlug": "negroni",
+        "tagSlug": "technique:stir"
+      },
+      {
+        "recipeSlug": "negroni",
+        "tagSlug": "base:gin"
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "tagSlug": "glass:collins-glass"
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "tagSlug": "garnish:lime-lemon"
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "tagSlug": "base:gin"
+      },
+      {
+        "recipeSlug": "sidecar",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "sidecar",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "sidecar",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "sidecar",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "sidecar",
+        "tagSlug": "base:brandy"
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "tagSlug": "glass:footed-pilsner-glass"
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "tagSlug": "garnish:pineapple-cherry"
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "tagSlug": "base:rum"
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "tagSlug": "glass:footed-pilsner-glass"
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "tagSlug": "garnish:pineapple-cherry"
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "tagSlug": "technique:blend"
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "tagSlug": "base:rum"
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "tagSlug": "garnish:lemon-lime-twist"
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "tagSlug": "base:vodka"
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "tagSlug": "glass:highball-glass"
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "tagSlug": "garnish:lime-lemon"
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "tagSlug": "base:vodka"
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "tagSlug": "base:apricot-brandy"
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "tagSlug": "base:apple-brandy"
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "tagSlug": "glass:footed-pilsner-glass"
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "tagSlug": "garnish:pineapple-cherry"
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "tagSlug": "technique:blend"
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "tagSlug": "base:rum"
+      },
+      {
+        "recipeSlug": "kir",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "kir",
+        "tagSlug": "glass:white-wine-glass"
+      },
+      {
+        "recipeSlug": "kir",
+        "tagSlug": "garnish:lemon-twist"
+      },
+      {
+        "recipeSlug": "kir",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "kir",
+        "tagSlug": "base:white-wine"
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "tagSlug": "glass:footed-pilsner-glass"
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "tagSlug": "base:tequila"
+      },
+      {
+        "recipeSlug": "healing",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "healing",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "healing",
+        "tagSlug": "garnish:lemon-twist"
+      },
+      {
+        "recipeSlug": "healing",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "healing",
+        "tagSlug": "base:gam-hong-ro"
+      },
+      {
+        "recipeSlug": "jindo",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "jindo",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "jindo",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "jindo",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "jindo",
+        "tagSlug": "base:hongju"
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "tagSlug": "garnish:apple-slice"
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "tagSlug": "base:soju"
+      },
+      {
+        "recipeSlug": "geumsan",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "geumsan",
+        "tagSlug": "glass:cocktail-glass"
+      },
+      {
+        "recipeSlug": "geumsan",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "geumsan",
+        "tagSlug": "technique:shake"
+      },
+      {
+        "recipeSlug": "geumsan",
+        "tagSlug": "base:insamju"
+      },
+      {
+        "recipeSlug": "gochang",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "gochang",
+        "tagSlug": "glass:flute-champagne-glass"
+      },
+      {
+        "recipeSlug": "gochang",
+        "tagSlug": "garnish:none"
+      },
+      {
+        "recipeSlug": "gochang",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "gochang",
+        "tagSlug": "base:bokbunja"
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "tagSlug": "glass:highball-glass"
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "tagSlug": "garnish:lemon-slice"
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "tagSlug": "technique:shake-build"
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "tagSlug": "base:gin"
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "tagSlug": "glass:highball-glass"
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "tagSlug": "garnish:lemon-slice"
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "tagSlug": "base:lemon"
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "tagSlug": "glass:footed-pilsner-glass"
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "tagSlug": "garnish:pineapple-cherry"
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "tagSlug": "technique:build"
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "tagSlug": "base:orange"
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "tagSlug": "korean-cert"
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "tagSlug": "glass:old-fashioned-glass"
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "tagSlug": "garnish:orange-twist"
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "tagSlug": "technique:stir"
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "tagSlug": "base:bourbon"
+      }
+    ],
+    "recipeSteps": [
+      {
+        "recipeSlug": "pousse-cafe",
+        "stepNumber": 1,
+        "textKo": "스템드 리큐어 글라스에 재료를 층이 무너지지 않도록 순서대로 조심스럽게 띄운다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "stepNumber": 2,
+        "textKo": "각 층이 분리되도록 천천히 완성한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "pousse-cafe",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "manhattan",
+        "stepNumber": 1,
+        "textKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "manhattan",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "manhattan",
+        "stepNumber": 3,
+        "textKo": "체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "stepNumber": 1,
+        "textKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "dry-martini",
+        "stepNumber": 3,
+        "textKo": "그린 올리브로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "stepNumber": 1,
+        "textKo": "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "old-fashioned",
+        "stepNumber": 3,
+        "textKo": "오렌지와 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "brandy-alexander",
+        "stepNumber": 3,
+        "textKo": "넛맥을 가볍게 뿌려 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "stepNumber": 2,
+        "textKo": "필스너 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "singapore-sling",
+        "stepNumber": 3,
+        "textKo": "오렌지와 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "black-russian",
+        "stepNumber": 1,
+        "textKo": "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "black-russian",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "black-russian",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "margarita",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "margarita",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "margarita",
+        "stepNumber": 3,
+        "textKo": "잔 가장자리에 소금 리밍 후 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "stepNumber": 1,
+        "textKo": "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "rusty-nail",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 기본 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "stepNumber": 2,
+        "textKo": "사워 글라스에 따라 서비스 잔에 따른 뒤 탄산 또는 보충 재료를 더한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "whiskey-sour",
+        "stepNumber": 3,
+        "textKo": "레몬과 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "new-york",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "new-york",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "new-york",
+        "stepNumber": 3,
+        "textKo": "레몬 트위스트로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "daiquiri",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "b-52",
+        "stepNumber": 1,
+        "textKo": "셰리 글라스에 재료를 층이 무너지지 않도록 순서대로 조심스럽게 띄운다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "b-52",
+        "stepNumber": 2,
+        "textKo": "각 층이 분리되도록 천천히 완성한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "b-52",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "june-bug",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "june-bug",
+        "stepNumber": 2,
+        "textKo": "콜린스 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "june-bug",
+        "stepNumber": 3,
+        "textKo": "파인애플과 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "bacardi-cocktail",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "stepNumber": 1,
+        "textKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "cuba-libre",
+        "stepNumber": 3,
+        "textKo": "레몬 웨지로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "stepNumber": 2,
+        "textKo": "샴페인 소서 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "grasshopper",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "stepNumber": 1,
+        "textKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "seabreeze",
+        "stepNumber": 3,
+        "textKo": "라임 또는 레몬으로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "apple-martini",
+        "stepNumber": 3,
+        "textKo": "사과 슬라이스로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "negroni",
+        "stepNumber": 1,
+        "textKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "negroni",
+        "stepNumber": 2,
+        "textKo": "올드 패션드 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "negroni",
+        "stepNumber": 3,
+        "textKo": "레몬 트위스트로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "stepNumber": 1,
+        "textKo": "콜린스 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "long-island-iced-tea",
+        "stepNumber": 3,
+        "textKo": "라임 또는 레몬으로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "sidecar",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "sidecar",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "sidecar",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "stepNumber": 2,
+        "textKo": "필스너 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "mai-tai",
+        "stepNumber": 3,
+        "textKo": "파인애플과 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "stepNumber": 1,
+        "textKo": "블렌더에 얼음과 재료를 넣고 곱게 블렌드한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "stepNumber": 2,
+        "textKo": "필스너 글라스에 따라 서비스 잔에 붓는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "pina-colada",
+        "stepNumber": 3,
+        "textKo": "파인애플과 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "cosmopolitan",
+        "stepNumber": 3,
+        "textKo": "레몬 또는 라임 트위스트로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "stepNumber": 1,
+        "textKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "moscow-mule",
+        "stepNumber": 3,
+        "textKo": "라임 또는 레몬으로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "apricot-cocktail",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "honeymoon",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "stepNumber": 1,
+        "textKo": "블렌더에 얼음과 재료를 넣고 곱게 블렌드한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "stepNumber": 2,
+        "textKo": "필스너 글라스에 따라 서비스 잔에 붓는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "blue-hawaiian",
+        "stepNumber": 3,
+        "textKo": "파인애플과 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "kir",
+        "stepNumber": 1,
+        "textKo": "화이트 와인 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "kir",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "kir",
+        "stepNumber": 3,
+        "textKo": "레몬 트위스트로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "stepNumber": 1,
+        "textKo": "필스너 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "tequila-sunrise",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "healing",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "healing",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "healing",
+        "stepNumber": 3,
+        "textKo": "레몬 트위스트로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "jindo",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "jindo",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "jindo",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "puppy-love",
+        "stepNumber": 3,
+        "textKo": "사과 슬라이스로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "geumsan",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "geumsan",
+        "stepNumber": 2,
+        "textKo": "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "geumsan",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "gochang",
+        "stepNumber": 1,
+        "textKo": "플루트 샴페인 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "gochang",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "gochang",
+        "stepNumber": 3,
+        "textKo": "가니쉬 없이 제공한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "stepNumber": 1,
+        "textKo": "셰이커에 얼음과 기본 재료를 넣고 충분히 셰이크한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "stepNumber": 2,
+        "textKo": "하이볼 글라스에 따라 서비스 잔에 따른 뒤 탄산 또는 보충 재료를 더한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "gin-fizz",
+        "stepNumber": 3,
+        "textKo": "레몬 슬라이스로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "stepNumber": 1,
+        "textKo": "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "fresh-lemon-squash",
+        "stepNumber": 3,
+        "textKo": "레몬 슬라이스로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "stepNumber": 1,
+        "textKo": "필스너 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "stepNumber": 2,
+        "textKo": "필요하면 가볍게 저어 맛을 정리한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "virgin-fruit-punch",
+        "stepNumber": 3,
+        "textKo": "파인애플과 체리로 가니시한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "stepNumber": 1,
+        "textKo": "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "stepNumber": 2,
+        "textKo": "올드 패션드 글라스에 따라 서비스 잔에 따라낸다.",
+        "textEn": null
+      },
+      {
+        "recipeSlug": "boulevardier",
+        "stepNumber": 3,
+        "textKo": "오렌지 트위스트로 가니시한다.",
+        "textEn": null
+      }
+    ]
+  }
+}

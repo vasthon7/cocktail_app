@@ -1,0 +1,280 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String             @id @default(cuid())
+  displayName      String?
+  preferredLocale   String             @default("ko")
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  inventoryItems    UserInventoryItem[]
+  favorites         FavoriteRecipe[]
+  notes             RecipeNote[]
+  studySessions     StudySession[]
+}
+
+model Recipe {
+  id               String           @id @default(cuid())
+  source           String
+  sourceRef        String?
+  slug             String           @unique
+  officialNumber   Int?
+  sortOrder        Int?
+  nameKo           String
+  nameEn           String?
+  descriptionKo    String?
+  descriptionEn    String?
+  instructionsKo   String?
+  instructionsEn   String?
+  imageUrl         String?
+  isAlcoholic      Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  glassId          String?
+  glass            Glass?           @relation(fields: [glassId], references: [id], onDelete: SetNull)
+  techniqueId      String?
+  technique        Technique?       @relation(fields: [techniqueId], references: [id], onDelete: SetNull)
+
+  ingredients      RecipeIngredient[]
+  steps            RecipeStep[]
+  garnishes        RecipeGarnish[]
+  tags             RecipeTag[]
+  notes            RecipeNote[]
+  favorites        FavoriteRecipe[]
+  studyQuestions   StudyQuestion[]
+}
+
+model RecipeIngredient {
+  id               String   @id @default(cuid())
+  recipeId         String
+  ingredientId     String
+  orderIndex       Int      @default(0)
+  amountText       String?
+  unit             String?
+  note             String?
+  isOptional       Boolean  @default(false)
+
+  recipe           Recipe    @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient       Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+
+  @@index([recipeId])
+  @@index([ingredientId])
+  @@unique([recipeId, ingredientId, orderIndex])
+}
+
+model RecipeStep {
+  id               String   @id @default(cuid())
+  recipeId         String
+  stepNumber       Int
+  textKo           String
+  textEn           String?
+
+  recipe           Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId])
+  @@unique([recipeId, stepNumber])
+}
+
+model RecipeGarnish {
+  id               String   @id @default(cuid())
+  recipeId         String
+  garnishId        String
+  orderIndex       Int      @default(0)
+  note             String?
+
+  recipe           Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  garnish          Garnish  @relation(fields: [garnishId], references: [id], onDelete: Restrict)
+
+  @@index([recipeId])
+  @@index([garnishId])
+  @@unique([recipeId, garnishId, orderIndex])
+}
+
+model RecipeTag {
+  id               String   @id @default(cuid())
+  recipeId         String
+  tagId            String
+
+  recipe           Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  tag              Tag      @relation(fields: [tagId], references: [id], onDelete: Restrict)
+
+  @@index([recipeId])
+  @@index([tagId])
+  @@unique([recipeId, tagId])
+}
+
+model Ingredient {
+  id               String             @id @default(cuid())
+  slug             String             @unique
+  nameKo           String?
+  nameEn           String?
+  aliases          String?
+  category         String?
+  abv              Float?
+  isAlcoholic      Boolean            @default(false)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  recipeIngredients RecipeIngredient[]
+  inventoryItems    UserInventoryItem[]
+}
+
+model Glass {
+  id               String    @id @default(cuid())
+  slug             String    @unique
+  nameKo           String
+  nameEn           String?
+  aliases          String?
+  sortOrder        Int?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  recipes          Recipe[]
+}
+
+model Technique {
+  id               String    @id @default(cuid())
+  slug             String    @unique
+  nameKo           String
+  nameEn           String?
+  aliases          String?
+  sortOrder        Int?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  recipes          Recipe[]
+}
+
+model Garnish {
+  id               String    @id @default(cuid())
+  slug             String    @unique
+  nameKo           String
+  nameEn           String?
+  aliases          String?
+  sortOrder        Int?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  recipes          RecipeGarnish[]
+}
+
+model Tag {
+  id               String    @id @default(cuid())
+  kind             String
+  slug             String    @unique
+  nameKo           String
+  nameEn           String?
+  aliases          String?
+  sortOrder        Int?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  recipes          RecipeTag[]
+
+  @@index([kind])
+}
+
+model UserInventoryItem {
+  id               String   @id @default(cuid())
+  userId           String
+  ingredientId     String
+  isOwned          Boolean  @default(true)
+  quantityText     String?
+  note             String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ingredient       Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([ingredientId])
+  @@unique([userId, ingredientId])
+}
+
+model FavoriteRecipe {
+  id               String   @id @default(cuid())
+  userId           String
+  recipeId         String
+  createdAt        DateTime @default(now())
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe           Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([recipeId])
+  @@unique([userId, recipeId])
+}
+
+model RecipeNote {
+  id               String   @id @default(cuid())
+  userId           String
+  recipeId         String
+  content          String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe           Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([recipeId])
+}
+
+model StudySession {
+  id               String   @id @default(cuid())
+  userId           String?
+  mode             String
+  startedAt        DateTime @default(now())
+  endedAt          DateTime?
+  score            Int?
+  totalQuestions   Int?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user             User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  questions        StudyQuestion[]
+
+  @@index([userId])
+  @@index([mode])
+}
+
+model StudyQuestion {
+  id               String   @id @default(cuid())
+  sessionId        String
+  recipeId         String?
+  questionType     String
+  promptKo         String
+  promptEn         String?
+  answerKo         String?
+  answerEn         String?
+  isCorrect        Boolean?
+  createdAt        DateTime @default(now())
+
+  session          StudySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  recipe           Recipe?      @relation(fields: [recipeId], references: [id], onDelete: SetNull)
+  answers          StudyAnswer[]
+
+  @@index([sessionId])
+  @@index([recipeId])
+}
+
+model StudyAnswer {
+  id               String   @id @default(cuid())
+  questionId       String
+  selectedAnswer   String?
+  isCorrect        Boolean
+  answeredAt       DateTime @default(now())
+
+  question         StudyQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+}

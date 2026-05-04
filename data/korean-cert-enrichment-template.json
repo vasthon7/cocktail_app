@@ -1,0 +1,407 @@
+{
+  "source": "KOREAN_CERT",
+  "generatedAt": "2026-04-30T09:03:12.182Z",
+  "recipeCount": 40,
+  "recipes": [
+    {
+      "officialNumber": 1,
+      "slug": "pousse-cafe",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 2,
+      "slug": "manhattan",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 3,
+      "slug": "dry-martini",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 4,
+      "slug": "old-fashioned",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 5,
+      "slug": "brandy-alexander",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 6,
+      "slug": "singapore-sling",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 7,
+      "slug": "black-russian",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 8,
+      "slug": "margarita",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 9,
+      "slug": "rusty-nail",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 10,
+      "slug": "whiskey-sour",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 11,
+      "slug": "new-york",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 12,
+      "slug": "daiquiri",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 13,
+      "slug": "b-52",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 14,
+      "slug": "june-bug",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 15,
+      "slug": "bacardi-cocktail",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 16,
+      "slug": "cuba-libre",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 17,
+      "slug": "grasshopper",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 18,
+      "slug": "seabreeze",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 19,
+      "slug": "apple-martini",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 20,
+      "slug": "negroni",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 21,
+      "slug": "long-island-iced-tea",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 22,
+      "slug": "sidecar",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 23,
+      "slug": "mai-tai",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 24,
+      "slug": "pina-colada",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 25,
+      "slug": "cosmopolitan",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 26,
+      "slug": "moscow-mule",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 27,
+      "slug": "apricot-cocktail",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 28,
+      "slug": "honeymoon",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 29,
+      "slug": "blue-hawaiian",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 30,
+      "slug": "kir",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 31,
+      "slug": "tequila-sunrise",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 32,
+      "slug": "healing",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 33,
+      "slug": "jindo",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 34,
+      "slug": "puppy-love",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 35,
+      "slug": "geumsan",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 36,
+      "slug": "gochang",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 37,
+      "slug": "gin-fizz",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 38,
+      "slug": "fresh-lemon-squash",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 39,
+      "slug": "virgin-fruit-punch",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 40,
+      "slug": "boulevardier",
+      "nameKo": null,
+      "technique": null,
+      "tags": [],
+      "instructions": [],
+      "imageUrl": null,
+      "notes": ""
+    }
+  ]
+}

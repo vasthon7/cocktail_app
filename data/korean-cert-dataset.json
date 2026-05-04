@@ -1,0 +1,2921 @@
+{
+  "source": "KOREAN_CERT",
+  "generatedAt": "2026-04-30T09:03:12.182Z",
+  "recipeCount": 40,
+  "recipes": [
+    {
+      "officialNumber": 1,
+      "slug": "pousse-cafe",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Pousse Cafe — Stemmed Liqueur Glass — 없음 — Grenadine 1/3 / Crème de Menthe 1/3 / Brandy 1/3",
+      "name": {
+        "en": "Pousse Cafe",
+        "ko": "푸스 카페"
+      },
+      "glass": {
+        "raw": "Stemmed Liqueur Glass",
+        "ko": null,
+        "normalizedKey": "stemmed-liqueur-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "FLOAT",
+        "normalizedKey": "float",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Grenadine 1/3 / Crème de Menthe 1/3 / Brandy 1/3",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Grenadine 1/3",
+          "name": "Grenadine",
+          "amountText": "1/3",
+          "unit": null
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Crème de Menthe 1/3",
+          "name": "Crème de Menthe",
+          "amountText": "1/3",
+          "unit": null
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Brandy 1/3",
+          "name": "Brandy",
+          "amountText": "1/3",
+          "unit": null
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:stemmed-liqueur-glass",
+        "garnish:none",
+        "technique:float",
+        "base:brandy"
+      ],
+      "instructions": [
+        "스템드 리큐어 글라스에 재료를 층이 무너지지 않도록 순서대로 조심스럽게 띄운다.",
+        "각 층이 분리되도록 천천히 완성한다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": "Technique is a best-effort first pass and should be reviewed."
+    },
+    {
+      "officialNumber": 2,
+      "slug": "manhattan",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Manhattan — Cocktail Glass — Cherry — Bourbon 1.5oz / Sweet Vermouth 0.75oz / Bitters 1 dash",
+      "name": {
+        "en": "Manhattan",
+        "ko": "맨해튼"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Cherry",
+        "ko": null,
+        "normalizedKey": "cherry"
+      },
+      "technique": {
+        "raw": "STIR",
+        "normalizedKey": "stir",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Bourbon 1.5oz / Sweet Vermouth 0.75oz / Bitters 1 dash",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Bourbon 1.5oz",
+          "name": "Bourbon",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Sweet Vermouth 0.75oz",
+          "name": "Sweet Vermouth",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Bitters 1 dash",
+          "name": "Bitters",
+          "amountText": "1",
+          "unit": "dash"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:cherry",
+        "technique:stir",
+        "base:bourbon"
+      ],
+      "instructions": [
+        "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 3,
+      "slug": "dry-martini",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Dry Martini — Cocktail Glass — Green Olive — Gin 2oz / Dry Vermouth 1/3oz",
+      "name": {
+        "en": "Dry Martini",
+        "ko": "드라이 마티니"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Green Olive",
+        "ko": null,
+        "normalizedKey": "green-olive"
+      },
+      "technique": {
+        "raw": "STIR",
+        "normalizedKey": "stir",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Gin 2oz / Dry Vermouth 1/3oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Gin 2oz",
+          "name": "Gin",
+          "amountText": "2",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Dry Vermouth 1/3oz",
+          "name": "Dry Vermouth",
+          "amountText": "1/3",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:green-olive",
+        "technique:stir",
+        "base:gin"
+      ],
+      "instructions": [
+        "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "그린 올리브로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 4,
+      "slug": "old-fashioned",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Old Fashioned — Old-fashioned Glass — Orange + Cherry — Bourbon 1.5oz / Sugar 1tsp / Bitters 1 dash / Soda 0.5oz",
+      "name": {
+        "en": "Old Fashioned",
+        "ko": "올드 패션드"
+      },
+      "glass": {
+        "raw": "Old-fashioned Glass",
+        "ko": null,
+        "normalizedKey": "old-fashioned-glass"
+      },
+      "garnish": {
+        "raw": "Orange + Cherry",
+        "ko": null,
+        "normalizedKey": "orange-cherry"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Bourbon 1.5oz / Sugar 1tsp / Bitters 1 dash / Soda 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Bourbon 1.5oz",
+          "name": "Bourbon",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Sugar 1tsp",
+          "name": "Sugar",
+          "amountText": "1",
+          "unit": "tsp"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Bitters 1 dash",
+          "name": "Bitters",
+          "amountText": "1",
+          "unit": "dash"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Soda 0.5oz",
+          "name": "Soda",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:old-fashioned-glass",
+        "garnish:orange-cherry",
+        "technique:build",
+        "base:bourbon"
+      ],
+      "instructions": [
+        "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "오렌지와 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 5,
+      "slug": "brandy-alexander",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Brandy Alexander — Cocktail Glass — Nutmeg — Brandy 0.75oz / Crème de Cacao 0.75oz / Milk 0.75oz",
+      "name": {
+        "en": "Brandy Alexander",
+        "ko": "브랜디 알렉산더"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Nutmeg",
+        "ko": null,
+        "normalizedKey": "nutmeg"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Brandy 0.75oz / Crème de Cacao 0.75oz / Milk 0.75oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Brandy 0.75oz",
+          "name": "Brandy",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Crème de Cacao 0.75oz",
+          "name": "Crème de Cacao",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Milk 0.75oz",
+          "name": "Milk",
+          "amountText": "0.75",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:nutmeg",
+        "technique:shake",
+        "base:brandy"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "넛맥을 가볍게 뿌려 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 6,
+      "slug": "singapore-sling",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Singapore Sling — Footed Pilsner Glass — Orange + Cherry — Gin 1.5oz / Lemon 0.5oz / Sugar 1tsp / Soda fill / Cherry Brandy 0.5oz",
+      "name": {
+        "en": "Singapore Sling",
+        "ko": "싱가포르 슬링"
+      },
+      "glass": {
+        "raw": "Footed Pilsner Glass",
+        "ko": null,
+        "normalizedKey": "footed-pilsner-glass"
+      },
+      "garnish": {
+        "raw": "Orange + Cherry",
+        "ko": null,
+        "normalizedKey": "orange-cherry"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Gin 1.5oz / Lemon 0.5oz / Sugar 1tsp / Soda fill / Cherry Brandy 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Gin 1.5oz",
+          "name": "Gin",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lemon 0.5oz",
+          "name": "Lemon",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Sugar 1tsp",
+          "name": "Sugar",
+          "amountText": "1",
+          "unit": "tsp"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Soda fill",
+          "name": "Soda",
+          "amountText": "fill",
+          "unit": null
+        },
+        {
+          "orderIndex": 5,
+          "raw": "Cherry Brandy 0.5oz",
+          "name": "Cherry Brandy",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:footed-pilsner-glass",
+        "garnish:orange-cherry",
+        "technique:shake",
+        "base:gin"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "필스너 글라스에 따라 서비스 잔에 따라낸다.",
+        "오렌지와 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 7,
+      "slug": "black-russian",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Black Russian — Old-fashioned Glass — 없음 — Vodka 1oz / Coffee Liqueur 0.5oz",
+      "name": {
+        "en": "Black Russian",
+        "ko": "블랙 러시안"
+      },
+      "glass": {
+        "raw": "Old-fashioned Glass",
+        "ko": null,
+        "normalizedKey": "old-fashioned-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Vodka 1oz / Coffee Liqueur 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Vodka 1oz",
+          "name": "Vodka",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Coffee Liqueur 0.5oz",
+          "name": "Coffee Liqueur",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:old-fashioned-glass",
+        "garnish:none",
+        "technique:build",
+        "base:vodka"
+      ],
+      "instructions": [
+        "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 8,
+      "slug": "margarita",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Margarita — Cocktail Glass — Salt Rim — Tequila 1.5oz / Triple Sec 0.5oz / Lime 0.5oz",
+      "name": {
+        "en": "Margarita",
+        "ko": "마가리타"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Salt Rim",
+        "ko": null,
+        "normalizedKey": "salt-rim"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Tequila 1.5oz / Triple Sec 0.5oz / Lime 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Tequila 1.5oz",
+          "name": "Tequila",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Triple Sec 0.5oz",
+          "name": "Triple Sec",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Lime 0.5oz",
+          "name": "Lime",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:salt-rim",
+        "technique:shake",
+        "base:tequila"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "잔 가장자리에 소금 리밍 후 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 9,
+      "slug": "rusty-nail",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Rusty Nail — Old-fashioned Glass — 없음 — Scotch 1oz / Drambuie 0.5oz",
+      "name": {
+        "en": "Rusty Nail",
+        "ko": "러스티 네일"
+      },
+      "glass": {
+        "raw": "Old-fashioned Glass",
+        "ko": null,
+        "normalizedKey": "old-fashioned-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Scotch 1oz / Drambuie 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Scotch 1oz",
+          "name": "Scotch",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Drambuie 0.5oz",
+          "name": "Drambuie",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:old-fashioned-glass",
+        "garnish:none",
+        "technique:build",
+        "base:scotch"
+      ],
+      "instructions": [
+        "올드 패션드 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 10,
+      "slug": "whiskey-sour",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Whiskey Sour — Sour Glass — Lemon + Cherry — Bourbon 1.5oz / Lemon 0.5oz / Sugar 1tsp / Soda 1oz",
+      "name": {
+        "en": "Whiskey Sour",
+        "ko": "위스키 사워"
+      },
+      "glass": {
+        "raw": "Sour Glass",
+        "ko": null,
+        "normalizedKey": "sour-glass"
+      },
+      "garnish": {
+        "raw": "Lemon + Cherry",
+        "ko": null,
+        "normalizedKey": "lemon-cherry"
+      },
+      "technique": {
+        "raw": "SHAKE_BUILD",
+        "normalizedKey": "shake-build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Bourbon 1.5oz / Lemon 0.5oz / Sugar 1tsp / Soda 1oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Bourbon 1.5oz",
+          "name": "Bourbon",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lemon 0.5oz",
+          "name": "Lemon",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Sugar 1tsp",
+          "name": "Sugar",
+          "amountText": "1",
+          "unit": "tsp"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Soda 1oz",
+          "name": "Soda",
+          "amountText": "1",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:sour-glass",
+        "garnish:lemon-cherry",
+        "technique:shake-build",
+        "base:bourbon"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 기본 재료를 넣고 충분히 셰이크한다.",
+        "사워 글라스에 따라 서비스 잔에 따른 뒤 탄산 또는 보충 재료를 더한다.",
+        "레몬과 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 11,
+      "slug": "new-york",
+      "source": "KOREAN_CERT",
+      "sourceLine": "New York — Cocktail Glass — Lemon Twist — Bourbon 1.5oz / Lime 0.5oz / Sugar 1tsp / Grenadine 0.5tsp",
+      "name": {
+        "en": "New York",
+        "ko": "뉴욕"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Lemon Twist",
+        "ko": null,
+        "normalizedKey": "lemon-twist"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Bourbon 1.5oz / Lime 0.5oz / Sugar 1tsp / Grenadine 0.5tsp",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Bourbon 1.5oz",
+          "name": "Bourbon",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lime 0.5oz",
+          "name": "Lime",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Sugar 1tsp",
+          "name": "Sugar",
+          "amountText": "1",
+          "unit": "tsp"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Grenadine 0.5tsp",
+          "name": "Grenadine",
+          "amountText": "0.5",
+          "unit": "tsp"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:lemon-twist",
+        "technique:shake",
+        "base:bourbon"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "레몬 트위스트로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 12,
+      "slug": "daiquiri",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Daiquiri — Cocktail Glass — 없음 — Rum 1.75oz / Lime 0.75oz / Sugar 1tsp",
+      "name": {
+        "en": "Daiquiri",
+        "ko": "다이키리"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Rum 1.75oz / Lime 0.75oz / Sugar 1tsp",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Rum 1.75oz",
+          "name": "Rum",
+          "amountText": "1.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lime 0.75oz",
+          "name": "Lime",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Sugar 1tsp",
+          "name": "Sugar",
+          "amountText": "1",
+          "unit": "tsp"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:none",
+        "technique:shake",
+        "base:rum"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 13,
+      "slug": "b-52",
+      "source": "KOREAN_CERT",
+      "sourceLine": "B-52 — Sherry Glass — 없음 — Coffee Liqueur 1/3 / Baileys 1/3 / Grand Marnier 1/3",
+      "name": {
+        "en": "B-52",
+        "ko": "B-52"
+      },
+      "glass": {
+        "raw": "Sherry Glass",
+        "ko": null,
+        "normalizedKey": "sherry-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "FLOAT",
+        "normalizedKey": "float",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Coffee Liqueur 1/3 / Baileys 1/3 / Grand Marnier 1/3",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Coffee Liqueur 1/3",
+          "name": "Coffee Liqueur",
+          "amountText": "1/3",
+          "unit": null
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Baileys 1/3",
+          "name": "Baileys",
+          "amountText": "1/3",
+          "unit": null
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Grand Marnier 1/3",
+          "name": "Grand Marnier",
+          "amountText": "1/3",
+          "unit": null
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:sherry-glass",
+        "garnish:none",
+        "technique:float",
+        "base:coffee-liqueur"
+      ],
+      "instructions": [
+        "셰리 글라스에 재료를 층이 무너지지 않도록 순서대로 조심스럽게 띄운다.",
+        "각 층이 분리되도록 천천히 완성한다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 14,
+      "slug": "june-bug",
+      "source": "KOREAN_CERT",
+      "sourceLine": "June Bug — Collins Glass — Pineapple + Cherry — Midori 1oz / Coconut Rum 0.5oz / Banana Liqueur 0.5oz / Pineapple 2oz / Sour Mix 2oz",
+      "name": {
+        "en": "June Bug",
+        "ko": "준 벅"
+      },
+      "glass": {
+        "raw": "Collins Glass",
+        "ko": null,
+        "normalizedKey": "collins-glass"
+      },
+      "garnish": {
+        "raw": "Pineapple + Cherry",
+        "ko": null,
+        "normalizedKey": "pineapple-cherry"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Midori 1oz / Coconut Rum 0.5oz / Banana Liqueur 0.5oz / Pineapple 2oz / Sour Mix 2oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Midori 1oz",
+          "name": "Midori",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Coconut Rum 0.5oz",
+          "name": "Coconut Rum",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Banana Liqueur 0.5oz",
+          "name": "Banana Liqueur",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Pineapple 2oz",
+          "name": "Pineapple",
+          "amountText": "2",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 5,
+          "raw": "Sour Mix 2oz",
+          "name": "Sour Mix",
+          "amountText": "2",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:collins-glass",
+        "garnish:pineapple-cherry",
+        "technique:shake",
+        "base:coconut-rum"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "콜린스 글라스에 따라 서비스 잔에 따라낸다.",
+        "파인애플과 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 15,
+      "slug": "bacardi-cocktail",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Bacardi Cocktail — Cocktail Glass — 없음 — Rum 1.75oz / Lime 0.75oz / Grenadine 1tsp",
+      "name": {
+        "en": "Bacardi Cocktail",
+        "ko": "바카디 칵테일"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Rum 1.75oz / Lime 0.75oz / Grenadine 1tsp",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Rum 1.75oz",
+          "name": "Rum",
+          "amountText": "1.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lime 0.75oz",
+          "name": "Lime",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Grenadine 1tsp",
+          "name": "Grenadine",
+          "amountText": "1",
+          "unit": "tsp"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:none",
+        "technique:shake",
+        "base:rum"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 16,
+      "slug": "cuba-libre",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Cuba Libre — Highball Glass — Lemon Wedge — Rum 1.5oz / Lime 0.5oz / Cola fill",
+      "name": {
+        "en": "Cuba Libre",
+        "ko": "쿠바 리브레"
+      },
+      "glass": {
+        "raw": "Highball Glass",
+        "ko": null,
+        "normalizedKey": "highball-glass"
+      },
+      "garnish": {
+        "raw": "Lemon Wedge",
+        "ko": null,
+        "normalizedKey": "lemon-wedge"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Rum 1.5oz / Lime 0.5oz / Cola fill",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Rum 1.5oz",
+          "name": "Rum",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lime 0.5oz",
+          "name": "Lime",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Cola fill",
+          "name": "Cola",
+          "amountText": "fill",
+          "unit": null
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:highball-glass",
+        "garnish:lemon-wedge",
+        "technique:build",
+        "base:rum"
+      ],
+      "instructions": [
+        "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "레몬 웨지로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 17,
+      "slug": "grasshopper",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Grasshopper — Champagne Glass (Saucer) — 없음 — Crème de Menthe 1oz / Crème de Cacao 1oz / Milk 1oz",
+      "name": {
+        "en": "Grasshopper",
+        "ko": "그래스호퍼"
+      },
+      "glass": {
+        "raw": "Champagne Glass (Saucer)",
+        "ko": null,
+        "normalizedKey": "champagne-glass-saucer"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Crème de Menthe 1oz / Crème de Cacao 1oz / Milk 1oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Crème de Menthe 1oz",
+          "name": "Crème de Menthe",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Crème de Cacao 1oz",
+          "name": "Crème de Cacao",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Milk 1oz",
+          "name": "Milk",
+          "amountText": "1",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:champagne-glass-saucer",
+        "garnish:none",
+        "technique:shake",
+        "base:creme-de-menthe"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "샴페인 소서 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 18,
+      "slug": "seabreeze",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Seabreeze — Highball Glass — Lime/Lemon — Vodka 1.5oz / Cranberry 3oz / Grapefruit 0.5oz",
+      "name": {
+        "en": "Seabreeze",
+        "ko": "시브리즈"
+      },
+      "glass": {
+        "raw": "Highball Glass",
+        "ko": null,
+        "normalizedKey": "highball-glass"
+      },
+      "garnish": {
+        "raw": "Lime/Lemon",
+        "ko": null,
+        "normalizedKey": "lime-lemon"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Vodka 1.5oz / Cranberry 3oz / Grapefruit 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Vodka 1.5oz",
+          "name": "Vodka",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Cranberry 3oz",
+          "name": "Cranberry",
+          "amountText": "3",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Grapefruit 0.5oz",
+          "name": "Grapefruit",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:highball-glass",
+        "garnish:lime-lemon",
+        "technique:build",
+        "base:vodka"
+      ],
+      "instructions": [
+        "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "라임 또는 레몬으로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 19,
+      "slug": "apple-martini",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Apple Martini — Cocktail Glass — Apple Slice — Vodka 1oz / Apple Liqueur 1oz / Lime 0.5oz",
+      "name": {
+        "en": "Apple Martini",
+        "ko": "애플 마티니"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Apple Slice",
+        "ko": null,
+        "normalizedKey": "apple-slice"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Vodka 1oz / Apple Liqueur 1oz / Lime 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Vodka 1oz",
+          "name": "Vodka",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Apple Liqueur 1oz",
+          "name": "Apple Liqueur",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Lime 0.5oz",
+          "name": "Lime",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:apple-slice",
+        "technique:shake",
+        "base:vodka"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "사과 슬라이스로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 20,
+      "slug": "negroni",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Negroni — Old-fashioned Glass — Lemon Twist — Gin 0.75oz / Vermouth 0.75oz / Campari 0.75oz",
+      "name": {
+        "en": "Negroni",
+        "ko": "네그로니"
+      },
+      "glass": {
+        "raw": "Old-fashioned Glass",
+        "ko": null,
+        "normalizedKey": "old-fashioned-glass"
+      },
+      "garnish": {
+        "raw": "Lemon Twist",
+        "ko": null,
+        "normalizedKey": "lemon-twist"
+      },
+      "technique": {
+        "raw": "STIR",
+        "normalizedKey": "stir",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Gin 0.75oz / Vermouth 0.75oz / Campari 0.75oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Gin 0.75oz",
+          "name": "Gin",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Vermouth 0.75oz",
+          "name": "Vermouth",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Campari 0.75oz",
+          "name": "Campari",
+          "amountText": "0.75",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:old-fashioned-glass",
+        "garnish:lemon-twist",
+        "technique:stir",
+        "base:gin"
+      ],
+      "instructions": [
+        "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "올드 패션드 글라스에 따라 서비스 잔에 따라낸다.",
+        "레몬 트위스트로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 21,
+      "slug": "long-island-iced-tea",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Long Island Iced Tea — Collins Glass — Lime/Lemon — Gin 0.5 / Vodka 0.5 / Rum 0.5 / Tequila 0.5 / Triple Sec 0.5 / Sour 1.5 / Cola top",
+      "name": {
+        "en": "Long Island Iced Tea",
+        "ko": "롱 아일랜드 아이스 티"
+      },
+      "glass": {
+        "raw": "Collins Glass",
+        "ko": null,
+        "normalizedKey": "collins-glass"
+      },
+      "garnish": {
+        "raw": "Lime/Lemon",
+        "ko": null,
+        "normalizedKey": "lime-lemon"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Gin 0.5 / Vodka 0.5 / Rum 0.5 / Tequila 0.5 / Triple Sec 0.5 / Sour 1.5 / Cola top",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Gin 0.5",
+          "name": "Gin",
+          "amountText": "0.5",
+          "unit": null
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Vodka 0.5",
+          "name": "Vodka",
+          "amountText": "0.5",
+          "unit": null
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Rum 0.5",
+          "name": "Rum",
+          "amountText": "0.5",
+          "unit": null
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Tequila 0.5",
+          "name": "Tequila",
+          "amountText": "0.5",
+          "unit": null
+        },
+        {
+          "orderIndex": 5,
+          "raw": "Triple Sec 0.5",
+          "name": "Triple Sec",
+          "amountText": "0.5",
+          "unit": null
+        },
+        {
+          "orderIndex": 6,
+          "raw": "Sour 1.5",
+          "name": "Sour",
+          "amountText": "1.5",
+          "unit": null
+        },
+        {
+          "orderIndex": 7,
+          "raw": "Cola top",
+          "name": "Cola",
+          "amountText": "top",
+          "unit": null
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:collins-glass",
+        "garnish:lime-lemon",
+        "technique:build",
+        "base:gin"
+      ],
+      "instructions": [
+        "콜린스 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "라임 또는 레몬으로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 22,
+      "slug": "sidecar",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Sidecar — Cocktail Glass — 없음 — Brandy 1oz / Triple Sec 1oz / Lemon 0.25oz",
+      "name": {
+        "en": "Sidecar",
+        "ko": "사이드카"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Brandy 1oz / Triple Sec 1oz / Lemon 0.25oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Brandy 1oz",
+          "name": "Brandy",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Triple Sec 1oz",
+          "name": "Triple Sec",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Lemon 0.25oz",
+          "name": "Lemon",
+          "amountText": "0.25",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:none",
+        "technique:shake",
+        "base:brandy"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 23,
+      "slug": "mai-tai",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Mai Tai — Footed Pilsner Glass — Pineapple + Cherry — Rum 1.25oz / Triple Sec 0.75oz / Lime 1oz / Pineapple 1oz / Orange 1oz / Grenadine 0.25oz",
+      "name": {
+        "en": "Mai Tai",
+        "ko": "마이 타이"
+      },
+      "glass": {
+        "raw": "Footed Pilsner Glass",
+        "ko": null,
+        "normalizedKey": "footed-pilsner-glass"
+      },
+      "garnish": {
+        "raw": "Pineapple + Cherry",
+        "ko": null,
+        "normalizedKey": "pineapple-cherry"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Rum 1.25oz / Triple Sec 0.75oz / Lime 1oz / Pineapple 1oz / Orange 1oz / Grenadine 0.25oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Rum 1.25oz",
+          "name": "Rum",
+          "amountText": "1.25",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Triple Sec 0.75oz",
+          "name": "Triple Sec",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Lime 1oz",
+          "name": "Lime",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Pineapple 1oz",
+          "name": "Pineapple",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 5,
+          "raw": "Orange 1oz",
+          "name": "Orange",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 6,
+          "raw": "Grenadine 0.25oz",
+          "name": "Grenadine",
+          "amountText": "0.25",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:footed-pilsner-glass",
+        "garnish:pineapple-cherry",
+        "technique:shake",
+        "base:rum"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "필스너 글라스에 따라 서비스 잔에 따라낸다.",
+        "파인애플과 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 24,
+      "slug": "pina-colada",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Pina Colada — Footed Pilsner Glass — Pineapple + Cherry — Rum 1.25oz / Pina Mix 2oz / Pineapple 2oz",
+      "name": {
+        "en": "Pina Colada",
+        "ko": "피나 콜라다"
+      },
+      "glass": {
+        "raw": "Footed Pilsner Glass",
+        "ko": null,
+        "normalizedKey": "footed-pilsner-glass"
+      },
+      "garnish": {
+        "raw": "Pineapple + Cherry",
+        "ko": null,
+        "normalizedKey": "pineapple-cherry"
+      },
+      "technique": {
+        "raw": "BLEND",
+        "normalizedKey": "blend",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Rum 1.25oz / Pina Mix 2oz / Pineapple 2oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Rum 1.25oz",
+          "name": "Rum",
+          "amountText": "1.25",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Pina Mix 2oz",
+          "name": "Pina Mix",
+          "amountText": "2",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Pineapple 2oz",
+          "name": "Pineapple",
+          "amountText": "2",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:footed-pilsner-glass",
+        "garnish:pineapple-cherry",
+        "technique:blend",
+        "base:rum"
+      ],
+      "instructions": [
+        "블렌더에 얼음과 재료를 넣고 곱게 블렌드한다.",
+        "필스너 글라스에 따라 서비스 잔에 붓는다.",
+        "파인애플과 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 25,
+      "slug": "cosmopolitan",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Cosmopolitan — Cocktail Glass — Lemon/Lime Twist — Vodka 1oz / Triple Sec 0.5oz / Lime 0.5oz / Cranberry 0.5oz",
+      "name": {
+        "en": "Cosmopolitan",
+        "ko": "코스모폴리탄"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Lemon/Lime Twist",
+        "ko": null,
+        "normalizedKey": "lemon-lime-twist"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Vodka 1oz / Triple Sec 0.5oz / Lime 0.5oz / Cranberry 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Vodka 1oz",
+          "name": "Vodka",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Triple Sec 0.5oz",
+          "name": "Triple Sec",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Lime 0.5oz",
+          "name": "Lime",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Cranberry 0.5oz",
+          "name": "Cranberry",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:lemon-lime-twist",
+        "technique:shake",
+        "base:vodka"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "레몬 또는 라임 트위스트로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 26,
+      "slug": "moscow-mule",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Moscow Mule — Highball Glass — Lime/Lemon — Vodka 1.5oz / Lime 0.5oz / Ginger Ale fill",
+      "name": {
+        "en": "Moscow Mule",
+        "ko": "모스코 뮬"
+      },
+      "glass": {
+        "raw": "Highball Glass",
+        "ko": null,
+        "normalizedKey": "highball-glass"
+      },
+      "garnish": {
+        "raw": "Lime/Lemon",
+        "ko": null,
+        "normalizedKey": "lime-lemon"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Vodka 1.5oz / Lime 0.5oz / Ginger Ale fill",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Vodka 1.5oz",
+          "name": "Vodka",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lime 0.5oz",
+          "name": "Lime",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Ginger Ale fill",
+          "name": "Ginger Ale",
+          "amountText": "fill",
+          "unit": null
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:highball-glass",
+        "garnish:lime-lemon",
+        "technique:build",
+        "base:vodka"
+      ],
+      "instructions": [
+        "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "라임 또는 레몬으로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 27,
+      "slug": "apricot-cocktail",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Apricot Cocktail — Cocktail Glass — 없음 — Apricot Brandy 1.5oz / Gin 1tsp / Lemon 0.5oz / Orange 0.5oz",
+      "name": {
+        "en": "Apricot Cocktail",
+        "ko": "애프리콧 칵테일"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Apricot Brandy 1.5oz / Gin 1tsp / Lemon 0.5oz / Orange 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Apricot Brandy 1.5oz",
+          "name": "Apricot Brandy",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Gin 1tsp",
+          "name": "Gin",
+          "amountText": "1",
+          "unit": "tsp"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Lemon 0.5oz",
+          "name": "Lemon",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Orange 0.5oz",
+          "name": "Orange",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:none",
+        "technique:shake",
+        "base:apricot-brandy"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 28,
+      "slug": "honeymoon",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Honeymoon — Cocktail Glass — 없음 — Apple Brandy 0.75oz / Benedictine 0.75oz / Triple Sec 0.25oz / Lemon 0.5oz",
+      "name": {
+        "en": "Honeymoon",
+        "ko": "허니문"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Apple Brandy 0.75oz / Benedictine 0.75oz / Triple Sec 0.25oz / Lemon 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Apple Brandy 0.75oz",
+          "name": "Apple Brandy",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Benedictine 0.75oz",
+          "name": "Benedictine",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Triple Sec 0.25oz",
+          "name": "Triple Sec",
+          "amountText": "0.25",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Lemon 0.5oz",
+          "name": "Lemon",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:none",
+        "technique:shake",
+        "base:apple-brandy"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 29,
+      "slug": "blue-hawaiian",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Blue Hawaiian — Footed Pilsner Glass — Pineapple + Cherry — Rum 1oz / Blue Curacao 1oz / Coconut Rum 1oz / Pineapple 2.5oz",
+      "name": {
+        "en": "Blue Hawaiian",
+        "ko": "블루 하와이안"
+      },
+      "glass": {
+        "raw": "Footed Pilsner Glass",
+        "ko": null,
+        "normalizedKey": "footed-pilsner-glass"
+      },
+      "garnish": {
+        "raw": "Pineapple + Cherry",
+        "ko": null,
+        "normalizedKey": "pineapple-cherry"
+      },
+      "technique": {
+        "raw": "BLEND",
+        "normalizedKey": "blend",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Rum 1oz / Blue Curacao 1oz / Coconut Rum 1oz / Pineapple 2.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Rum 1oz",
+          "name": "Rum",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Blue Curacao 1oz",
+          "name": "Blue Curacao",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Coconut Rum 1oz",
+          "name": "Coconut Rum",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Pineapple 2.5oz",
+          "name": "Pineapple",
+          "amountText": "2.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:footed-pilsner-glass",
+        "garnish:pineapple-cherry",
+        "technique:blend",
+        "base:rum"
+      ],
+      "instructions": [
+        "블렌더에 얼음과 재료를 넣고 곱게 블렌드한다.",
+        "필스너 글라스에 따라 서비스 잔에 붓는다.",
+        "파인애플과 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 30,
+      "slug": "kir",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Kir — White Wine Glass — Lemon Twist — White Wine 3oz / Cassis 0.5oz",
+      "name": {
+        "en": "Kir",
+        "ko": "키르"
+      },
+      "glass": {
+        "raw": "White Wine Glass",
+        "ko": null,
+        "normalizedKey": "white-wine-glass"
+      },
+      "garnish": {
+        "raw": "Lemon Twist",
+        "ko": null,
+        "normalizedKey": "lemon-twist"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "White Wine 3oz / Cassis 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "White Wine 3oz",
+          "name": "White Wine",
+          "amountText": "3",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Cassis 0.5oz",
+          "name": "Cassis",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:white-wine-glass",
+        "garnish:lemon-twist",
+        "technique:build",
+        "base:white-wine"
+      ],
+      "instructions": [
+        "화이트 와인 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "레몬 트위스트로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 31,
+      "slug": "tequila-sunrise",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Tequila Sunrise — Footed Pilsner Glass — 없음 — Tequila 1.5oz / Orange Juice fill / Grenadine 0.5oz",
+      "name": {
+        "en": "Tequila Sunrise",
+        "ko": "데킬라 선라이즈"
+      },
+      "glass": {
+        "raw": "Footed Pilsner Glass",
+        "ko": null,
+        "normalizedKey": "footed-pilsner-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Tequila 1.5oz / Orange Juice fill / Grenadine 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Tequila 1.5oz",
+          "name": "Tequila",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Orange Juice fill",
+          "name": "Orange Juice",
+          "amountText": "fill",
+          "unit": null
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Grenadine 0.5oz",
+          "name": "Grenadine",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:footed-pilsner-glass",
+        "garnish:none",
+        "technique:build",
+        "base:tequila"
+      ],
+      "instructions": [
+        "필스너 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 32,
+      "slug": "healing",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Healing — Cocktail Glass — Lemon Twist — Gam Hong Ro 1.5oz / Benedictine 0.33oz / Cassis 0.33oz / Sour 1oz",
+      "name": {
+        "en": "Healing",
+        "ko": "힐링"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Lemon Twist",
+        "ko": null,
+        "normalizedKey": "lemon-twist"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Gam Hong Ro 1.5oz / Benedictine 0.33oz / Cassis 0.33oz / Sour 1oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Gam Hong Ro 1.5oz",
+          "name": "Gam Hong Ro",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Benedictine 0.33oz",
+          "name": "Benedictine",
+          "amountText": "0.33",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Cassis 0.33oz",
+          "name": "Cassis",
+          "amountText": "0.33",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Sour 1oz",
+          "name": "Sour",
+          "amountText": "1",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:lemon-twist",
+        "technique:shake",
+        "base:gam-hong-ro"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "레몬 트위스트로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 33,
+      "slug": "jindo",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Jindo — Cocktail Glass — 없음 — Hongju 1oz / Crème de Menthe 0.5oz / Grape Juice 0.75oz / Raspberry 0.5oz",
+      "name": {
+        "en": "Jindo",
+        "ko": "진도"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Hongju 1oz / Crème de Menthe 0.5oz / Grape Juice 0.75oz / Raspberry 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Hongju 1oz",
+          "name": "Hongju",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Crème de Menthe 0.5oz",
+          "name": "Crème de Menthe",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Grape Juice 0.75oz",
+          "name": "Grape Juice",
+          "amountText": "0.75",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Raspberry 0.5oz",
+          "name": "Raspberry",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:none",
+        "technique:shake",
+        "base:hongju"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 34,
+      "slug": "puppy-love",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Puppy Love — Cocktail Glass — Apple Slice — Soju 1oz / Triple Sec 0.33oz / Apple Liqueur 1oz / Lime 0.33oz",
+      "name": {
+        "en": "Puppy Love",
+        "ko": "퍼피 러브"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "Apple Slice",
+        "ko": null,
+        "normalizedKey": "apple-slice"
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Soju 1oz / Triple Sec 0.33oz / Apple Liqueur 1oz / Lime 0.33oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Soju 1oz",
+          "name": "Soju",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Triple Sec 0.33oz",
+          "name": "Triple Sec",
+          "amountText": "0.33",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Apple Liqueur 1oz",
+          "name": "Apple Liqueur",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Lime 0.33oz",
+          "name": "Lime",
+          "amountText": "0.33",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:apple-slice",
+        "technique:shake",
+        "base:soju"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "사과 슬라이스로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 35,
+      "slug": "geumsan",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Geumsan — Cocktail Glass — 없음 — Insamju 1.5oz / Coffee Liqueur 0.5oz / Apple Liqueur 0.5oz / Lime 1tsp",
+      "name": {
+        "en": "Geumsan",
+        "ko": "금산"
+      },
+      "glass": {
+        "raw": "Cocktail Glass",
+        "ko": null,
+        "normalizedKey": "cocktail-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "SHAKE",
+        "normalizedKey": "shake",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Insamju 1.5oz / Coffee Liqueur 0.5oz / Apple Liqueur 0.5oz / Lime 1tsp",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Insamju 1.5oz",
+          "name": "Insamju",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Coffee Liqueur 0.5oz",
+          "name": "Coffee Liqueur",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Apple Liqueur 0.5oz",
+          "name": "Apple Liqueur",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Lime 1tsp",
+          "name": "Lime",
+          "amountText": "1",
+          "unit": "tsp"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:cocktail-glass",
+        "garnish:none",
+        "technique:shake",
+        "base:insamju"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 재료를 넣고 충분히 셰이크한다.",
+        "칵테일 글라스에 따라 서비스 잔에 따라낸다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 36,
+      "slug": "gochang",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Gochang — Flute Champagne Glass — 없음 — Bokbunja 2oz / Triple Sec 0.5oz / Sprite 2oz",
+      "name": {
+        "en": "Gochang",
+        "ko": "고창"
+      },
+      "glass": {
+        "raw": "Flute Champagne Glass",
+        "ko": null,
+        "normalizedKey": "flute-champagne-glass"
+      },
+      "garnish": {
+        "raw": "없음",
+        "ko": "없음",
+        "normalizedKey": ""
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Bokbunja 2oz / Triple Sec 0.5oz / Sprite 2oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Bokbunja 2oz",
+          "name": "Bokbunja",
+          "amountText": "2",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Triple Sec 0.5oz",
+          "name": "Triple Sec",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Sprite 2oz",
+          "name": "Sprite",
+          "amountText": "2",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:flute-champagne-glass",
+        "garnish:none",
+        "technique:build",
+        "base:bokbunja"
+      ],
+      "instructions": [
+        "플루트 샴페인 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "가니쉬 없이 제공한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 37,
+      "slug": "gin-fizz",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Gin Fizz — Highball Glass — Lemon Slice — Gin 1.5oz / Lemon 0.5oz / Sugar 1tsp / Soda fill",
+      "name": {
+        "en": "Gin Fizz",
+        "ko": "진 피즈"
+      },
+      "glass": {
+        "raw": "Highball Glass",
+        "ko": null,
+        "normalizedKey": "highball-glass"
+      },
+      "garnish": {
+        "raw": "Lemon Slice",
+        "ko": null,
+        "normalizedKey": "lemon-slice"
+      },
+      "technique": {
+        "raw": "SHAKE_BUILD",
+        "normalizedKey": "shake-build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Gin 1.5oz / Lemon 0.5oz / Sugar 1tsp / Soda fill",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Gin 1.5oz",
+          "name": "Gin",
+          "amountText": "1.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Lemon 0.5oz",
+          "name": "Lemon",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Sugar 1tsp",
+          "name": "Sugar",
+          "amountText": "1",
+          "unit": "tsp"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Soda fill",
+          "name": "Soda",
+          "amountText": "fill",
+          "unit": null
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:highball-glass",
+        "garnish:lemon-slice",
+        "technique:shake-build",
+        "base:gin"
+      ],
+      "instructions": [
+        "셰이커에 얼음과 기본 재료를 넣고 충분히 셰이크한다.",
+        "하이볼 글라스에 따라 서비스 잔에 따른 뒤 탄산 또는 보충 재료를 더한다.",
+        "레몬 슬라이스로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 38,
+      "slug": "fresh-lemon-squash",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Fresh Lemon Squash — Highball Glass — Lemon Slice — Lemon 1/2ea / Sugar 2tsp / Soda fill",
+      "name": {
+        "en": "Fresh Lemon Squash",
+        "ko": "프레시 레몬 스쿼시"
+      },
+      "glass": {
+        "raw": "Highball Glass",
+        "ko": null,
+        "normalizedKey": "highball-glass"
+      },
+      "garnish": {
+        "raw": "Lemon Slice",
+        "ko": null,
+        "normalizedKey": "lemon-slice"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Lemon 1/2ea / Sugar 2tsp / Soda fill",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Lemon 1/2ea",
+          "name": "Lemon",
+          "amountText": "1/2",
+          "unit": "ea"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Sugar 2tsp",
+          "name": "Sugar",
+          "amountText": "2",
+          "unit": "tsp"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Soda fill",
+          "name": "Soda",
+          "amountText": "fill",
+          "unit": null
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:highball-glass",
+        "garnish:lemon-slice",
+        "technique:build",
+        "base:lemon"
+      ],
+      "instructions": [
+        "하이볼 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "레몬 슬라이스로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 39,
+      "slug": "virgin-fruit-punch",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Virgin Fruit Punch — Footed Pilsner Glass — Pineapple + Cherry — Orange 1oz / Pineapple 1oz / Cranberry 1oz / Grapefruit 1oz / Lemon 0.5oz / Grenadine 0.5oz",
+      "name": {
+        "en": "Virgin Fruit Punch",
+        "ko": "버진 프루트 펀치"
+      },
+      "glass": {
+        "raw": "Footed Pilsner Glass",
+        "ko": null,
+        "normalizedKey": "footed-pilsner-glass"
+      },
+      "garnish": {
+        "raw": "Pineapple + Cherry",
+        "ko": null,
+        "normalizedKey": "pineapple-cherry"
+      },
+      "technique": {
+        "raw": "BUILD",
+        "normalizedKey": "build",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Orange 1oz / Pineapple 1oz / Cranberry 1oz / Grapefruit 1oz / Lemon 0.5oz / Grenadine 0.5oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Orange 1oz",
+          "name": "Orange",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Pineapple 1oz",
+          "name": "Pineapple",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Cranberry 1oz",
+          "name": "Cranberry",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 4,
+          "raw": "Grapefruit 1oz",
+          "name": "Grapefruit",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 5,
+          "raw": "Lemon 0.5oz",
+          "name": "Lemon",
+          "amountText": "0.5",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 6,
+          "raw": "Grenadine 0.5oz",
+          "name": "Grenadine",
+          "amountText": "0.5",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:footed-pilsner-glass",
+        "garnish:pineapple-cherry",
+        "technique:build",
+        "base:orange"
+      ],
+      "instructions": [
+        "필스너 글라스에 얼음을 채운 뒤 재료를 순서대로 넣는다.",
+        "필요하면 가볍게 저어 맛을 정리한다.",
+        "파인애플과 체리로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    },
+    {
+      "officialNumber": 40,
+      "slug": "boulevardier",
+      "source": "KOREAN_CERT",
+      "sourceLine": "Boulevardier — Old-fashioned Glass — Orange Twist — Bourbon 1oz / Vermouth 1oz / Campari 1oz",
+      "name": {
+        "en": "Boulevardier",
+        "ko": "불바디에"
+      },
+      "glass": {
+        "raw": "Old-fashioned Glass",
+        "ko": null,
+        "normalizedKey": "old-fashioned-glass"
+      },
+      "garnish": {
+        "raw": "Orange Twist",
+        "ko": null,
+        "normalizedKey": "orange-twist"
+      },
+      "technique": {
+        "raw": "STIR",
+        "normalizedKey": "stir",
+        "needsReview": false
+      },
+      "ingredientsRaw": "Bourbon 1oz / Vermouth 1oz / Campari 1oz",
+      "ingredients": [
+        {
+          "orderIndex": 1,
+          "raw": "Bourbon 1oz",
+          "name": "Bourbon",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 2,
+          "raw": "Vermouth 1oz",
+          "name": "Vermouth",
+          "amountText": "1",
+          "unit": "oz"
+        },
+        {
+          "orderIndex": 3,
+          "raw": "Campari 1oz",
+          "name": "Campari",
+          "amountText": "1",
+          "unit": "oz"
+        }
+      ],
+      "metadata": {
+        "sourcePriority": "PRIMARY_FROM_RCP_TXT",
+        "needsTechniqueReview": false,
+        "needsInstructionReview": false,
+        "needsKoreanNameReview": false
+      },
+      "tags": [
+        "korean-cert",
+        "glass:old-fashioned-glass",
+        "garnish:orange-twist",
+        "technique:stir",
+        "base:bourbon"
+      ],
+      "instructions": [
+        "믹싱 글라스에 얼음과 재료를 넣고 충분히 스터한다.",
+        "올드 패션드 글라스에 따라 서비스 잔에 따라낸다.",
+        "오렌지 트위스트로 가니시한다."
+      ],
+      "imageUrl": null,
+      "notes": ""
+    }
+  ]
+}

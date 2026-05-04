@@ -1,0 +1,98 @@
+﻿작업명,기한,담당자,상위 항목,우선 순위,진행상황,하위 항목
+언어 변경 기능,,,메인 페이지 (https://www.notion.so/3444921b8b088090b36cfef76a3a8803?pvs=21),1,해야 할 일,"IBA 한글 번역 (https://www.notion.so/IBA-3444921b8b0880978c83f2b880e22a54?pvs=21), sort 가나다순 → 알파벳순 (https://www.notion.so/sort-3484921b8b08802db162f1b6fcdcbede?pvs=21)"
+IBA 한글 번역,,,언어 변경 기능 (https://www.notion.so/3444921b8b0880a1a80fc382854ab4e9?pvs=21),,,제목 없음 (https://www.notion.so/3444921b8b0880c5babbef304710c433?pvs=21)
+,,,IBA 한글 번역 (https://www.notion.so/IBA-3444921b8b0880978c83f2b880e22a54?pvs=21),,,
+메인 페이지,,,,5,,"IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21), 조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21), 조주기능사 모의시험 (https://www.notion.so/3484921b8b0880689537c6d622a0c6fd?pvs=21), 언어 변경 기능 (https://www.notion.so/3444921b8b0880a1a80fc382854ab4e9?pvs=21)"
+검색,,,조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21),1,,"재료 검색 (https://www.notion.so/3444921b8b088055b650d6bf0b8f10a0?pvs=21), 칵테일 이름 검색 (https://www.notion.so/3444921b8b0880a99dbad8bacfc25cf4?pvs=21)"
+개별 레시피 페이지,,,조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21),5,,"메모 기능 (https://www.notion.so/3484921b8b08808687d1e68d8aa0f0b8?pvs=21), 기본 설명 (https://www.notion.so/3484921b8b0880ac9843d4abe3986f73?pvs=21), ml/ oz 전환 (https://www.notion.so/ml-oz-3484921b8b088034948bffaf9046573d?pvs=21), 글라스 (https://www.notion.so/3484921b8b0880308771fa5cdb2f83c0?pvs=21), 기법 (https://www.notion.so/3484921b8b08803cb03dfaecab2110a2?pvs=21), 가니쉬 (https://www.notion.so/3484921b8b08801887b4df368fd47101?pvs=21), 재료 (https://www.notion.so/3484921b8b0880b0b19bc882cfc8c176?pvs=21), 용량 (https://www.notion.so/3484921b8b0880268a39cb8c0581714e?pvs=21)"
+레시피 DB 구성,,,조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21),5,,
+IBA 페이지,,,메인 페이지 (https://www.notion.so/3444921b8b088090b36cfef76a3a8803?pvs=21),5,,"레시피 DB 구성 (https://www.notion.so/DB-3444921b8b0880d2b819cd7465874254?pvs=21), 개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21), 칵테일 사진 (https://www.notion.so/3484921b8b08804a8061e3a2ed9b9e05?pvs=21), 검색 (https://www.notion.so/3444921b8b0880629eb7edbe61f3cacb?pvs=21), sort (https://www.notion.so/sort-3444921b8b0880afaf9cf610dbd0faa4?pvs=21), 현재 내가 가지고 있는 재료 (https://www.notion.so/3484921b8b088039be23fe1e79d2292c?pvs=21), 내가 가지고 있는 재료로 만들 수 있는 칵테일 정리 (https://www.notion.so/3484921b8b0880f1ab36f218f6e954fa?pvs=21)"
+조주기능사 페이지,,,메인 페이지 (https://www.notion.so/3444921b8b088090b36cfef76a3a8803?pvs=21),5,,"레시피 DB 구성 (https://www.notion.so/DB-3444921b8b0880c0af70f2486250583c?pvs=21), 개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21), 칵테일 사진 (https://www.notion.so/3444921b8b08800db5e4e1f1efb99d46?pvs=21), 검색 (https://www.notion.so/3444921b8b08807c8aeaf45d466e2e8f?pvs=21), 카테고리 분류 (https://www.notion.so/3444921b8b088028b7f6c008e452145d?pvs=21), sort (https://www.notion.so/sort-3444921b8b08804e8466c88259ac75af?pvs=21), 암기 모드 (https://www.notion.so/3484921b8b0880e3a1c6e15c37567242?pvs=21)"
+레시피 DB 구성,,,IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21),5,,
+검색,,,IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21),1,,"칵테일 이름 검색 (https://www.notion.so/3444921b8b0880f088f0fdce24a789ce?pvs=21), 재료 검색 (https://www.notion.so/3444921b8b08800790f9c79f797b93eb?pvs=21)"
+개별 레시피 페이지,,,IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21),5,,"메모 기능 (https://www.notion.so/3484921b8b088035a05ed51671106323?pvs=21), 기본 설명 (https://www.notion.so/3484921b8b08802b8096eb3f42864733?pvs=21), 재료 (https://www.notion.so/3484921b8b0880cf9059f865f8c2d0fe?pvs=21), 용량 (https://www.notion.so/3484921b8b088018b4ececf6fb190772?pvs=21), 제조법 (https://www.notion.so/3484921b8b08808cadb4fb71710949ed?pvs=21), 가니쉬 (https://www.notion.so/3484921b8b0880e0ad17c7817a90a3a4?pvs=21), ml / oz 전환 (https://www.notion.so/ml-oz-3484921b8b088098bd16c5d6875a5e94?pvs=21)"
+카테고리 분류,,,조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21),1,,"기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21), 글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21), 기법별로 (https://www.notion.so/3484921b8b08806a9ad2edc36a654433?pvs=21), 가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21)"
+sort,,,IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21),1,,가나다순 (https://www.notion.so/3484921b8b0880c6856dc8c487e103fc?pvs=21)
+sort,,,조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21),1,,"가나다순 (https://www.notion.so/3484921b8b08801599d6cba3d0313625?pvs=21), 공식 번호순 (https://www.notion.so/3484921b8b08801c9627d3283049c010?pvs=21)"
+칵테일 사진,,,조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21),2,,
+칵테일 이름 검색,,,검색 (https://www.notion.so/3444921b8b0880629eb7edbe61f3cacb?pvs=21),,,
+재료 검색,,,검색 (https://www.notion.so/3444921b8b0880629eb7edbe61f3cacb?pvs=21),,,
+칵테일 이름 검색,,,검색 (https://www.notion.so/3444921b8b08807c8aeaf45d466e2e8f?pvs=21),,,
+재료 검색,,,검색 (https://www.notion.so/3444921b8b08807c8aeaf45d466e2e8f?pvs=21),,,
+조주기능사 모의시험,,,메인 페이지 (https://www.notion.so/3444921b8b088090b36cfef76a3a8803?pvs=21),3,,"실전 연습 (https://www.notion.so/3484921b8b088078a6bce83efb9cb500?pvs=21), 암기 연습 (https://www.notion.so/3484921b8b088010a7d2d7aa1eb6aff5?pvs=21)"
+메모 기능,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),1,,
+메모 기능,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21),1,,
+기주별로,,,카테고리 분류 (https://www.notion.so/3444921b8b088028b7f6c008e452145d?pvs=21),,,"위스키 (https://www.notion.so/3484921b8b0880e79226d49cc851c98b?pvs=21), 보드카 (https://www.notion.so/3484921b8b088011a38cda6bf9a6e191?pvs=21), 럼 (https://www.notion.so/3484921b8b0880c7959ced2b7edd6ef1?pvs=21), 데킬라 (https://www.notion.so/3484921b8b088088ba68c02d89a04744?pvs=21), 브랜디 (https://www.notion.so/3484921b8b08806d90c1c5ff426b8048?pvs=21), 진 (https://www.notion.so/3484921b8b08807c8d3aca3d7c1b1685?pvs=21), 리큐르 (https://www.notion.so/3484921b8b08807aa2afcbd2f6557647?pvs=21), 전통주 (https://www.notion.so/3484921b8b08805893a6eea41e16ef64?pvs=21), 와인 (https://www.notion.so/3484921b8b088052bb3ad4b64b1ccce2?pvs=21), 버진 (https://www.notion.so/3484921b8b08806b9ed5df3be9c7752f?pvs=21)"
+글라스별로,,,카테고리 분류 (https://www.notion.so/3444921b8b088028b7f6c008e452145d?pvs=21),,,"칵테일 (https://www.notion.so/3484921b8b088094999bdf7d7835ec0e?pvs=21), 올드패션드 (https://www.notion.so/3484921b8b0880db8860d14e19f6c9ff?pvs=21), 하이볼 (https://www.notion.so/3484921b8b0880b99ad0c4fcfd5491ac?pvs=21), 필스너 (https://www.notion.so/3484921b8b0880078c38de9501526ffa?pvs=21), 콜린스 (https://www.notion.so/3484921b8b088011a4e5c0e8dd8828ac?pvs=21), 사워 (https://www.notion.so/3484921b8b0880328d44c9465ee48f7e?pvs=21), 리큐르 (https://www.notion.so/3484921b8b0880debfe8d883dc981645?pvs=21), 쉐리와인 (https://www.notion.so/3484921b8b0880fca081e411c558afea?pvs=21), 와인 (https://www.notion.so/3484921b8b08802ebb37d46f1a1a9ef5?pvs=21), 소서샴페인 (https://www.notion.so/3484921b8b0880a38fffe9c2b043e17f?pvs=21), 플룻샴페인 (https://www.notion.so/3484921b8b08806eb253f8325377e3dc?pvs=21)"
+기법별로,,,카테고리 분류 (https://www.notion.so/3444921b8b088028b7f6c008e452145d?pvs=21),,,"스터 (https://www.notion.so/3484921b8b088021a229e73cb53f6b31?pvs=21), 쉐이크 (https://www.notion.so/3484921b8b0880c38cabd6819ddc2cc3?pvs=21), 빌드 (https://www.notion.so/3484921b8b088008a307cafa056e17e0?pvs=21), 플로트 (https://www.notion.so/3484921b8b088053ac17db86f5a11aba?pvs=21), 쉐이크/빌드 (https://www.notion.so/3484921b8b088048af44f3f1806bfa8d?pvs=21), 블렌드 (https://www.notion.so/3484921b8b088062a95edec4d8a613f4?pvs=21)"
+가니쉬별로,,,카테고리 분류 (https://www.notion.so/3444921b8b088028b7f6c008e452145d?pvs=21),,,"레몬 슬라이스 (https://www.notion.so/3484921b8b0880a9b082dc85994e3a14?pvs=21), 사과 슬라이스 (https://www.notion.so/3484921b8b088026b176fafe1f6b1840?pvs=21), 레몬 웨지 (https://www.notion.so/3484921b8b0880288848c46a36dd4d8f?pvs=21), 트위스트 레몬 필 (https://www.notion.so/3484921b8b0880a5b72ae9c98df96552?pvs=21), 트위스트 오렌지 필 (https://www.notion.so/3484921b8b0880bbaf1ad8a3f31426e0?pvs=21), 오랜지 슬라이스/체리 (https://www.notion.so/3484921b8b0880d49109c5044b1f906f?pvs=21), 파인애플 웨지/체리 (https://www.notion.so/3484921b8b08803ca1def58980b319b0?pvs=21), 레몬 슬라이스/체리 (https://www.notion.so/3484921b8b0880648f9ada74f7059fdb?pvs=21), 올리브 (https://www.notion.so/3484921b8b088074a0a4c101bd49d390?pvs=21), 소금 리밍 (https://www.notion.so/3484921b8b08802db4eff842663ba9c5?pvs=21), 넛맥 파우더 (https://www.notion.so/3484921b8b0880718799e83e468baea3?pvs=21), 제목 없음 (https://www.notion.so/3484921b8b08809fb11bdfd14bb420fa?pvs=21)"
+위스키,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+보드카,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+럼,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+데킬라,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+브랜디,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+진,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+리큐르,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+전통주,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+와인,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+버진,,,기주별로 (https://www.notion.so/3484921b8b08803eb0e6fe0f7f415bf0?pvs=21),,,
+칵테일,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+올드패션드,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+하이볼,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+필스너,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+콜린스,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+사워,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+리큐르,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+쉐리와인,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+와인,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+소서샴페인,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+플룻샴페인,,,글라스별로 (https://www.notion.so/3484921b8b08805fa851d692c1cf43b7?pvs=21),,,
+스터,,,기법별로 (https://www.notion.so/3484921b8b08806a9ad2edc36a654433?pvs=21),,,
+쉐이크,,,기법별로 (https://www.notion.so/3484921b8b08806a9ad2edc36a654433?pvs=21),,,
+빌드,,,기법별로 (https://www.notion.so/3484921b8b08806a9ad2edc36a654433?pvs=21),,,
+플로트,,,기법별로 (https://www.notion.so/3484921b8b08806a9ad2edc36a654433?pvs=21),,,
+쉐이크/빌드,,,기법별로 (https://www.notion.so/3484921b8b08806a9ad2edc36a654433?pvs=21),,,
+레몬 슬라이스,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+사과 슬라이스,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+레몬 웨지,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+트위스트 레몬 필,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+트위스트 오렌지 필,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+오랜지 슬라이스/체리,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+파인애플 웨지/체리,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+블렌드,,,기법별로 (https://www.notion.so/3484921b8b08806a9ad2edc36a654433?pvs=21),,,
+레몬 슬라이스/체리,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+올리브,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+소금 리밍,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+넛맥 파우더,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+,,,가니쉬별로 (https://www.notion.so/3484921b8b088044bc0dee696c49dfba?pvs=21),,,
+가나다순,,,sort (https://www.notion.so/sort-3444921b8b08804e8466c88259ac75af?pvs=21),,,
+공식 번호순,,,sort (https://www.notion.so/sort-3444921b8b08804e8466c88259ac75af?pvs=21),,,
+sort 가나다순 → 알파벳순,,,언어 변경 기능 (https://www.notion.so/3444921b8b0880a1a80fc382854ab4e9?pvs=21),,,
+기본 설명,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),1,,
+글라스,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),2,,
+기법,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),2,,
+재료,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),2,,
+용량,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),2,,
+가니쉬,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),2,,
+칵테일 사진,,,IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21),2,,
+현재 내가 가지고 있는 재료,,,IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21),1,,
+내가 가지고 있는 재료로 만들 수 있는 칵테일 정리,,,IBA 페이지 (https://www.notion.so/IBA-3444921b8b088078a65edd8de73c8296?pvs=21),1,,
+가나다순,,,sort (https://www.notion.so/sort-3444921b8b0880afaf9cf610dbd0faa4?pvs=21),,,
+기본 설명,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21),1,,
+재료,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21),2,,
+용량,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21),2,,
+제조법,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21),2,,
+가니쉬,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21),2,,
+암기 모드,,,조주기능사 페이지 (https://www.notion.so/3444921b8b0880328b1be89bc01f4a27?pvs=21),1,,
+실전 연습,,,조주기능사 모의시험 (https://www.notion.so/3484921b8b0880689537c6d622a0c6fd?pvs=21),,,"3가지 술 랜덤 선택 (https://www.notion.so/3-3484921b8b0880aea04ef36a7535b342?pvs=21), 7분 타이머 (https://www.notion.so/7-3484921b8b088074bfe0d0c4ba41c062?pvs=21)"
+암기 연습,,,조주기능사 모의시험 (https://www.notion.so/3484921b8b0880689537c6d622a0c6fd?pvs=21),,,"3가지 술 랜덤 선택 (https://www.notion.so/3-3484921b8b0880619c93f731cb411c47?pvs=21), 글라스 종류 (https://www.notion.so/3484921b8b08800f86b5daf129731304?pvs=21), 기법 종류 (https://www.notion.so/3484921b8b088015b65ddbc8e27ab0f1?pvs=21), 가니쉬 종류 (https://www.notion.so/3484921b8b0880ff8ddde00263d6d6fa?pvs=21), 재료 종류 (https://www.notion.so/3484921b8b0880d3ab31e9915ca9c694?pvs=21), 용량 종류 (https://www.notion.so/3484921b8b0880dfbaeae30d021fdf56?pvs=21)"
+7분 타이머,,,실전 연습 (https://www.notion.so/3484921b8b088078a6bce83efb9cb500?pvs=21),,,
+3가지 술 랜덤 선택,,,실전 연습 (https://www.notion.so/3484921b8b088078a6bce83efb9cb500?pvs=21),,,
+3가지 술 랜덤 선택,,,암기 연습 (https://www.notion.so/3484921b8b088010a7d2d7aa1eb6aff5?pvs=21),,,
+글라스 종류,,,암기 연습 (https://www.notion.so/3484921b8b088010a7d2d7aa1eb6aff5?pvs=21),,,
+기법 종류,,,암기 연습 (https://www.notion.so/3484921b8b088010a7d2d7aa1eb6aff5?pvs=21),,,
+가니쉬 종류,,,암기 연습 (https://www.notion.so/3484921b8b088010a7d2d7aa1eb6aff5?pvs=21),,,
+재료 종류,,,암기 연습 (https://www.notion.so/3484921b8b088010a7d2d7aa1eb6aff5?pvs=21),,,
+용량 종류,,,암기 연습 (https://www.notion.so/3484921b8b088010a7d2d7aa1eb6aff5?pvs=21),,,
+ml / oz 전환,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b08807d991ee72b1d3d67d6?pvs=21),1,,
+ml/ oz 전환,,,개별 레시피 페이지 (https://www.notion.so/3444921b8b0880799cd5e4933d4d23f3?pvs=21),1,,

@@ -1,0 +1,32 @@
+{
+  "name": "cocktail-study-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "parse:rcp": "node scripts/parse-rcp.mjs",
+    "build:dataset": "node scripts/build-korean-cert-dataset.mjs",
+    "build:seed-preview": "node scripts/build-prisma-seed-preview.mjs",
+    "seed": "prisma db seed"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "next": "15.3.5",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.0",
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "prisma": "6.19.0",
+    "tsx": "4.20.6",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cocktail Study Mobile UI Prototype</title>
+    <style>
+      :root {
+        --paper: #f7efe2;
+        --paper-deep: #eadcc7;
+        --ink: #251a12;
+        --muted: #7b6858;
+        --line: #d8c4aa;
+        --orange: #c9652c;
+        --orange-soft: #f4c48f;
+        --green: #6f7d49;
+        --cream: #fff9ef;
+        --shadow: 0 22px 70px rgba(63, 40, 18, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(201, 101, 44, 0.2), transparent 26%),
+          radial-gradient(circle at 84% 8%, rgba(111, 125, 73, 0.2), transparent 24%),
+          linear-gradient(145deg, #312116 0%, #8c5835 48%, #e4c39a 100%);
+        color: var(--ink);
+        font-family: "Avenir Next", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      }
+
+      .phone {
+        width: min(390px, 100vw);
+        height: min(780px, 100vh);
+        overflow: hidden;
+        position: relative;
+        background:
+          linear-gradient(180deg, rgba(255, 249, 239, 0.96), rgba(247, 239, 226, 0.98)),
+          repeating-linear-gradient(90deg, rgba(216, 196, 170, 0.16) 0, rgba(216, 196, 170, 0.16) 1px, transparent 1px, transparent 14px);
+        border: 10px solid #1d1510;
+        border-radius: 44px;
+        box-shadow: var(--shadow);
+      }
+
+      .screen {
+        height: 100%;
+        padding: 16px 16px 88px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .status {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .hero {
+        padding: 14px;
+        border: 1px solid rgba(216, 196, 170, 0.9);
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at top right, rgba(244, 196, 143, 0.75), transparent 36%),
+          linear-gradient(150deg, #fff7e7, #ecd7bd);
+        box-shadow: 0 18px 45px rgba(75, 46, 25, 0.14);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.52);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        margin: 10px 0 6px;
+        max-width: 240px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .stat {
+        padding: 10px 11px;
+        border-radius: 16px;
+        background: rgba(255, 249, 239, 0.78);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .quick {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .quick button {
+        min-height: 50px;
+        border: 0;
+        border-radius: 18px;
+        background: var(--ink);
+        color: var(--cream);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        box-shadow: 0 12px 24px rgba(37, 26, 18, 0.18);
+      }
+
+      .quick button:nth-child(2) {
+        background: var(--orange);
+      }
+
+      .quick button:nth-child(3) {
+        background: var(--green);
+      }
+
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin: 0 2px 10px;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .section-title a {
+        color: var(--orange);
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 249, 239, 0.9);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        overflow: auto;
+        margin: 12px -18px 12px 0;
+        padding-right: 18px;
+      }
+
+      .chip {
+        flex: 0 0 auto;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 249, 239, 0.72);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .chip.active {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .category-card {
+        min-height: 54px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 249, 239, 0.78);
+        box-shadow: 0 8px 18px rgba(75, 46, 25, 0.06);
+      }
+
+      .category-card strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .category-card span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .cocktail-card {
+        margin-top: auto;
+        padding: 14px;
+        border-radius: 24px;
+        background: #2c2118;
+        color: var(--cream);
+        box-shadow: 0 18px 36px rgba(44, 33, 24, 0.22);
+      }
+
+      .cocktail-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: start;
+        margin-bottom: 10px;
+      }
+
+      .cocktail-title h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 24px;
+        letter-spacing: -0.04em;
+      }
+
+      .cocktail-title p {
+        margin: 4px 0 0;
+        color: #d8c4aa;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .badge {
+        align-self: start;
+        padding: 7px 9px;
+        border-radius: 12px;
+        background: var(--orange-soft);
+        color: #5c341a;
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .fact-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .fact {
+        padding: 8px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .fact span {
+        display: block;
+        color: #d8c4aa;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .fact strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+      }
+
+      .ingredient-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .ingredient-pill {
+        padding: 7px 9px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--cream);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .tabbar {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 14px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 8px;
+        border: 1px solid rgba(216, 196, 170, 0.9);
+        border-radius: 26px;
+        background: rgba(255, 249, 239, 0.92);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 16px 35px rgba(63, 40, 18, 0.16);
+      }
+
+      .tab {
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        border-radius: 18px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .tab.active {
+        background: var(--ink);
+        color: var(--cream);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone" aria-label="Mobile app prototype">
+      <section class="screen">
+        <div class="status">
+          <span>9:41</span>
+          <span>Cert Mode</span>
+        </div>
+
+        <section class="hero">
+          <span class="eyebrow">KOREAN CERT · MOBILE STUDY</span>
+          <h1>오늘은 3잔만 완벽하게.</h1>
+          <p>오늘 볼 레시피 하나와 학습 진입만 남겨, 홈에서 판단할 일을 줄였습니다.</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>40</strong>
+              <span>cert recipes</span>
+            </div>
+            <div class="stat">
+              <strong>7m</strong>
+              <span>practice timer</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="quick">
+          <button>랜덤 3종</button>
+          <button>암기 시작</button>
+        </div>
+
+        <div class="section-title">
+          <h2>카테고리</h2>
+          <a href="#">열기</a>
+        </div>
+
+        <div class="category-grid" aria-label="Recipe category groups">
+          <div class="category-card">
+            <strong>기주별</strong>
+            <span>Gin, Rum, Vodka...</span>
+          </div>
+          <div class="category-card">
+            <strong>글라스별</strong>
+            <span>Cocktail, Highball...</span>
+          </div>
+          <div class="category-card">
+            <strong>기법별</strong>
+            <span>Shake, Build, Stir...</span>
+          </div>
+          <div class="category-card">
+            <strong>가니쉬별</strong>
+            <span>Cherry, Olive, Twist...</span>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>오늘의 칵테일</h2>
+          <a href="#">보기</a>
+        </div>
+
+        <section class="cocktail-card">
+          <div class="cocktail-head">
+            <div class="cocktail-title">
+              <h2>Dry Martini</h2>
+              <p>Cocktail Glass · Green Olive · Stir</p>
+            </div>
+            <span class="badge">#03</span>
+          </div>
+
+          <div class="fact-row">
+            <div class="fact">
+              <span>Glass</span>
+              <strong>Cocktail</strong>
+            </div>
+            <div class="fact">
+              <span>Garnish</span>
+              <strong>Olive</strong>
+            </div>
+            <div class="fact">
+              <span>Method</span>
+              <strong>Stir</strong>
+            </div>
+          </div>
+
+          <div class="ingredient-preview">
+            <span class="ingredient-pill">Gin 2oz</span>
+            <span class="ingredient-pill">Dry Vermouth 1/3oz</span>
+          </div>
+        </section>
+      </section>
+
+      <nav class="tabbar" aria-label="Primary navigation">
+        <div class="tab active">홈</div>
+        <div class="tab">레시피</div>
+        <div class="tab">연습</div>
+        <div class="tab">내 정보</div>
+      </nav>
+    </main>
+  </body>
+</html>
