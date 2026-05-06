@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import type { RecipeDataset, RecipeRecord } from "@/lib/types";
 
 export type RecipeGroupKey = "base" | "glass" | "technique" | "garnish";
+export type RecipeSource = "KOREAN_CERT" | "iba";
 
 const techniqueKoMap: Record<string, string> = {
   STIR: "스터",
@@ -109,6 +110,625 @@ const ingredientKoMap: Record<string, string> = {
   Bokbunja: "복분자주",
   Sprite: "스프라이트",
 };
+
+const ibaCategoryKoMap: Record<string, string> = {
+  "The unforgettables": "잊을 수 없는 클래식",
+  "Contemporary Classics": "컨템퍼러리 클래식",
+  "New Era": "뉴 에라",
+};
+
+const ibaNameKoMap: Record<string, string> = {
+  Alexander: "알렉산더",
+  Americano: "아메리카노",
+  "Angel Face": "엔젤 페이스",
+  Aviation: "에비에이션",
+  "Bee's Knees": "비스 니즈",
+  Bellini: "벨리니",
+  "Between the Sheets": "비트윈 더 시츠",
+  "Black Russian": "블랙 러시안",
+  "Bloody Mary": "블러디 메리",
+  Boulevardier: "불바디에",
+  Bramble: "브램블",
+  "Brandy Crusta": "브랜디 크루스타",
+  Caipirinha: "카이피리냐",
+  Canchanchara: "칸찬차라",
+  Cardinale: "카르디날레",
+  Casino: "카지노",
+  "Champagne Cocktail": "샴페인 칵테일",
+  "Chartreuse Swizzle": "샤르트뢰즈 스위즐",
+  "Clover Club": "클로버 클럽",
+  "Corpse Reviver #2": "콥스 리바이버 넘버 2",
+  Cosmopolitan: "코스모폴리탄",
+  "Cuba Libre": "쿠바 리브레",
+  Daiquiri: "다이키리",
+  "Dark 'N' Stormy": "다크 앤 스토미",
+  "Don's Special Daiquiri": "돈스 스페셜 다이키리",
+  "Dry Martini": "드라이 마티니",
+  "Espresso Martini": "에스프레소 마티니",
+  Fernandito: "페르난디토",
+  "French 75": "프렌치 75",
+  "French Connection": "프렌치 커넥션",
+  "French Martini": "프렌치 마티니",
+  Garibaldi: "가리발디",
+  "Gin Basil Smash": "진 바질 스매시",
+  "Gin Fizz": "진 피즈",
+  "Grand Margarita": "그랜드 마가리타",
+  Grasshopper: "그래스호퍼",
+  "Hanky Panky": "행키 팽키",
+  "Hemingway Special": "헤밍웨이 스페셜",
+  "Horse's Neck": "홀스 넥",
+  "IBA Tiki": "IBA 티키",
+  Illegal: "일리걸",
+  "Irish Coffee": "아이리시 커피",
+  "John Collins": "존 콜린스",
+  "Jungle Bird": "정글 버드",
+  Kir: "키르",
+  "Last Word": "라스트 워드",
+  "Lemon Drop Martini": "레몬 드롭 마티니",
+  "Long Island Iced Tea": "롱 아일랜드 아이스 티",
+  "Mai-Tai": "마이 타이",
+  Manhattan: "맨해튼",
+  Margarita: "마가리타",
+  Martinez: "마티네즈",
+  "Mary Pickford": "메리 픽퍼드",
+  Mimosa: "미모사",
+  "Mint Julep": "민트 줄렙",
+  "Missionary's Downfall": "미셔너리스 다운폴",
+  Mojito: "모히토",
+  "Monkey Gland": "몽키 글랜드",
+  "Moscow Mule": "모스코 뮬",
+  "Naked and Famous": "네이키드 앤 페이머스",
+  Negroni: "네그로니",
+  "New York Sour": "뉴욕 사워",
+  "Old Cuban": "올드 쿠반",
+  "Old Fashioned": "올드 패션드",
+  Paloma: "팔로마",
+  "Paper Plane": "페이퍼 플레인",
+  Paradise: "파라다이스",
+  Penicillin: "페니실린",
+  "Pina Colada": "피나 콜라다",
+  "Pisco Punch": "피스코 펀치",
+  "Pisco Sour": "피스코 사워",
+  "Planters Punch": "플랜터스 펀치",
+  "Porn Star Martini": "폰 스타 마티니",
+  "Porto Flip": "포르토 플립",
+  "Rabo de Galo": "하부 지 갈루",
+  "Ramos Fizz": "라모스 피즈",
+  "Remember the Maine": "리멤버 더 메인",
+  "Russian Spring Punch": "러시안 스프링 펀치",
+  "Rusty Nail": "러스티 네일",
+  Sazerac: "사제락",
+  "Sea Breeze": "시브리즈",
+  "Sex on the Beach": "섹스 온 더 비치",
+  "Sherry Cobbler": "셰리 코블러",
+  Sidecar: "사이드카",
+  "Singapore Sling": "싱가포르 슬링",
+  "South Side": "사우스 사이드",
+  "Spicy Fifty": "스파이시 피프티",
+  Spritz: "스프리츠",
+  Stinger: "스팅어",
+  "Suffering Bastard": "서퍼링 배스터드",
+  "Tequila Sunrise": "데킬라 선라이즈",
+  "Three Dots and a Dash": "쓰리 닷츠 앤 어 대시",
+  Tipperary: "티퍼레리",
+  "Tommy's Margarita": "토미스 마가리타",
+  "Trinidad Sour": "트리니다드 사워",
+  Tuxedo: "턱시도",
+  "Ve.N.To": "베.엔.토",
+  Vesper: "베스퍼",
+  "Vieux Carré": "비유 카레",
+  "Whiskey Sour": "위스키 사워",
+  "White Lady": "화이트 레이디",
+  Zombie: "좀비",
+};
+
+const koreanCertNameKoOverrides: Record<string, string> = {
+  blackrussian: "블랙 러시안",
+  boulevardier: "불바디에",
+  cosmopolitan: "코스모폴리탄",
+  cubalibre: "쿠바 리브레",
+  daiquiri: "다이키리",
+  drymartini: "드라이 마티니",
+  ginfizz: "진 피즈",
+  grasshopper: "그래스호퍼",
+  kir: "키르",
+  longislandicedtea: "롱 아일랜드 아이스 티",
+  manhattan: "맨해튼",
+  margarita: "마가리타",
+  moscowmule: "모스코 뮬",
+  negroni: "네그로니",
+  oldfashioned: "올드 패션드",
+  pinacolada: "피나 콜라다",
+  rustynail: "러스티 네일",
+  sidecar: "사이드카",
+  singaporesling: "싱가포르 슬링",
+  tequilasunrise: "데킬라 선라이즈",
+  whiskeysour: "위스키 사워",
+  maitai: "마이 타이",
+  seabreeze: "시브리즈",
+};
+
+const ibaPhraseKoMap: Record<string, string> = {
+  "Orange Juice": "오렌지 주스",
+  "Lime Juice": "라임 주스",
+  "Lemon Juice": "레몬 주스",
+  "Fresh Lime Juice": "라임 주스",
+  "Fresh Lemon Juice": "레몬 주스",
+  "Fresh Orange Juice": "오렌지 주스",
+  "Fresh Pineapple Juice": "파인애플 주스",
+  "Fresh Cream": "생크림",
+  Cream: "크림",
+  "Egg White": "계란 흰자",
+  "Egg Yolk": "계란 노른자",
+  "Simple Syrup": "심플 시럽",
+  "Sugar Syrup": "설탕 시럽",
+  "Grenadine Syrup": "그레나딘 시럽",
+  "Honey Syrup": "허니 시럽",
+  "Honey Mix": "허니 믹스",
+  "Demerara sugar syrup": "데메라라 설탕 시럽",
+  "Passion Fruit Syrup": "패션프루트 시럽",
+  "Passion Fruit Puree": "패션프루트 퓌레",
+  "Orgeat Syrup": "오르자트 시럽",
+  "Orange Bitters": "오렌지 비터스",
+  "Aromatic Bitters": "아로마틱 비터스",
+  "Angostura Bitters": "앙고스투라 비터스",
+  "Peychaud's Bitters": "페이쇼즈 비터스",
+  "Soda Water": "소다 워터",
+  "Sparkling Wine": "스파클링 와인",
+  Champagne: "샴페인",
+  Prosecco: "프로세코",
+  Cognac: "코냑",
+  Cointreau: "코앵트로",
+  Absinthe: "압생트",
+  Calvados: "칼바도스",
+  "Dry Vermouth": "드라이 베르무트",
+  "Sweet Vermouth": "스위트 베르무트",
+  "Sweet Red Vermouth": "스위트 레드 베르무트",
+  "Red Tawny Port Wine": "레드 토니 포트 와인",
+  "Dry White Wine": "드라이 화이트 와인",
+  "Coffee Liqueur": "커피 리큐르",
+  "Raspberry Liqueur": "라즈베리 리큐르",
+  "Passion Fruit Liqueur": "패션프루트 리큐르",
+  "Peach Schnapps": "피치 슈냅스",
+  "Peach Brandy": "피치 브랜디",
+  "Green Chartreuse": "그린 샤르트뢰즈",
+  "Yellow Chartreuse": "옐로 샤르트뢰즈",
+  "Grand Marnier": "그랑 마르니에",
+  "Maraschino Luxardo": "마라스키노 룩사르도",
+  "Maraschino Cherry": "마라스키노 체리",
+  "Bitter Campari": "캄파리",
+  "Crème de Cacao (Brown)": "크렘 드 카카오",
+  "Crème de Cacao (White)": "크렘 드 카카오",
+  "Crème de Cacao": "크렘 드 카카오",
+  "White Peach Puree": "화이트 피치 퓌레",
+  "White Cane Sugar": "화이트 케인 설탕",
+  "1 Lime cut into small wedges": "라임",
+  Cachaça: "카샤사",
+  Cachaca: "카샤사",
+  "Old Tom Gin": "올드 톰 진",
+  "Dry Gin": "드라이 진",
+  "London Dry Gin": "런던 드라이 진",
+  "Irish Whiskey": "아이리시 위스키",
+  "Rye Whiskey": "라이 위스키",
+  "Bourbon Whiskey": "버번 위스키",
+  "Scotch Whisky": "스카치 위스키",
+  "White Rum": "화이트 럼",
+  "Aged Rum": "에이지드 럼",
+  "Dark Rum": "다크 럼",
+  "Jamaican Rum": "자메이카 럼",
+  "Ginger Beer": "진저 비어",
+  "Ginger Ale": "진저에일",
+  "Tomato Juice": "토마토 주스",
+  "Grapefruit Juice": "자몽 주스",
+  "Cranberry Juice": "크랜베리 주스",
+  "Pineapple Juice": "파인애플 주스",
+  "Mint Leaves": "민트 잎",
+  "Mint Sprigs": "민트 스프리그",
+  "Lemon Zest": "레몬 제스트",
+  "Orange Zest": "오렌지 제스트",
+  "Lime Wedge": "라임 웨지",
+  "Lemon Wedge": "레몬 웨지",
+  "Orange Slice": "오렌지 슬라이스",
+  "Lemon Slice": "레몬 슬라이스",
+  "Pineapple Wedge": "파인애플 웨지",
+};
+
+const ibaWordKoMap: Record<string, string> = {
+  Fresh: "",
+  Lime: "라임",
+  Lemon: "레몬",
+  Orange: "오렌지",
+  Pineapple: "파인애플",
+  Grapefruit: "자몽",
+  Cranberry: "크랜베리",
+  Coffee: "커피",
+  Vanilla: "바닐라",
+  Honey: "허니",
+  Passion: "패션",
+  Fruit: "프루트",
+  Juice: "주스",
+  Syrup: "시럽",
+  Puree: "퓌레",
+  Cream: "크림",
+  Milk: "우유",
+  Sugar: "설탕",
+  Water: "워터",
+  Soda: "소다",
+  Sparkling: "스파클링",
+  White: "화이트",
+  Black: "블랙",
+  Red: "레드",
+  Green: "그린",
+  Yellow: "옐로",
+  Dark: "다크",
+  Dry: "드라이",
+  Sweet: "스위트",
+  Gold: "골드",
+  Jamaican: "자메이카",
+  Cuban: "쿠반",
+  Puerto: "푸에르토",
+  Rican: "리칸",
+  London: "런던",
+  Old: "올드",
+  Rum: "럼",
+  Gin: "진",
+  Vodka: "보드카",
+  Whiskey: "위스키",
+  Whisky: "위스키",
+  Brandy: "브랜디",
+  Tequila: "데킬라",
+  Mezcal: "메스칼",
+  Pisco: "피스코",
+  Cognac: "코냑",
+  Champagne: "샴페인",
+  Prosecco: "프로세코",
+  Vermouth: "베르무트",
+  Campari: "캄파리",
+  Aperol: "아페롤",
+  Cointreau: "코앵트로",
+  Absinthe: "압생트",
+  Curacao: "큐라소",
+  Benedictine: "베네딕틴",
+  Bénédictine: "베네딕틴",
+  DOM: "DOM",
+  Drambuie: "드람뷔",
+  Chartreuse: "샤르트뢰즈",
+  Maraschino: "마라스키노",
+  Luxardo: "룩사르도",
+  Grenadine: "그레나딘",
+  Orgeat: "오르자트",
+  Falernum: "팔레넘",
+  Fernet: "페르넷",
+  Branca: "브랑카",
+  Lillet: "릴레",
+  Blanc: "블랑",
+  Kahlúa: "칼루아",
+  Kahlua: "칼루아",
+  Amaretto: "아마레토",
+  Frangelico: "프란젤리코",
+  Cynar: "치나르",
+  Amaro: "아마로",
+  Nonino: "노니노",
+  Angostura: "앙고스투라",
+  "Peychaud's": "페이쇼즈",
+  Elderflower: "엘더플라워",
+  Cordial: "코디얼",
+  Basil: "바질",
+  Mint: "민트",
+  Leaves: "잎",
+  Sprigs: "스프리그",
+  Bitters: "비터스",
+  Beer: "비어",
+  Ale: "에일",
+  Cola: "콜라",
+  Tomato: "토마토",
+  Cherry: "체리",
+  Olive: "올리브",
+  Nutmeg: "넛맥",
+  Wedge: "웨지",
+  Slice: "슬라이스",
+  Twist: "트위스트",
+  Zest: "제스트",
+};
+
+const ibaInstructionSentenceKoMap: Record<string, string> = {
+  "Pour all ingredients into cocktail shaker filled with ice cubes": "모든 재료를 얼음을 채운 칵테일 셰이커에 넣는다",
+  "Shake and strain into a chilled cocktail glass": "셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Mix the ingredients directly in an old fashioned glass filled with ice cubes": "얼음을 채운 올드 패션드 글라스에 재료를 직접 넣고 섞는다",
+  "Add a splash of Soda Water": "소량의 소다 워터를 더한다",
+  "Stir gently": "가볍게 젓는다",
+  "Add all ingredients into a cocktail shaker": "모든 재료를 칵테일 셰이커에 넣는다",
+  "Shake with cracked ice and strain into a chilled cocktail glass": "크랙드 아이스와 함께 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Stir honey with lemon and orange juices until it dissolves, add gin and shake with ice": "허니와 레몬 주스, 오렌지 주스를 저어 녹인 뒤 진을 넣고 얼음과 함께 셰이크한다",
+  "Strain into a chilled cocktail glass": "차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Pour peach puree into the mixing glass with ice, add the Prosecco wine": "얼음이 든 믹싱 글라스에 피치 퓌레를 넣고 프로세코를 더한다",
+  "Stir gently and pour in a chilled flute glass": "가볍게 젓고 차갑게 식힌 플루트 글라스에 따른다",
+  "Shake with ice and strain into a chilled cocktail glass": "얼음과 함께 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Pour the ingredients into the old fashioned glass filled with ice cubes": "얼음을 채운 올드 패션드 글라스에 재료를 따른다",
+  "strain ingredients into old fashioned glass filled with ice": "얼음을 담은 올드 패션드 글라스에 따라낸다",
+  "Stir gently all the ingredients in a mixing glass with ice, pour into rocks glass": "얼음이 든 믹싱 글라스에서 모든 재료를 가볍게 젓고 록스 글라스에 따른다",
+  "Pour all ingredients into mixing glass with ice cubes": "얼음을 채운 믹싱 글라스에 모든 재료를 넣는다",
+  "Stir well": "잘 젓는다",
+  "Strain into chilled cocktail glass": "차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Pour all ingredients into cocktail shaker except the Crème de Mûre, shake well with ice, strain into chilled old fashioned glass filled with crushed ice, then pour the blackberry liqueur (Crème de Mûre) over the top of the drink, in a circular motion": "크렘 드 뮈르를 제외한 모든 재료를 셰이커에 넣고 얼음과 함께 잘 셰이크한 뒤 크러시드 아이스를 채운 차가운 올드 패션드 글라스에 따라낸다. 마지막으로 블랙베리 리큐르를 잔 위에 원을 그리듯 천천히 올린다",
+  "Mix together all ingredients with ice cubes in a mixing glass and strain into a prepared slim cocktail glass": "믹싱 글라스에 얼음과 모든 재료를 넣고 섞은 뒤 준비된 슬림 칵테일 글라스에 따라낸다",
+  "Place lime and sugar into a double old fashioned glass and muddle gently": "더블 올드 패션드 글라스에 라임과 설탕을 넣고 가볍게 머들링한다",
+  "Fill the glass with cracked ice and add Cachaça": "잔에 크랙드 아이스를 채우고 카샤사를 더한다",
+  "Stir gently to involve ingredients": "재료가 잘 어우러지도록 가볍게 젓는다",
+  "Mix honey with water and lime juice and spread the mixture on the bottom and sides of the glass": "허니와 물, 라임 주스를 섞어 잔 바닥과 벽면에 고르게 퍼지게 한다",
+  "Add cracked ice, and then the rum": "크랙드 아이스를 넣고 그 위에 럼을 더한다",
+  "End by energetically stirring from bottom to top": "마지막으로 아래에서 위로 힘 있게 저어 마무리한다",
+  "Pour all ingredients into cocktails shaker, shake well with ice, strain into chilled rocks glass with ice": "모든 재료를 셰이커에 넣고 얼음과 함께 잘 셰이크한 뒤 얼음을 담은 차가운 록스 글라스에 따라낸다",
+  "Place the sugar cube with 2 dashes of bitters in a large Champagne glass, add the cognac": "큰 샴페인 글라스에 설탕 큐브와 비터스 두 대시를 넣고 코냑을 더한다",
+  "Pour gently chilled Champagne": "차갑게 식힌 샴페인을 천천히 따른다",
+  "Pour all ingredients into a tall glass, add pebble ice": "톨 글라스에 모든 재료를 넣고 페블 아이스를 더한다",
+  "With the help of a swizzle stick (or cocktail spoon) mix vigorously, complete by filling the glass with more pebble ice": "스위즐 스틱이나 바 스푼으로 강하게 섞고, 잔을 페블 아이스로 가득 채운다",
+  "Pour all ingredients into cocktails shaker, shake well with ice, strain into chilled cocktail glass": "모든 재료를 셰이커에 넣고 얼음과 함께 잘 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Pour all ingredients into shaker with ice": "모든 재료를 얼음이 든 셰이커에 넣는다",
+  "Shake well and strain in chilled cocktail glass": "잘 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Add all ingredients into cocktail shaker filled with ice": "얼음을 채운 칵테일 셰이커에 모든 재료를 넣는다",
+  "Shake well and strain into large cocktail glass": "잘 셰이크한 뒤 큰 칵테일 글라스에 따라낸다",
+  "Build all ingredients in a highball glass filled with ice": "얼음을 채운 하이볼 글라스에 모든 재료를 차례로 넣는다",
+  "In a cocktail shaker add all ingredients": "셰이커에 모든 재료를 넣는다",
+  "Stir well to dissolve the sugar": "설탕이 녹을 때까지 잘 젓는다",
+  "Add ice and shake": "얼음을 넣고 셰이크한다",
+  "In a highball glass filled with ice pour the ginger beer and top floating with the Rum": "얼음을 채운 하이볼 글라스에 진저 비어를 붓고 럼을 위에 띄운다",
+  "Blend for a few seconds in a milkshake mixer with crushed ice and pour into a footed copo glass": "크러시드 아이스와 함께 밀크셰이크 믹서에서 몇 초간 블렌딩한 뒤 풋티드 코포 글라스에 따른다",
+  "Fill the glass with more crushed ice": "잔을 크러시드 아이스로 채운다",
+  "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass": "모든 재료를 셰이커에 넣고 얼음과 함께 잘 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다",
+  "Pour the Fernet Branca into a double old fashioned glass with ice, fill the glass up with Cola": "얼음을 담은 더블 올드 패션드 글라스에 페르넷 브랑카를 붓고 콜라로 채운다",
+  "Gently stir": "가볍게 젓는다",
+  "Pour all the ingredients, except Champagne, into a shaker": "샴페인을 제외한 모든 재료를 셰이커에 넣는다",
+  "Shake well and strain into a Champagne flute": "잘 셰이크한 뒤 샴페인 플루트에 따라낸다",
+  "Top up with Champagne": "샴페인으로 채운다",
+  "Pour all ingredients directly into old fashioned glass filled with ice cubes": "얼음을 채운 올드 패션드 글라스에 모든 재료를 직접 넣는다",
+  "Add all ingredients into shaker with ice": "얼음이 든 셰이커에 모든 재료를 넣는다",
+  "Shake vigorously and pour into chilled cocktail glass": "강하게 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따른다",
+  "Shake all ingredients with ice except soda water": "소다 워터를 제외한 모든 재료를 얼음과 함께 셰이크한다",
+  "Pour into thin tall Tumbler glass , top with a splash soda water": "가늘고 긴 텀블러 글라스에 따르고 소다 워터를 소량 올린다",
+  "Rim the rock glass with good quality sea salt": "록스 글라스 림에 고운 바다소금을 묻힌다",
+  "Pour the ingredients into the shaker": "재료를 셰이커에 넣는다",
+  "Add ice to both glass and shaker": "잔과 셰이커에 모두 얼음을 넣는다",
+  "Shake hard for 10 seconds": "10초간 강하게 셰이크한다",
+  "Strain the drink into the glass": "잔에 따라낸다",
+  "Pour all ingredients into shaker filled with ice": "얼음을 채운 셰이커에 모든 재료를 넣는다",
+  "Shake briskly for few seconds": "몇 초간 빠르게 셰이크한다",
+  "Shake well": "셰이크한다",
+  "Pour all ingredients into cocktail shaker filled with ice": "모든 재료를 얼음을 채운 칵테일 셰이커에 넣는다",
+  "Strain into cobbler glass": "코블러 잔에 따라낸다",
+  'If served "On the rocks", strain ingredients into old fashioned glass filled with ice': "온더록스로 제공할 때는 얼음을 채운 올드 패션드 잔에 따라낸다",
+  'If served “On the rocks”, strain ingredients into old fashioned glass filled with ice': "온더록스로 제공할 때는 얼음을 채운 올드 패션드 잔에 따라낸다",
+};
+
+function normalizeApostrophes(value: string) {
+  return value.replace(/[’‘]/g, "'");
+}
+
+function canonicalizeCocktailName(value: string) {
+  return normalizeApostrophes(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function toTitleCase(value: string) {
+  return value
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function translateIbaWords(value: string) {
+  const normalized = normalizeApostrophes(value);
+  return normalized.replace(/[A-Za-zÀ-ÿ.'#]+/g, (token) => {
+    const cleaned = token.replace(/[.]+$/g, "");
+    const translated =
+      ibaWordKoMap[cleaned] ??
+      ibaWordKoMap[toTitleCase(cleaned)] ??
+      ibaWordKoMap[cleaned.toUpperCase()] ??
+      null;
+
+    return translated ?? cleaned;
+  });
+}
+
+function translateIbaCocktailName(value: string | null | undefined) {
+  if (!value) {
+    return null;
+  }
+
+  const normalized = normalizeApostrophes(value);
+  const canonical = canonicalizeCocktailName(normalized);
+
+  return koreanCertNameKoOverrides[canonical] ?? ibaNameKoMap[normalized] ?? value;
+}
+
+function translateIbaCategory(value: string | null | undefined) {
+  if (!value) {
+    return null;
+  }
+
+  return ibaCategoryKoMap[value] ?? value;
+}
+
+function translateIbaPhrase(value: string | null | undefined) {
+  if (!value) {
+    return null;
+  }
+
+  const normalized = normalizeApostrophes(value).trim();
+  if (!normalized) {
+    return null;
+  }
+
+  return simplifyKoreanLabel(ibaPhraseKoMap[normalized] ?? translateIbaWords(normalized));
+}
+
+function simplifyKoreanLabel(value: string) {
+  return value
+    .replace(/\b신선한\s*/g, "")
+    .replace(/\b차갑게 식힌\s*/g, "")
+    .replace(/\b차가운\s*/g, "")
+    .replace(/\b가늘고 긴\s*/g, "")
+    .replace(/\b큰\s*/g, "")
+    .replace(/\b준비된\s*/g, "")
+    .replace(/\b더블\s*/g, "")
+    .replace(/\bBitter\s+캄파리/g, "캄파리")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function simplifyKoreanInstruction(value: string) {
+  return value
+    .replace(/\b차갑게 식힌\s*/g, "")
+    .replace(/\b차가운\s*/g, "")
+    .replace(/\b가볍게\s*/g, "")
+    .replace(/\b천천히\s*/g, "")
+    .replace(/\b강하게\s*/g, "")
+    .replace(/\b힘 있게\s*/g, "")
+    .replace(/\b빠르게\s*/g, "")
+    .replace(/\b짧고 경쾌하게\s*/g, "")
+    .replace(/\b직접\s*/g, "")
+    .replace(/\b고르게\s*/g, "")
+    .replace(/\b조심스럽게\s*/g, "")
+    .replace(/\b잘\s+(셰이크한다|젓는다)/g, "$1")
+    .replace(/\b크랙드 아이스\b/g, "얼음")
+    .replace(/\b페블 아이스\b/g, "얼음")
+    .replace(/\b크러시드 아이스\b/g, "얼음")
+    .replace(/\b플루트 글라스\b/g, "플루트 잔")
+    .replace(/\b칵테일 글라스\b/g, "칵테일 잔")
+    .replace(/\b하이볼 글라스\b/g, "하이볼 잔")
+    .replace(/\b올드 패션드 글라스\b/g, "올드 패션드 잔")
+    .replace(/\b록스 글라스\b/g, "록스 잔")
+    .replace(/\b믹싱 글라스\b/g, "믹싱컵")
+    .replace(/\ball ingredients into\b/g, "모든 재료를")
+    .replace(/\b따라낸다 ingredients into\b/g, "")
+    .replace(/\bIf served\b/g, "")
+    .replace(/\bOn the rocks\b/g, "온더록스")
+    .replace(/[“”]/g, "")
+    .replace(/\bcobbler glass\b/g, "코블러 잔")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function translateIbaInstructionSentence(value: string) {
+  let translated = normalizeApostrophes(value).trim();
+  const exactMatch = ibaInstructionSentenceKoMap[translated];
+
+  if (exactMatch) {
+    return simplifyKoreanInstruction(exactMatch);
+  }
+
+  const replacements: Array<[RegExp, string]> = [
+    [/Pour all ingredients into cocktail shaker filled with ice cubes\./gi, "모든 재료를 얼음을 채운 칵테일 셰이커에 넣는다."],
+    [/Pour all ingredients into cocktails shaker, shake well with ice, strain into chilled rocks glass with ice\./gi, "모든 재료를 셰이커에 넣고 얼음과 함께 잘 셰이크한 뒤 얼음을 담은 차가운 록스 글라스에 따라낸다."],
+    [/Pour all ingredients into cocktails shaker, shake well with ice, strain into chilled cocktail glass\./gi, "모든 재료를 셰이커에 넣고 얼음과 함께 잘 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass\./gi, "모든 재료를 셰이커에 넣고 얼음과 함께 잘 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Pour all ingredients into shaker filled with ice\. Shake briskly for few seconds\. Strain into chilled cocktail glass\./gi, "모든 재료를 얼음을 채운 셰이커에 넣고 짧고 경쾌하게 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Pour all ingredients into shaker with ice\. Shake well and strain in chilled cocktail glass\./gi, "모든 재료를 얼음이 든 셰이커에 넣고 잘 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Pour all ingredients into a shaker with ice\. Shake well and strain into a large cocktail glass\./gi, "모든 재료를 얼음이 든 셰이커에 넣고 잘 셰이크한 뒤 큰 칵테일 글라스에 따라낸다."],
+    [/Pour all ingredients into a shaker with ice and shake\. Strain into a rocks glass filled with ice\./gi, "모든 재료를 얼음이 든 셰이커에 넣고 셰이크한 뒤 얼음을 담은 록스 글라스에 따라낸다."],
+    [/Add all ingredients into cocktail shaker filled with ice\. Shake well and strain into large cocktail glass\./gi, "모든 재료를 얼음을 채운 칵테일 셰이커에 넣고 잘 셰이크한 뒤 큰 칵테일 글라스에 따라낸다."],
+    [/Add all ingredients into a cocktail shaker\./gi, "모든 재료를 칵테일 셰이커에 넣는다."],
+    [/Add all ingredients into the cocktail shaker\./gi, "모든 재료를 칵테일 셰이커에 넣는다."],
+    [/Add all ingredients into a cocktail shaker\. Shake with ice and strain into a chilled cocktail glass\./gi, "모든 재료를 칵테일 셰이커에 넣고 얼음과 함께 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Add all ingredients into a cocktail shaker\. Shake with cracked ice and strain into a chilled cocktail glass\./gi, "모든 재료를 칵테일 셰이커에 넣고 크랙드 아이스와 함께 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Add all ingredients into shaker with ice\. Shake vigorously and pour into chilled cocktail glass\./gi, "모든 재료를 얼음이 든 셰이커에 넣고 강하게 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따른다."],
+    [/Shake and strain into a chilled cocktail glass\./gi, "셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Shake with ice and strain into a chilled cocktail glass\./gi, "얼음과 함께 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Shake with cracked ice and strain into a chilled cocktail glass\./gi, "크랙드 아이스와 함께 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Stir gently and pour in a chilled flute glass\./gi, "가볍게 젓고 차갑게 식힌 플루트 글라스에 따른다."],
+    [/Stir well\./gi, "잘 젓는다."],
+    [/Stir gently\./gi, "가볍게 젓는다."],
+    [/Stir\./gi, "젓는다."],
+    [/Mix the ingredients directly in an old fashioned glass filled with ice cubes\./gi, "얼음을 채운 올드 패션드 글라스에 재료를 직접 넣고 섞는다."],
+    [/Mix together all ingredients with ice cubes in a mixing glass and strain into a prepared slim cocktail glass\./gi, "믹싱 글라스에 얼음과 모든 재료를 넣고 섞은 뒤 준비된 슬림 칵테일 글라스에 따라낸다."],
+    [/Pour the ingredients into the old fashioned glass filled with ice cubes\./gi, "얼음을 채운 올드 패션드 글라스에 재료를 따른다."],
+    [/Pour all ingredients directly into old fashioned glass filled with ice cubes\. Stir gently\./gi, "얼음을 채운 올드 패션드 글라스에 모든 재료를 직접 넣고 가볍게 젓는다."],
+    [/Build all ingredients in a highball glass filled with ice\./gi, "얼음을 채운 하이볼 글라스에 모든 재료를 차례로 넣는다."],
+    [/Pour all ingredients directly into highball filled with ice\. Stir gently\./gi, "얼음을 채운 하이볼 글라스에 모든 재료를 직접 넣고 가볍게 젓는다."],
+    [/Pour all ingredients directly into highball glass filled with ice cubes\. Stir gently\./gi, "얼음을 채운 하이볼 글라스에 모든 재료를 직접 넣고 가볍게 젓는다."],
+    [/Pour all the ingredients, except Champagne, into a shaker\. Shake well and strain into a Champagne flute\. Top up with Champagne\. Stir gently\./gi, "샴페인을 제외한 모든 재료를 셰이커에 넣고 잘 셰이크한 뒤 샴페인 플루트에 따라낸다. 샴페인을 채우고 가볍게 젓는다."],
+    [/Pour Crème de Cassis into glass, top up with white wine\./gi, "글라스에 크렘 드 카시스를 넣고 화이트 와인으로 채운다."],
+    [/Place the sugar cube with 2 dashes of bitters in a large Champagne glass, add the cognac\. Pour gently chilled Champagne\./gi, "큰 샴페인 글라스에 설탕 큐브와 비터스를 넣고 코냑을 더한다. 차갑게 식힌 샴페인을 천천히 따른다."],
+    [/Pour Cognac and ginger ale directly into highball glass with ice cubes\. Stir gently\. If preferred, add dashes of Angostura Bitter\./gi, "얼음을 채운 하이볼 글라스에 코냑과 진저에일을 직접 넣고 가볍게 젓는다. 원하면 앙고스투라 비터스를 더한다."],
+    [/In a highball glass filled with ice pour the ginger beer and top floating with the Rum\./gi, "얼음을 채운 하이볼 글라스에 진저 비어를 붓고 럼을 위에 띄운다."],
+    [/In a cocktail shaker add all ingredients\. Stir well to dissolve the sugar\. Add ice and shake\. Strain into chilled cocktail glass\./gi, "셰이커에 모든 재료를 넣고 설탕이 녹을 때까지 잘 젓는다. 얼음을 넣고 셰이크한 뒤 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Pour peach puree into the mixing glass with ice, add the Prosecco wine\. Stir gently and pour in a chilled flute glass\./gi, "얼음이 든 믹싱 글라스에 피치 퓌레를 넣고 프로세코를 더한다. 가볍게 젓고 차갑게 식힌 플루트 글라스에 따른다."],
+    [/Stir honey with lemon and orange juices until it dissolves, add gin and shake with ice\. Strain into a chilled cocktail glass\./gi, "허니와 레몬 주스, 오렌지 주스를 저어 녹인 뒤 진을 넣고 얼음과 함께 셰이크한다. 차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Warm black coffee is poured into a preheated Irish coffee glass\. Whiskey and at least one teaspoon of sugar is added and stirred until dissolved\. Fresh thick chilled cream is carefully poured over the back of a spoon held just above the surface of the coffee\. The layer of cream will float on the coffee without mixing\./gi, "예열한 아이리시 커피 글라스에 따뜻한 블랙 커피를 붓는다. 위스키와 설탕을 넣고 녹을 때까지 젓는다. 차갑고 진한 크림을 스푼 뒷면을 타고 조심스럽게 올려 커피 위에 층이 생기게 한다."],
+    [/Strain into a chilled cocktail glass\./gi, "차갑게 식힌 칵테일 글라스에 따라낸다."],
+    [/Serve with straws\./gi, "스트로와 함께 제공한다."],
+    [/Top with /gi, ""],
+    [/Top up with /gi, ""],
+    [/Add a splash of /gi, "소량의 "],
+    [/Add /gi, ""],
+    [/Pour /gi, ""],
+    [/filled with ice cubes/gi, "얼음을 채운"],
+    [/filled with ice/gi, "얼음을 채운"],
+    [/mixing glass/gi, "믹싱 글라스"],
+    [/rocks glass/gi, "록스 글라스"],
+    [/tall glass/gi, "톨 글라스"],
+    [/large cocktail glass/gi, "큰 칵테일 글라스"],
+    [/martini cocktail glass/gi, "마티니 글라스"],
+    [/tumbler glass/gi, "텀블러 글라스"],
+    [/champagne flute/gi, "샴페인 플루트"],
+    [/cocktail shaker/gi, "칵테일 셰이커"],
+    [/cocktail glass/gi, "칵테일 글라스"],
+    [/old fashioned glass/gi, "올드 패션드 글라스"],
+    [/highball glass/gi, "하이볼 글라스"],
+    [/collins glass/gi, "콜린스 글라스"],
+    [/flute glass/gi, "플루트 글라스"],
+    [/with ice cubes/gi, "얼음과 함께"],
+    [/with ice/gi, "얼음과 함께"],
+    [/strain into/gi, "따라낸다 "],
+    [/strain/gi, "따라낸다"],
+    [/shake well/gi, "잘 셰이크한다"],
+    [/shake briskly/gi, "빠르게 셰이크한다"],
+    [/shake vigorously/gi, "강하게 셰이크한다"],
+    [/shake hard for 10 seconds/gi, "10초간 강하게 셰이크한다"],
+    [/shake/gi, "셰이크한다"],
+    [/stir gently/gi, "가볍게 젓는다"],
+    [/stir well/gi, "잘 젓는다"],
+    [/stir/gi, "젓는다"],
+    [/mix vigorously/gi, "강하게 섞는다"],
+    [/mix/gi, "섞는다"],
+    [/muddle gently/gi, "가볍게 머들링한다"],
+    [/muddle/gi, "머들링한다"],
+    [/blend/gi, "블렌드한다"],
+    [/fill the glass with more crushed ice/gi, "잔을 크러시드 아이스로 채운다"],
+  ];
+
+  for (const [pattern, replacement] of replacements) {
+    translated = translated.replace(pattern, replacement);
+  }
+
+  return simplifyKoreanInstruction(
+    translateIbaWords(translated)
+    .replace(/\s+/g, " ")
+    .replace(/\s+,/g, ",")
+    .replace(/\s+:/g, ":")
+    .replace(/\s+\./g, ".")
+    .replace(/\.\s*\./g, ".")
+    .replace(/따라낸다\s+차갑게/g, "차갑게")
+    .replace(/셰이크한다한 뒤/g, "셰이크한 뒤")
+    .replace(/젓는다고/g, "젓고")
+    .trim(),
+  );
+}
+
+function translateIbaInstruction(value: string | null | undefined) {
+  if (!value) {
+    return [];
+  }
+
+  return normalizeApostrophes(value)
+    .split(".")
+    .map((step) => step.trim())
+    .filter(Boolean)
+    .map((step) => translateIbaInstructionSentence(step))
+    .filter(Boolean);
+}
 
 function normalizeBaseMeta(rawBaseKey: string | null) {
   if (!rawBaseKey) {
@@ -254,6 +874,7 @@ function toIngredientKo(value: string | null | undefined) {
 }
 
 function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
+  const isIbaRecipe = recipe.source === "iba";
   const primaryGarnish = recipe.garnishes[0];
   const baseTag = recipe.tags.find((entry) => entry.tag.kind === "base");
   const rawBaseKey = baseTag?.tag.slug ?? null;
@@ -272,6 +893,10 @@ function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
     techniqueEn ?? recipe.technique?.nameKo,
     recipe.technique?.slug ?? "technique",
   );
+  const recipeNameEn = recipe.nameEn ?? recipe.nameKo;
+  const recipeNameKo = isIbaRecipe
+    ? translateIbaCocktailName(recipeNameEn ?? recipe.nameKo)
+    : recipe.nameKo;
 
   return {
     officialNumber: recipe.officialNumber ?? recipe.sortOrder ?? 0,
@@ -284,34 +909,56 @@ function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
       label: normalizeBaseMeta(rawBaseKey)?.label ?? null,
     },
     name: {
-      en: recipe.nameEn,
-      ko: recipe.nameKo,
+      en: recipeNameEn,
+      ko: recipeNameKo,
     },
     glass: {
       raw: glassRaw,
-      ko: glassKo,
+      ko: isIbaRecipe ? translateIbaPhrase(glassKo ?? glassRaw) : glassKo,
       normalizedKey: recipe.glass?.slug ?? "glass",
     },
     garnish: {
       raw: garnishRaw,
-      ko: primaryGarnish ? (primaryGarnish.garnish.nameKo ?? toGarnishKo(garnishRaw)) : garnishKo,
+      ko: primaryGarnish
+        ? (
+            isIbaRecipe
+              ? translateIbaPhrase(primaryGarnish.garnish.nameKo ?? primaryGarnish.garnish.nameEn ?? garnishRaw)
+              : (primaryGarnish.garnish.nameKo ?? toGarnishKo(garnishRaw))
+          )
+        : garnishKo,
       normalizedKey: primaryGarnish?.garnish.slug ?? "none",
     },
     technique: {
       raw: techniqueRaw,
-      ko: techniqueKo,
+      ko: isIbaRecipe ? translateIbaPhrase(techniqueKo ?? techniqueEn ?? techniqueRaw) : techniqueKo,
       en: techniqueEn,
       normalizedKey: recipe.technique?.slug ?? "technique",
       needsReview: false,
     },
     ingredientsRaw: recipe.ingredients
-      .map((ingredient) => ingredient.ingredient.nameKo ?? ingredient.ingredient.nameEn ?? ingredient.ingredient.slug)
+      .map((ingredient) =>
+        isIbaRecipe
+          ? (
+              translateIbaPhrase(
+                ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug,
+              ) ?? ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug
+            )
+          : (ingredient.ingredient.nameKo ?? ingredient.ingredient.nameEn ?? ingredient.ingredient.slug),
+      )
       .join(", "),
     ingredients: recipe.ingredients.map((ingredient) => ({
       orderIndex: ingredient.orderIndex,
       raw: ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug,
-      name: ingredient.ingredient.nameKo ?? toIngredientKo(ingredient.ingredient.nameEn) ?? ingredient.ingredient.slug,
-      nameKo: ingredient.ingredient.nameKo ?? toIngredientKo(ingredient.ingredient.nameEn),
+      name: isIbaRecipe
+        ? (
+            translateIbaPhrase(
+              ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug,
+            ) ?? ingredient.ingredient.slug
+          )
+        : (ingredient.ingredient.nameKo ?? toIngredientKo(ingredient.ingredient.nameEn) ?? ingredient.ingredient.slug),
+      nameKo: isIbaRecipe
+        ? translateIbaPhrase(ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug)
+        : (ingredient.ingredient.nameKo ?? toIngredientKo(ingredient.ingredient.nameEn)),
       nameEn: ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug,
       amountText: ingredient.amountText,
       unit: ingredient.unit,
@@ -322,10 +969,29 @@ function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
       needsInstructionReview: false,
       needsKoreanNameReview: false,
     },
-    tags: recipe.tags.map((tag) => tag.tag.nameKo ?? tag.tag.nameEn ?? tag.tag.slug),
-    instructions: recipe.steps.map((step) => step.textKo),
+    tags: recipe.tags.map((tag) =>
+      isIbaRecipe
+        ? (
+            translateIbaCategory(tag.tag.nameEn ?? tag.tag.nameKo) ??
+            translateIbaPhrase(tag.tag.nameKo ?? tag.tag.nameEn ?? tag.tag.slug) ??
+            tag.tag.slug
+          )
+        : (tag.tag.nameKo ?? tag.tag.nameEn ?? tag.tag.slug),
+    ),
+    instructions: isIbaRecipe
+      ? recipe.steps.flatMap((step) => {
+          const translatedSteps = translateIbaInstruction(step.textEn ?? step.textKo);
+          return translatedSteps.length > 0 ? translatedSteps : [step.textKo];
+        })
+      : recipe.steps.map((step) => step.textKo),
     imageUrl: recipe.imageUrl,
-    notes: recipe.descriptionKo ?? recipe.descriptionEn ?? "",
+    notes: isIbaRecipe
+      ? (
+          translateIbaCategory(recipe.descriptionEn ?? recipe.descriptionKo) ??
+          translateIbaInstructionSentence(recipe.descriptionKo ?? recipe.descriptionEn ?? "") ??
+          ""
+        )
+      : (recipe.descriptionKo ?? recipe.descriptionEn ?? ""),
   };
 }
 
@@ -340,8 +1006,9 @@ export async function getKoreanCertDataset(): Promise<RecipeDataset> {
   };
 }
 
-export async function getKoreanCertRecipes(): Promise<RecipeRecord[]> {
+export async function getRecipesBySource(source: RecipeSource): Promise<RecipeRecord[]> {
   const recipes = await prisma.recipe.findMany({
+    where: { source },
     include: recipeInclude,
     orderBy: [{ sortOrder: "asc" }, { officialNumber: "asc" }, { nameKo: "asc" }],
   });
@@ -349,9 +1016,29 @@ export async function getKoreanCertRecipes(): Promise<RecipeRecord[]> {
   return recipes.map(mapRecipe);
 }
 
+export async function getKoreanCertRecipes(): Promise<RecipeRecord[]> {
+  return getRecipesBySource("KOREAN_CERT");
+}
+
+export async function getIbaRecipes(): Promise<RecipeRecord[]> {
+  return getRecipesBySource("iba");
+}
+
 export async function getRecipeBySlug(slug: string): Promise<RecipeRecord | null> {
   const recipe = await prisma.recipe.findUnique({
     where: { slug },
+    include: recipeInclude,
+  });
+
+  return recipe ? mapRecipe(recipe) : null;
+}
+
+export async function getRecipeBySlugAndSource(
+  slug: string,
+  source: RecipeSource,
+): Promise<RecipeRecord | null> {
+  const recipe = await prisma.recipe.findFirst({
+    where: { slug, source },
     include: recipeInclude,
   });
 
@@ -370,6 +1057,23 @@ export async function getFeaturedRecipe(): Promise<RecipeRecord | null> {
 
 export async function getKoreanCertRecipeNeighbors(slug: string) {
   const recipes = await getKoreanCertRecipes();
+  const index = recipes.findIndex((recipe) => recipe.slug === slug);
+
+  if (index === -1) {
+    return {
+      prev: null,
+      next: null,
+    };
+  }
+
+  return {
+    prev: recipes[index - 1] ?? null,
+    next: recipes[index + 1] ?? null,
+  };
+}
+
+export async function getRecipeNeighborsBySource(slug: string, source: RecipeSource) {
+  const recipes = await getRecipesBySource(source);
   const index = recipes.findIndex((recipe) => recipe.slug === slug);
 
   if (index === -1) {

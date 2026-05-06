@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className="mode-grid">
           <Link href="/iba" className="mode-card">
             <strong><TranslatedInline ko="IBA 레시피" en="IBA Recipes" /></strong>
-            <span><TranslatedInline ko="준비 중" en="Coming soon" /></span>
+            <span><TranslatedInline ko="레시피 보기" en="Browse recipes" /></span>
           </Link>
           <Link href="/recipes" className="mode-card">
             <strong><TranslatedInline ko="조주기능사 레시피" en="Certification Recipes" /></strong>

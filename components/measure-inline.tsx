@@ -3,13 +3,29 @@ import { TranslatedInline } from "@/components/translated-inline";
 const amountKoMap: Record<string, string> = {
   fill: "채우기",
   top: "채우기",
+  few: "약간",
 };
 
 const unitKoMap: Record<string, string> = {
   oz: "온스",
-  tsp: "티스푼",
-  dash: "대시",
+  tsp: "tsp",
+  teaspoon: "teaspoon",
+  teaspoons: "teaspoons",
+  tablespoon: "tablespoon",
+  tablespoons: "tablespoons",
+  dash: "dash",
+  dashes: "dashes",
+  drop: "drop",
+  drops: "drops",
+  "bar spoon": "bar spoon",
+  "bar spoons": "bar spoons",
+  splash: "splash",
+  pinch: "pinch",
+  ml: "ml",
+  cl: "cl",
+  pc: "개",
   ea: "개",
+  pcs: "개",
 };
 
 export function formatMeasureKo(amountText: string | null, unit: string | null) {

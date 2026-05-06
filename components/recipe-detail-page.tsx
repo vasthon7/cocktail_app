@@ -1,0 +1,97 @@
+import { notFound } from "next/navigation";
+import { MeasureInline } from "@/components/measure-inline";
+import { MobileShell } from "@/components/mobile-shell";
+import { SwipeNavigator } from "@/components/swipe-navigator";
+import { TranslatedInline } from "@/components/translated-inline";
+import type { RecipeRecord } from "@/lib/types";
+
+export function RecipeDetailPage({
+  recipe,
+  neighbors,
+  basePath,
+  currentPath,
+  titlePrefix,
+}: {
+  recipe: RecipeRecord | null;
+  neighbors: {
+    prev: RecipeRecord | null;
+    next: RecipeRecord | null;
+  };
+  basePath: string;
+  currentPath: string;
+  titlePrefix?: string;
+}) {
+  if (!recipe) {
+    notFound();
+  }
+
+  return (
+    <MobileShell currentPath={currentPath} backHref={basePath}>
+      <SwipeNavigator
+        prevHref={neighbors.prev ? `${basePath}/${neighbors.prev.slug}` : null}
+        nextHref={neighbors.next ? `${basePath}/${neighbors.next.slug}` : null}
+      >
+        <section className="detail-card">
+          <div className="recipe-topline">
+            <div>
+              <h1 className="detail-title">
+                <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
+              </h1>
+              <p className="detail-subtitle">
+                {titlePrefix ? `${titlePrefix} · ` : ""}
+                #{String(recipe.officialNumber).padStart(2, "0")} ·{" "}
+                <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
+              </p>
+            </div>
+            <span className="pill-badge">
+              <TranslatedInline ko={recipe.technique.ko} en={recipe.technique.en} />
+            </span>
+          </div>
+
+          <div className="fact-grid">
+            <div className="fact-box">
+              <span><TranslatedInline ko="글라스" en="Glass" /></span>
+              <strong><TranslatedInline ko={recipe.glass.ko} en={recipe.glass.raw} /></strong>
+            </div>
+            <div className="fact-box">
+              <span><TranslatedInline ko="가니쉬" en="Garnish" /></span>
+              <strong><TranslatedInline ko={recipe.garnish.ko} en={recipe.garnish.raw} /></strong>
+            </div>
+            <div className="fact-box">
+              <span><TranslatedInline ko="기법" en="Method" /></span>
+              <strong><TranslatedInline ko={recipe.technique.ko} en={recipe.technique.en} /></strong>
+            </div>
+          </div>
+
+          <div className="detail-group">
+            <h3><TranslatedInline ko="재료" en="Ingredients" /></h3>
+            <div className="ingredient-list">
+              {recipe.ingredients.map((ingredient) => (
+                <div key={`${recipe.slug}-${ingredient.orderIndex}`} className="list-pill">
+                  <TranslatedInline ko={ingredient.name} en={ingredient.raw} />
+                  {(ingredient.amountText || ingredient.unit) ? (
+                    <>
+                      {" "}
+                      <MeasureInline amountText={ingredient.amountText} unit={ingredient.unit} />
+                    </>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="detail-group">
+            <h3><TranslatedInline ko="제조 순서" en="Instructions" /></h3>
+            <div className="step-list">
+              {recipe.instructions.map((step, index) => (
+                <div key={`${recipe.slug}-step-${index + 1}`} className="step-item">
+                  {index + 1}. {step}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </SwipeNavigator>
+    </MobileShell>
+  );
+}

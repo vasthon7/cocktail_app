@@ -1,17 +1,27 @@
-import { MobileShell } from "@/components/mobile-shell";
-import { TranslatedInline } from "@/components/translated-inline";
+import { RecipeBrowserPage } from "@/components/recipe-browser-page";
+import { getIbaRecipes } from "@/lib/korean-cert-data";
 
-export default function IbaPage() {
-  return (
-    <MobileShell currentPath="/iba" backHref="/">
-      <section className="surface-card">
-        <h1 className="screen-title">
-          <TranslatedInline ko="IBA 레시피" en="IBA Recipes" />
-        </h1>
-        <p className="empty-copy">
-          <TranslatedInline ko="아직 레시피를 연결하지 않았습니다." en="Recipes have not been connected yet." />
-        </p>
-      </section>
-    </MobileShell>
-  );
+export default async function IbaPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{
+    open?: string;
+    base?: string;
+    glass?: string;
+    technique?: string;
+    garnish?: string;
+    view?: string;
+    q?: string;
+  }>;
+}) {
+  const recipes = await getIbaRecipes();
+
+  return RecipeBrowserPage({
+    recipes,
+    basePath: "/iba",
+    titleKo: "IBA 레시피",
+    titleEn: "IBA Recipes",
+    currentPath: "/iba",
+    searchParams,
+  });
 }

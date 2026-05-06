@@ -3,9 +3,15 @@ import { MeasureInline } from "@/components/measure-inline";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
 
-export function RecipeCard({ recipe }: { recipe: RecipeRecord }) {
+export function RecipeCard({
+  recipe,
+  hrefBase = "/recipes",
+}: {
+  recipe: RecipeRecord;
+  hrefBase?: string;
+}) {
   return (
-    <Link href={`/recipes/${recipe.slug}`} className="recipe-card">
+    <Link href={`${hrefBase}/${recipe.slug}`} className="recipe-card">
       <div className="recipe-topline">
         <div>
           <h3>
