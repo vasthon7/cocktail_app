@@ -9,16 +9,25 @@ import {
   getRecipeBySlug,
 } from "@/lib/korean-cert-data";
 
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const recipes = await getKoreanCertRecipes();
+
+  return recipes.map((recipe) => ({
+    slug: recipe.slug,
+  }));
+}
+
 export default async function PracticeDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [recipe, neighbors, recipes] = await Promise.all([
+  const [recipe, neighbors] = await Promise.all([
     getRecipeBySlug(slug),
     getKoreanCertRecipeNeighbors(slug),
-    getKoreanCertRecipes(),
   ]);
 
   if (!recipe) {

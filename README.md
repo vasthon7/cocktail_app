@@ -23,6 +23,19 @@ npm run seed
 npm run dev
 ```
 
+## GitHub Pages Deployment
+
+This project can be deployed as a static export through GitHub Actions.
+
+```bash
+npm run build:pages
+```
+
+- The export output is written to `out/`.
+- The workflow file is at `.github/workflows/deploy-pages.yml`.
+- In the repository settings, set GitHub Pages to use `GitHub Actions` as the source.
+- The workflow automatically uses the repository name as the base path for project pages, and uses `/` for `<user>.github.io` repositories.
+
 ## Important Notes
 
 - `data/korean-cert-enrichment.json` is the manual enrichment source.

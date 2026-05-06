@@ -3,6 +3,17 @@ import { MeasureInline } from "@/components/measure-inline";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
 
+function isMissingGlass(value: { raw: string | null; ko: string | null; normalizedKey: string | null }) {
+  const raw = value.raw?.trim().toLowerCase();
+  return !raw || raw === "glass" || value.normalizedKey === "glass";
+}
+
+function isMissingGarnish(value: { raw: string | null; ko: string | null; normalizedKey: string | null }) {
+  const raw = value.raw?.trim().toLowerCase();
+  const ko = value.ko?.trim().toLowerCase();
+  return !raw || raw === "none" || raw === "없음" || ko === "없음" || value.normalizedKey === "none";
+}
+
 export function RecipeCard({
   recipe,
   hrefBase = "/recipes",
@@ -10,6 +21,10 @@ export function RecipeCard({
   recipe: RecipeRecord;
   hrefBase?: string;
 }) {
+  const showGlass = !isMissingGlass(recipe.glass);
+  const garnishKo = isMissingGarnish(recipe.garnish) ? "없음" : recipe.garnish.ko;
+  const garnishEn = isMissingGarnish(recipe.garnish) ? "No garnish" : recipe.garnish.raw;
+
   return (
     <Link href={`${hrefBase}/${recipe.slug}`} className="recipe-card">
       <div className="recipe-topline">
@@ -25,10 +40,22 @@ export function RecipeCard({
           <TranslatedInline ko={recipe.technique.ko} en={recipe.technique.en} />
         </span>
       </div>
-      <p className="recipe-summary">
-        <TranslatedInline ko={recipe.glass.ko} en={recipe.glass.raw} /> ·{" "}
-        <TranslatedInline ko={recipe.garnish.ko} en={recipe.garnish.raw} />
-      </p>
+      <div className="recipe-summary-meta">
+        {showGlass ? (
+          <p className="recipe-summary">
+            <span className="meta-label meta-label-glass">
+              <TranslatedInline ko="글라스" en="Glass" />
+            </span>{" "}
+            <TranslatedInline ko={recipe.glass.ko} en={recipe.glass.raw} />
+          </p>
+        ) : null}
+        <p className="recipe-summary">
+          <span className="meta-label meta-label-garnish">
+            <TranslatedInline ko="가니쉬" en="Garnish" />
+          </span>{" "}
+          <TranslatedInline ko={garnishKo} en={garnishEn} />
+        </p>
+      </div>
       <div className="ingredient-pills">
         {recipe.ingredients.slice(0, 3).map((ingredient) => (
           <span key={`${recipe.slug}-${ingredient.orderIndex}`} className="chip">

@@ -5,6 +5,17 @@ import { SwipeNavigator } from "@/components/swipe-navigator";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
 
+function isMissingGlass(value: { raw: string | null; ko: string | null; normalizedKey: string | null }) {
+  const raw = value.raw?.trim().toLowerCase();
+  return !raw || raw === "glass" || value.normalizedKey === "glass";
+}
+
+function isMissingGarnish(value: { raw: string | null; ko: string | null; normalizedKey: string | null }) {
+  const raw = value.raw?.trim().toLowerCase();
+  const ko = value.ko?.trim().toLowerCase();
+  return !raw || raw === "none" || raw === "없음" || ko === "없음" || value.normalizedKey === "none";
+}
+
 export function RecipeDetailPage({
   recipe,
   neighbors,
@@ -24,6 +35,10 @@ export function RecipeDetailPage({
   if (!recipe) {
     notFound();
   }
+
+  const showGlass = !isMissingGlass(recipe.glass);
+  const garnishKo = isMissingGarnish(recipe.garnish) ? "없음" : recipe.garnish.ko;
+  const garnishEn = isMissingGarnish(recipe.garnish) ? "No garnish" : recipe.garnish.raw;
 
   return (
     <MobileShell currentPath={currentPath} backHref={basePath}>
@@ -49,13 +64,15 @@ export function RecipeDetailPage({
           </div>
 
           <div className="fact-grid">
-            <div className="fact-box">
-              <span><TranslatedInline ko="글라스" en="Glass" /></span>
-              <strong><TranslatedInline ko={recipe.glass.ko} en={recipe.glass.raw} /></strong>
-            </div>
-            <div className="fact-box">
+            {showGlass ? (
+              <div className="fact-box fact-box-glass">
+                <span><TranslatedInline ko="글라스" en="Glass" /></span>
+                <strong><TranslatedInline ko={recipe.glass.ko} en={recipe.glass.raw} /></strong>
+              </div>
+            ) : null}
+            <div className="fact-box fact-box-garnish">
               <span><TranslatedInline ko="가니쉬" en="Garnish" /></span>
-              <strong><TranslatedInline ko={recipe.garnish.ko} en={recipe.garnish.raw} /></strong>
+              <strong><TranslatedInline ko={garnishKo} en={garnishEn} /></strong>
             </div>
             <div className="fact-box">
               <span><TranslatedInline ko="기법" en="Method" /></span>

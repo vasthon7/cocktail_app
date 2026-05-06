@@ -1,12 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { MobileShell } from "@/components/mobile-shell";
 import { RecipeCard } from "@/components/recipe-card";
 import { TranslatedInline } from "@/components/translated-inline";
+import { withBasePath } from "@/lib/base-path";
 import {
   getRecipeGroupLabel,
   getRecipeGroupValue,
   type RecipeGroupKey,
-} from "@/lib/korean-cert-data";
+} from "@/lib/recipe-groups";
 import type { RecipeRecord } from "@/lib/types";
 
 const groupTitles: Record<RecipeGroupKey, string> = {
@@ -24,6 +29,8 @@ const groupTitlesEn: Record<RecipeGroupKey, string> = {
 };
 
 const groupKeys = Object.keys(groupTitles) as RecipeGroupKey[];
+
+type SearchParamsLike = Pick<URLSearchParams, "get">;
 
 function createQueryString(
   basePath: string,
@@ -94,7 +101,7 @@ function getSelectedGroupLabel(recipes: RecipeRecord[], group: RecipeGroupKey, v
   return matchedRecipe ? getRecipeGroupLabel(matchedRecipe, group) : value;
 }
 
-export async function RecipeBrowserPage({
+function RecipeBrowserPageContent({
   recipes,
   basePath,
   titleKo,
@@ -107,25 +114,15 @@ export async function RecipeBrowserPage({
   titleKo: string;
   titleEn: string;
   currentPath: string;
-  searchParams?: Promise<{
-    open?: string;
-    base?: string;
-    glass?: string;
-    technique?: string;
-    garnish?: string;
-    view?: string;
-    q?: string;
-  }>;
+  searchParams: SearchParamsLike;
 }) {
-  const resolvedSearchParams = (await searchParams) ?? {};
-  const query = resolvedSearchParams.q?.trim() ?? "";
-  const listView = resolvedSearchParams.view === "names" ? "names" : "cards";
-  const openGroup = groupKeys.includes(resolvedSearchParams.open as RecipeGroupKey)
-    ? (resolvedSearchParams.open as RecipeGroupKey)
-    : null;
+  const query = searchParams.get("q")?.trim() ?? "";
+  const listView = searchParams.get("view") === "names" ? "names" : "cards";
+  const openValue = searchParams.get("open") ?? undefined;
+  const openGroup = groupKeys.includes(openValue as RecipeGroupKey) ? (openValue as RecipeGroupKey) : null;
   const activeFilters = Object.fromEntries(
     groupKeys
-      .map((group) => [group, resolvedSearchParams[group]])
+      .map((group) => [group, searchParams.get(group)])
       .filter((entry): entry is [RecipeGroupKey, string] => Boolean(entry[1])),
   ) as Partial<Record<RecipeGroupKey, string>>;
 
@@ -198,7 +195,7 @@ export async function RecipeBrowserPage({
             <TranslatedInline ko="전체 레시피를 보고 있습니다." en="Showing all recipes." />
           )}
         </p>
-        <form action={basePath} className="search-form">
+        <form action={withBasePath(basePath)} className="search-form">
           {groupKeys.map((group) =>
             activeFilters[group] ? <input key={group} type="hidden" name={group} value={activeFilters[group]} /> : null,
           )}
@@ -261,51 +258,54 @@ export async function RecipeBrowserPage({
             </div>
 
             <div className="subfilter-grid">
-              {groupOptions.map((option) => (
-                <Link
-                  key={option.value}
-                  href={createQueryString(
-                    basePath,
-                    {
-                      ...activeFilters,
-                      [openGroup]: activeFilters[openGroup] === option.value ? undefined : option.value,
-                    },
-                    openGroup,
-                    listView,
-                    query,
-                  )}
-                  className={`subfilter-card${activeFilters[openGroup] === option.value ? " active-subfilter-card" : ""}`}
-                >
-                  <strong>{option.label}</strong>
-                  <span>{option.count}개 레시피</span>
-                </Link>
-              ))}
+              {groupOptions.map((option) => {
+                const href = createQueryString(
+                  basePath,
+                  {
+                    ...activeFilters,
+                    [openGroup]: option.value,
+                  },
+                  openGroup,
+                  listView,
+                  query,
+                );
+
+                return (
+                  <Link
+                    key={`${openGroup}-${option.value}`}
+                    href={href}
+                    className={`subfilter-card${activeFilters[openGroup] === option.value ? " active-subfilter-card" : ""}`}
+                  >
+                    <strong>{option.label}</strong>
+                    <span>{option.count}</span>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         ) : null}
 
-        {filteredRecipes.length > 0 ? (
-          <section className="surface-card">
-            <div className="section-header">
-              <h2><TranslatedInline ko="레시피 목록" en="Recipe List" /></h2>
+        <section className="surface-card">
+          <div className="section-header">
+            <h2><TranslatedInline ko="레시피 목록" en="Recipes" /></h2>
+            <div className="view-toggle" role="group" aria-label="View toggle">
               <Link
-                href={createQueryString(basePath, activeFilters, openGroup, listView === "cards" ? "names" : "cards", query)}
-                className="view-toggle-link"
+                href={createQueryString(basePath, activeFilters, openGroup, "cards", query)}
+                className={`chip${listView === "cards" ? " active-chip" : ""}`}
               >
-                <TranslatedInline
-                  ko={listView === "cards" ? "이름만 보기" : "레시피 보기"}
-                  en={listView === "cards" ? "Names Only" : "Recipe Cards"}
-                />
+                <TranslatedInline ko="카드" en="Cards" />
+              </Link>
+              <Link
+                href={createQueryString(basePath, activeFilters, openGroup, "names", query)}
+                className={`chip${listView === "names" ? " active-chip" : ""}`}
+              >
+                <TranslatedInline ko="이름" en="Names" />
               </Link>
             </div>
+          </div>
 
-            {listView === "cards" ? (
-              <div className="recipe-list">
-                {filteredRecipes.map((recipe) => (
-                  <RecipeCard key={recipe.slug} recipe={recipe} hrefBase={basePath} />
-                ))}
-              </div>
-            ) : (
+          {filteredRecipes.length > 0 ? (
+            listView === "names" ? (
               <div className="memorization-name-list">
                 {filteredRecipes.map((recipe) => (
                   <Link key={recipe.slug} href={`${basePath}/${recipe.slug}`} className="memorization-name-link">
@@ -314,16 +314,56 @@ export async function RecipeBrowserPage({
                   </Link>
                 ))}
               </div>
-            )}
-          </section>
-        ) : (
-          <section className="surface-card">
+            ) : (
+              <div className="recipe-list">
+                {filteredRecipes.map((recipe) => (
+                  <RecipeCard key={recipe.slug} recipe={recipe} hrefBase={basePath} />
+                ))}
+              </div>
+            )
+          ) : (
             <p className="empty-copy">
-              <TranslatedInline ko="조건에 맞는 레시피가 없습니다." en="No recipes match the selected filters." />
+              <TranslatedInline
+                ko="현재 검색어와 분류 조건에 맞는 레시피가 없습니다."
+                en="No recipes match the current filters and search term."
+              />
             </p>
-          </section>
-        )}
+          )}
+        </section>
       </div>
     </MobileShell>
+  );
+}
+
+function RecipeBrowserSearchParams(props: {
+  recipes: RecipeRecord[];
+  basePath: string;
+  titleKo: string;
+  titleEn: string;
+  currentPath: string;
+}) {
+  const searchParams = useSearchParams();
+
+  return <RecipeBrowserPageContent {...props} searchParams={searchParams} />;
+}
+
+export function RecipeBrowserPage(props: {
+  recipes: RecipeRecord[];
+  basePath: string;
+  titleKo: string;
+  titleEn: string;
+  currentPath: string;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <RecipeBrowserPageContent
+          {...props}
+          searchParams={new URLSearchParams()}
+        />
+      }
+    >
+      <RecipeBrowserSearchParams {...props} />
+    </Suspense>
   );
 }

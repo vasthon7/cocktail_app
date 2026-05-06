@@ -5,6 +5,7 @@ node_modules
 .env
 .env.local
 dist
+out
 coverage
 tsconfig.tsbuildinfo
 prisma/dev.db

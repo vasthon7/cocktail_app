@@ -16,9 +16,7 @@ export function MobileShell({
       <div className="phone-frame">
         <section className="screen">
           <div className="status-row">
-            <span>
-              <TranslatedInline ko="학습 모드" en="Study Mode" />
-            </span>
+            <span>Cocktail Study</span>
           </div>
           {backHref ? (
             <div className="top-nav-row">

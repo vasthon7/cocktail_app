@@ -5,15 +5,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "npm run db:prepare && STATIC_EXPORT=true next build",
+    "db:prepare": "prisma generate && prisma db push && npm run seed",
     "start": "next start",
     "lint": "next lint",
     "parse:rcp": "node scripts/parse-rcp.mjs",
     "build:dataset": "node scripts/build-korean-cert-dataset.mjs",
     "build:seed-preview": "node scripts/build-prisma-seed-preview.mjs",
-    "seed": "prisma db seed"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "node --import tsx prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

@@ -1,8 +1,19 @@
 import { RecipeDetailPage } from "@/components/recipe-detail-page";
 import {
+  getIbaRecipes,
   getRecipeBySlugAndSource,
   getRecipeNeighborsBySource,
 } from "@/lib/korean-cert-data";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const recipes = await getIbaRecipes();
+
+  return recipes.map((recipe) => ({
+    slug: recipe.slug,
+  }));
+}
 
 export default async function IbaRecipeDetailRoute({
   params,

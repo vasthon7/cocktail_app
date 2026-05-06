@@ -1,8 +1,19 @@
 import { RecipeDetailPage } from "@/components/recipe-detail-page";
 import {
+  getKoreanCertRecipes,
   getKoreanCertRecipeNeighbors,
   getRecipeBySlugAndSource,
 } from "@/lib/korean-cert-data";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const recipes = await getKoreanCertRecipes();
+
+  return recipes.map((recipe) => ({
+    slug: recipe.slug,
+  }));
+}
 
 export default async function RecipeDetailRoute({
   params,
