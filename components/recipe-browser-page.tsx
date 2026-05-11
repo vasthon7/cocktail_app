@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { useAppSettings, type AppLanguage } from "@/components/app-settings-provider";
 import { MobileShell } from "@/components/mobile-shell";
 import { RecipeCard } from "@/components/recipe-card";
 import { TranslatedInline } from "@/components/translated-inline";
@@ -101,6 +102,48 @@ function getSelectedGroupLabel(recipes: RecipeRecord[], group: RecipeGroupKey, v
   return matchedRecipe ? getRecipeGroupLabel(matchedRecipe, group) : value;
 }
 
+function getBaseLabelEn(recipe: RecipeRecord) {
+  if (recipe.base.key === "traditional-liquor") {
+    return "Traditional Liquor";
+  }
+
+  if (recipe.base.key === "non-alcoholic") {
+    return "Non-alcoholic";
+  }
+
+  return recipe.base.label ?? recipe.base.key ?? "Uncategorized";
+}
+
+function getRecipeGroupLabelByLanguage(recipe: RecipeRecord, group: RecipeGroupKey, language: AppLanguage) {
+  if (language === "ko") {
+    return getRecipeGroupLabel(recipe, group);
+  }
+
+  if (group === "base") {
+    return getBaseLabelEn(recipe);
+  }
+
+  if (group === "glass") {
+    return recipe.glass.raw || "Unspecified";
+  }
+
+  if (group === "technique") {
+    return recipe.technique.en ?? recipe.technique.raw ?? "Unspecified";
+  }
+
+  return recipe.garnish.raw || "No garnish";
+}
+
+function getSelectedGroupLabelByLanguage(
+  recipes: RecipeRecord[],
+  group: RecipeGroupKey,
+  value: string,
+  language: AppLanguage,
+) {
+  const matchedRecipe = recipes.find((recipe) => getRecipeGroupValue(recipe, group) === value);
+  return matchedRecipe ? getRecipeGroupLabelByLanguage(matchedRecipe, group, language) : value;
+}
+
 function RecipeBrowserPageContent({
   recipes,
   basePath,
@@ -116,6 +159,9 @@ function RecipeBrowserPageContent({
   currentPath: string;
   searchParams: SearchParamsLike;
 }) {
+  const {
+    settings: { language, showOfficialNumbers },
+  } = useAppSettings();
   const query = searchParams.get("q")?.trim() ?? "";
   const listView = searchParams.get("view") === "names" ? "names" : "cards";
   const openValue = searchParams.get("open") ?? undefined;
@@ -158,7 +204,7 @@ function RecipeBrowserPageContent({
                   return null;
                 }
 
-                return [value, getRecipeGroupLabel(recipe, openGroup)] as const;
+                return [value, getRecipeGroupLabelByLanguage(recipe, openGroup, language)] as const;
               })
               .filter((entry): entry is readonly [string, string] => entry !== null),
           ).entries(),
@@ -176,12 +222,16 @@ function RecipeBrowserPageContent({
 
   const activeFilterSummary = groupKeys
     .filter((group) => activeFilters[group])
-    .map((group) => `${groupTitles[group]} · ${getSelectedGroupLabel(recipes, group, activeFilters[group]!)}`)
+    .map((group) =>
+      `${language === "ko" ? groupTitles[group] : groupTitlesEn[group]} · ${
+        getSelectedGroupLabelByLanguage(recipes, group, activeFilters[group]!, language)
+      }`,
+    )
     .join(" / ");
 
   return (
     <MobileShell currentPath={currentPath} backHref="/">
-      <section className="surface-card">
+      <div className="page-header">
         <h1 className="screen-title">
           <TranslatedInline ko={titleKo} en={titleEn} />
         </h1>
@@ -195,28 +245,29 @@ function RecipeBrowserPageContent({
             <TranslatedInline ko="전체 레시피를 보고 있습니다." en="Showing all recipes." />
           )}
         </p>
-        <form action={withBasePath(basePath)} className="search-form">
-          {groupKeys.map((group) =>
-            activeFilters[group] ? <input key={group} type="hidden" name={group} value={activeFilters[group]} /> : null,
-          )}
-          {openGroup ? <input type="hidden" name="open" value={openGroup} /> : null}
-          {listView !== "cards" ? <input type="hidden" name="view" value={listView} /> : null}
-          <input
-            type="search"
-            name="q"
-            defaultValue={query}
-            className="search-input"
-            placeholder="칵테일 이름, 재료 검색"
-            aria-label="칵테일 이름 또는 재료 검색"
-          />
-          <button type="submit" className="search-submit">
-            <TranslatedInline ko="검색" en="Search" />
-          </button>
-        </form>
-      </section>
+      </div>
 
       <div className="stack">
-        <section className="surface-card filter-panel">
+        <section className="surface-card filter-panel filter-tool-panel">
+          <form action={withBasePath(basePath)} className="search-form">
+            {groupKeys.map((group) =>
+              activeFilters[group] ? <input key={group} type="hidden" name={group} value={activeFilters[group]} /> : null,
+            )}
+            {openGroup ? <input type="hidden" name="open" value={openGroup} /> : null}
+            {listView !== "cards" ? <input type="hidden" name="view" value={listView} /> : null}
+            <input
+              type="search"
+              name="q"
+              defaultValue={query}
+              className="search-input"
+              placeholder={language === "ko" ? "칵테일 이름, 재료 검색" : "Search cocktails or ingredients"}
+              aria-label={language === "ko" ? "칵테일 이름 또는 재료 검색" : "Search cocktails or ingredients"}
+            />
+            <button type="submit" className="search-submit">
+              <TranslatedInline ko="검색" en="Search" />
+            </button>
+          </form>
+
           <div className="filter-head">
             <h2><TranslatedInline ko="분류 선택" en="Filter Groups" /></h2>
             <div className="filter-actions">
@@ -249,7 +300,7 @@ function RecipeBrowserPageContent({
         </section>
 
         {openGroup ? (
-          <section className="surface-card subfilter-panel">
+          <section className="surface-card subfilter-panel filter-tool-panel">
             <div className="filter-head">
               <h2><TranslatedInline ko={`${groupTitles[openGroup]} 선택`} en={`${groupTitlesEn[openGroup]} Options`} /></h2>
               <span className="filter-meta">
@@ -285,7 +336,7 @@ function RecipeBrowserPageContent({
           </section>
         ) : null}
 
-        <section className="surface-card">
+        <section className="surface-card recipe-list-panel">
           <div className="section-header">
             <h2><TranslatedInline ko="레시피 목록" en="Recipes" /></h2>
             <div className="view-toggle" role="group" aria-label="View toggle">
@@ -310,7 +361,7 @@ function RecipeBrowserPageContent({
                 {filteredRecipes.map((recipe) => (
                   <Link key={recipe.slug} href={`${basePath}/${recipe.slug}`} className="memorization-name-link">
                     <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
-                    <span>#{String(recipe.officialNumber).padStart(2, "0")}</span>
+                    {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
                   </Link>
                 ))}
               </div>

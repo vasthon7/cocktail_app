@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useAppSettings } from "@/components/app-settings-provider";
 import { MemorizationDetailClient } from "@/components/memorization-detail-client";
 import type { RecipeRecord } from "@/lib/types";
 import { TranslatedInline } from "@/components/translated-inline";
@@ -19,6 +20,9 @@ export function ExamDrillClient({
   recipes: RecipeRecord[];
   mode: "timer" | "cards";
 }) {
+  const {
+    settings: { showOfficialNumbers },
+  } = useAppSettings();
   const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION);
   const [running, setRunning] = useState(false);
   const [selectedRecipes, setSelectedRecipes] = useState(() => pickRandomRecipes(recipes, 3));
@@ -112,7 +116,7 @@ export function ExamDrillClient({
             {selectedRecipes.map((recipe) => (
               <article key={recipe.slug} className="memorization-name-link static-exam-card">
                 <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
-                <span>#{String(recipe.officialNumber).padStart(2, "0")}</span>
+                {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
               </article>
             ))}
           </div>
@@ -122,7 +126,7 @@ export function ExamDrillClient({
               <section key={recipe.slug} className="memorization-card">
                 <div className="memorization-head">
                   <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
-                  <span>#{String(recipe.officialNumber).padStart(2, "0")}</span>
+                  {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
                 </div>
                 <MemorizationDetailClient recipe={recipe} optionRecipes={recipes} mode="choices" />
               </section>

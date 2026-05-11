@@ -31,6 +31,7 @@ export default async function IbaRecipeDetailRoute({
     neighbors,
     basePath: "/iba",
     currentPath: "/iba",
-    titlePrefix: "IBA",
+    titlePrefixKo: "IBA",
+    titlePrefixEn: "IBA",
   });
 }

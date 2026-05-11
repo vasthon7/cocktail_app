@@ -1,9 +1,22 @@
 import type { Prisma } from "@prisma/client";
+import cocktailImageMap from "@/data/cocktail-image-map.json";
 import { prisma } from "@/lib/prisma";
 import type { RecipeDataset, RecipeRecord } from "@/lib/types";
 
 export type RecipeGroupKey = "base" | "glass" | "technique" | "garnish";
 export type RecipeSource = "KOREAN_CERT" | "iba";
+
+const typedCocktailImageMap = cocktailImageMap as Record<string, { imageUrl?: string | null } | null>;
+
+const invalidImageSlugs = new Set([
+  "seabreeze",
+  "apricot-cocktail",
+]);
+
+const invalidImageUrlFragments = [
+  "Sea-breeze_in_Hobart",
+  "Whiskey_Old_Fashioned1",
+];
 
 const techniqueKoMap: Record<string, string> = {
   STIR: "스터",
@@ -97,6 +110,7 @@ const ingredientKoMap: Record<string, string> = {
   "Apricot Brandy": "애프리콧 브랜디",
   "Apple Brandy": "애플 브랜디",
   Benedictine: "베네딕틴",
+  "Bénédictine": "베네딕틴",
   "Blue Curacao": "블루 큐라소",
   "White Wine": "화이트 와인",
   Cassis: "카시스",
@@ -116,6 +130,96 @@ const ibaCategoryKoMap: Record<string, string> = {
   "Contemporary Classics": "컨템퍼러리 클래식",
   "New Era": "뉴 에라",
 };
+
+function escapeSvgText(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function hashString(value: string) {
+  let hash = 0;
+
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+  }
+
+  return hash;
+}
+
+function pickImagePalette(recipe: RecipeWithRelations) {
+  const skyPalettes = [
+    ["#d9f0ff", "#eff8ff", "#7fc6ec"],
+    ["#d5ecff", "#eef7ff", "#69b6e7"],
+    ["#d4f1ff", "#f2fbff", "#70c3e7"],
+  ];
+  const mintPalettes = [
+    ["#d9f6eb", "#f1fbf7", "#77c8a8"],
+    ["#d8f8ef", "#effcf7", "#72c7b0"],
+    ["#daf4ec", "#f4fbf9", "#81c9b7"],
+  ];
+  const pinkPalettes = [
+    ["#ffe2ea", "#fff4f7", "#e79bb4"],
+    ["#ffdfe8", "#fff2f5", "#e38faa"],
+    ["#ffe5ee", "#fff5f8", "#e8a3ba"],
+  ];
+
+  const paletteGroup =
+    recipe.source === "iba"
+      ? skyPalettes
+      : recipe.source === "KOREAN_CERT"
+        ? mintPalettes
+        : pinkPalettes;
+
+  return paletteGroup[hashString(recipe.slug) % paletteGroup.length];
+}
+
+function createGeneratedCocktailImage(recipe: RecipeWithRelations, nameKo: string | null, nameEn: string | null) {
+  const [topColor, bottomColor, accentColor] = pickImagePalette(recipe);
+  const label = escapeSvgText((nameKo ?? nameEn ?? "Cocktail").slice(0, 28));
+  const sublabel = escapeSvgText((nameEn ?? nameKo ?? "").slice(0, 30));
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="${label}">
+      <defs>
+        <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="${topColor}" />
+          <stop offset="100%" stop-color="${bottomColor}" />
+        </linearGradient>
+        <linearGradient id="drink" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="${accentColor}" stop-opacity="0.62" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="900" rx="42" fill="url(#bg)" />
+      <circle cx="928" cy="172" r="138" fill="${accentColor}" fill-opacity="0.18" />
+      <circle cx="1030" cy="258" r="84" fill="${accentColor}" fill-opacity="0.12" />
+      <rect x="448" y="178" width="304" height="326" rx="44" fill="rgba(255,255,255,0.52)" stroke="rgba(84,104,112,0.2)" stroke-width="5" />
+      <path d="M494 248h212l-34 174c-5 28-29 48-58 48h-28c-29 0-53-20-58-48z" fill="url(#drink)" />
+      <rect x="585" y="506" width="30" height="118" rx="15" fill="rgba(98,113,118,0.45)" />
+      <rect x="512" y="624" width="176" height="22" rx="11" fill="rgba(98,113,118,0.45)" />
+      <text x="108" y="714" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="76" font-weight="700" fill="#304048">${label}</text>
+      <text x="112" y="782" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="34" font-weight="500" fill="#5f7178">${sublabel}</text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function resolveRecipeImageUrl(recipe: RecipeWithRelations, nameKo: string | null, nameEn: string | null) {
+  const preferredImageUrl = typedCocktailImageMap[recipe.slug]?.imageUrl ?? recipe.imageUrl ?? null;
+  const shouldDiscardMappedImage =
+    (preferredImageUrl && invalidImageSlugs.has(recipe.slug)) ||
+    invalidImageUrlFragments.some((fragment) => preferredImageUrl?.includes(fragment));
+
+  if (preferredImageUrl && !shouldDiscardMappedImage) {
+    return preferredImageUrl;
+  }
+
+  return createGeneratedCocktailImage(recipe, nameKo, nameEn);
+}
 
 const ibaNameKoMap: Record<string, string> = {
   Alexander: "알렉산더",
@@ -157,7 +261,7 @@ const ibaNameKoMap: Record<string, string> = {
   "Hanky Panky": "행키 팽키",
   "Hemingway Special": "헤밍웨이 스페셜",
   "Horse's Neck": "홀스 넥",
-  "IBA Tiki": "IBA 티키",
+  "IBA Tiki": "아이비에이 티키",
   Illegal: "일리걸",
   "Irish Coffee": "아이리시 커피",
   "John Collins": "존 콜린스",
@@ -1023,6 +1127,26 @@ function toIngredientKo(value: string | null | undefined) {
   return ingredientKoMap[value] ?? value;
 }
 
+function resolveIngredientKo(
+  nameKo: string | null | undefined,
+  nameEn: string | null | undefined,
+  slug: string,
+) {
+  const normalizedKo = nameKo ? toIngredientKo(nameKo) : null;
+
+  if (normalizedKo && !/[A-Za-z]/.test(normalizedKo)) {
+    return normalizedKo;
+  }
+
+  const normalizedEn = nameEn ? toIngredientKo(nameEn) : null;
+
+  if (normalizedEn && !/[A-Za-z]/.test(normalizedEn)) {
+    return normalizedEn;
+  }
+
+  return normalizedKo ?? normalizedEn ?? slug;
+}
+
 function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
   const isIbaRecipe = recipe.source === "iba";
   const primaryGarnish = recipe.garnishes[0];
@@ -1046,7 +1170,7 @@ function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
   const recipeNameEn = recipe.nameEn ?? recipe.nameKo;
   const recipeNameKo = isIbaRecipe
     ? translateIbaCocktailName(recipeNameEn ?? recipe.nameKo)
-    : recipe.nameKo;
+    : (recipe.slug === "b-52" ? "비-52" : recipe.nameKo);
 
   return {
     officialNumber: recipe.officialNumber ?? recipe.sortOrder ?? 0,
@@ -1105,10 +1229,18 @@ function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
               ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug,
             ) ?? ingredient.ingredient.slug
           )
-        : (ingredient.ingredient.nameKo ?? toIngredientKo(ingredient.ingredient.nameEn) ?? ingredient.ingredient.slug),
+        : resolveIngredientKo(
+            ingredient.ingredient.nameKo,
+            ingredient.ingredient.nameEn,
+            ingredient.ingredient.slug,
+          ),
       nameKo: isIbaRecipe
         ? translateIbaPhrase(ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug)
-        : (ingredient.ingredient.nameKo ?? toIngredientKo(ingredient.ingredient.nameEn)),
+        : resolveIngredientKo(
+            ingredient.ingredient.nameKo,
+            ingredient.ingredient.nameEn,
+            ingredient.ingredient.slug,
+          ),
       nameEn: ingredient.ingredient.nameEn ?? ingredient.ingredient.nameKo ?? ingredient.ingredient.slug,
       amountText: ingredient.amountText,
       unit: ingredient.unit,
@@ -1134,7 +1266,7 @@ function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
           return translatedSteps.length > 0 ? translatedSteps : [step.textKo];
         })
       : recipe.steps.map((step) => step.textKo),
-    imageUrl: recipe.imageUrl,
+    imageUrl: resolveRecipeImageUrl(recipe, recipeNameKo, recipeNameEn),
     notes: isIbaRecipe
       ? (
           translateIbaCategory(recipe.descriptionEn ?? recipe.descriptionKo) ??

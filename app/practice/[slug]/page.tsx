@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { MemorizationDetailClient } from "@/components/memorization-detail-client";
 import { MobileShell } from "@/components/mobile-shell";
+import { RecipeNotePanel } from "@/components/recipe-note-panel";
 import { SwipeNavigator } from "@/components/swipe-navigator";
 import { TranslatedInline } from "@/components/translated-inline";
 import {
@@ -54,6 +55,7 @@ export default async function PracticeDetailPage({
           </div>
 
           <MemorizationDetailClient recipe={recipe} mode="reveal" />
+          <RecipeNotePanel source={recipe.source} slug={recipe.slug} />
         </section>
       </SwipeNavigator>
     </MobileShell>

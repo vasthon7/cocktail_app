@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
+import { CocktailImage } from "@/components/cocktail-image";
 import { MeasureInline } from "@/components/measure-inline";
 import { MobileShell } from "@/components/mobile-shell";
+import { RecipeNotePanel } from "@/components/recipe-note-panel";
 import { SwipeNavigator } from "@/components/swipe-navigator";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
@@ -21,7 +23,8 @@ export function RecipeDetailPage({
   neighbors,
   basePath,
   currentPath,
-  titlePrefix,
+  titlePrefixKo,
+  titlePrefixEn,
 }: {
   recipe: RecipeRecord | null;
   neighbors: {
@@ -30,7 +33,8 @@ export function RecipeDetailPage({
   };
   basePath: string;
   currentPath: string;
-  titlePrefix?: string;
+  titlePrefixKo?: string;
+  titlePrefixEn?: string;
 }) {
   if (!recipe) {
     notFound();
@@ -47,13 +51,24 @@ export function RecipeDetailPage({
         nextHref={neighbors.next ? `${basePath}/${neighbors.next.slug}` : null}
       >
         <section className="detail-card">
+          <CocktailImage
+            imageUrl={recipe.imageUrl}
+            nameKo={recipe.name.ko}
+            nameEn={recipe.name.en}
+            variant="detail"
+          />
+
           <div className="recipe-topline">
             <div>
               <h1 className="detail-title">
                 <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
               </h1>
               <p className="detail-subtitle">
-                {titlePrefix ? `${titlePrefix} · ` : ""}
+                {(titlePrefixKo || titlePrefixEn) ? (
+                  <>
+                    <TranslatedInline ko={titlePrefixKo} en={titlePrefixEn} /> ·{" "}
+                  </>
+                ) : null}
                 #{String(recipe.officialNumber).padStart(2, "0")} ·{" "}
                 <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
               </p>
@@ -107,6 +122,8 @@ export function RecipeDetailPage({
               ))}
             </div>
           </div>
+
+          <RecipeNotePanel source={recipe.source} slug={recipe.slug} />
         </section>
       </SwipeNavigator>
     </MobileShell>

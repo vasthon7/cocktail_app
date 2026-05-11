@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { LanguageInitializer } from "@/components/language-initializer";
+import { AppSettingsProvider } from "@/components/app-settings-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,9 +21,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body data-lang="ko">
-        <LanguageInitializer />
-        {children}
+      <body data-lang="ko" data-theme="light" data-compact="false" data-show-numbers="true">
+        <AppSettingsProvider>{children}</AppSettingsProvider>
       </body>
     </html>
   );

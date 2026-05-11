@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { useAppSettings } from "@/components/app-settings-provider";
 import { MobileShell } from "@/components/mobile-shell";
 import { TranslatedInline } from "@/components/translated-inline";
 import { withBasePath } from "@/lib/base-path";
@@ -35,6 +36,9 @@ function PracticePageContent({
   recipes: RecipeRecord[];
   query: string;
 }) {
+  const {
+    settings: { language, showOfficialNumbers },
+  } = useAppSettings();
   const filteredRecipes = recipes.filter((recipe) => matchesPracticeSearch(recipe, query));
 
   return (
@@ -55,8 +59,8 @@ function PracticePageContent({
             name="q"
             defaultValue={query}
             className="search-input"
-            placeholder="칵테일 이름, 재료 검색"
-            aria-label="칵테일 이름 또는 재료 검색"
+            placeholder={language === "ko" ? "칵테일 이름, 재료 검색" : "Search cocktails or ingredients"}
+            aria-label={language === "ko" ? "칵테일 이름 또는 재료 검색" : "Search cocktails or ingredients"}
           />
           <button type="submit" className="search-submit">
             <TranslatedInline ko="검색" en="Search" />
@@ -107,7 +111,7 @@ function PracticePageContent({
             {filteredRecipes.map((recipe) => (
               <Link key={recipe.slug} href={`/practice/${recipe.slug}`} className="memorization-name-link">
                 <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
-                <span>#{String(recipe.officialNumber).padStart(2, "0")}</span>
+                {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
               </Link>
             ))}
           </div>

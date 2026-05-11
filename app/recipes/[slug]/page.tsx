@@ -31,6 +31,7 @@ export default async function RecipeDetailRoute({
     neighbors,
     basePath: "/recipes",
     currentPath: "/recipes",
-    titlePrefix: "기능사",
+    titlePrefixKo: "기능사",
+    titlePrefixEn: "Certification",
   });
 }

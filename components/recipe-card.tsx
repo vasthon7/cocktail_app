@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useAppSettings } from "@/components/app-settings-provider";
+import { CocktailImage } from "@/components/cocktail-image";
 import { MeasureInline } from "@/components/measure-inline";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
@@ -21,20 +25,31 @@ export function RecipeCard({
   recipe: RecipeRecord;
   hrefBase?: string;
 }) {
+  const {
+    settings: { showOfficialNumbers },
+  } = useAppSettings();
   const showGlass = !isMissingGlass(recipe.glass);
   const garnishKo = isMissingGarnish(recipe.garnish) ? "없음" : recipe.garnish.ko;
   const garnishEn = isMissingGarnish(recipe.garnish) ? "No garnish" : recipe.garnish.raw;
 
   return (
     <Link href={`${hrefBase}/${recipe.slug}`} className="recipe-card">
+      <CocktailImage
+        imageUrl={recipe.imageUrl}
+        nameKo={recipe.name.ko}
+        nameEn={recipe.name.en}
+      />
+
       <div className="recipe-topline">
         <div>
           <h3>
             <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
           </h3>
-          <div className="recipe-meta">
-            #{String(recipe.officialNumber).padStart(2, "0")}
-          </div>
+          {showOfficialNumbers ? (
+            <div className="recipe-meta">
+              #{String(recipe.officialNumber).padStart(2, "0")}
+            </div>
+          ) : null}
         </div>
         <span className="pill-badge">
           <TranslatedInline ko={recipe.technique.ko} en={recipe.technique.en} />
