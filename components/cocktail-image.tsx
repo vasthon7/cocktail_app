@@ -1,4 +1,5 @@
 import { TranslatedInline } from "@/components/translated-inline";
+import { withBasePath } from "@/lib/base-path";
 
 export function CocktailImage({
   imageUrl,
@@ -14,9 +15,11 @@ export function CocktailImage({
   const className = variant === "detail" ? "cocktail-image detail-cocktail-image" : "cocktail-image";
 
   if (imageUrl) {
+    const resolvedImageUrl = imageUrl.startsWith("/") ? withBasePath(imageUrl) : imageUrl;
+
     return (
       <div className={className}>
-        <img src={imageUrl} alt={nameEn ?? nameKo ?? "Cocktail"} className="cocktail-image-tag" />
+        <img src={resolvedImageUrl} alt={nameEn ?? nameKo ?? "Cocktail"} className="cocktail-image-tag" />
       </div>
     );
   }
