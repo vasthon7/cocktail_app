@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { MemorizationDetailClient } from "@/components/memorization-detail-client";
 import { MobileShell } from "@/components/mobile-shell";
 import { RecipeNotePanel } from "@/components/recipe-note-panel";
+import { StudyStatusButton } from "@/components/recipe-preferences";
 import { SwipeNavigator } from "@/components/swipe-navigator";
 import { TranslatedInline } from "@/components/translated-inline";
 import {
@@ -51,6 +52,9 @@ export default async function PracticeDetailPage({
                 #{String(recipe.officialNumber).padStart(2, "0")} ·{" "}
                 <TranslatedInline ko="빈칸 카드" en="Fill-in Card" />
               </p>
+            </div>
+            <div className="detail-action-group">
+              <StudyStatusButton source={recipe.source} slug={recipe.slug} />
             </div>
           </div>
 

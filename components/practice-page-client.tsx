@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAppSettings } from "@/components/app-settings-provider";
 import { MobileShell } from "@/components/mobile-shell";
+import { SearchForm } from "@/components/search-form";
+import { StudyStatusButton } from "@/components/recipe-preferences";
 import { TranslatedInline } from "@/components/translated-inline";
 import { withBasePath } from "@/lib/base-path";
 import type { RecipeRecord } from "@/lib/types";
@@ -53,19 +55,7 @@ function PracticePageContent({
             en="Select a cocktail name to open the fill-in card view and continue to exam drills."
           />
         </p>
-        <form action={withBasePath("/practice")} className="search-form">
-          <input
-            type="search"
-            name="q"
-            defaultValue={query}
-            className="search-input"
-            placeholder={language === "ko" ? "칵테일 이름, 재료 검색" : "Search cocktails or ingredients"}
-            aria-label={language === "ko" ? "칵테일 이름 또는 재료 검색" : "Search cocktails or ingredients"}
-          />
-          <button type="submit" className="search-submit">
-            <TranslatedInline ko="검색" en="Search" />
-          </button>
-        </form>
+        <SearchForm action={withBasePath("/practice")} defaultValue={query} />
       </section>
 
       <div className="stack">
@@ -76,26 +66,11 @@ function PracticePageContent({
 
           <div className="exam-mode-grid">
             <Link href="/practice/exam?mode=cards" className="action-card">
-              <TranslatedInline ko="랜덤 3종" en="Random 3" />
+              <strong><TranslatedInline ko="랜덤 3종 빈칸 연습" en="Random 3 Fill-in" /></strong>
             </Link>
             <Link href="/practice/exam?mode=timer" className="action-card accent">
-              <TranslatedInline ko="7분 연습 시작" en="Start 7-Min Drill" />
+              <strong><TranslatedInline ko="7분 타이머 연습" en="7-Min Timer Drill" /></strong>
             </Link>
-          </div>
-
-          <div className="step-list">
-            <div className="step-item">
-              <TranslatedInline
-                ko="기법, 글라스, 가니쉬, 재료를 순서대로 떠올리는 연습용입니다."
-                en="Use this to recall the method, glass, garnish, and ingredients in order."
-              />
-            </div>
-            <div className="step-item">
-              <TranslatedInline
-                ko="왼쪽은 빈칸 카드 3종, 오른쪽은 7분 타이머 실습 모드로 들어갑니다."
-                en="The left button opens 3 fill-in cards, and the right button opens the 7-minute timer drill."
-              />
-            </div>
           </div>
         </section>
 
@@ -109,10 +84,15 @@ function PracticePageContent({
 
           <div className="memorization-name-list">
             {filteredRecipes.map((recipe) => (
-              <Link key={recipe.slug} href={`/practice/${recipe.slug}`} className="memorization-name-link">
-                <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
-                {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
-              </Link>
+              <article key={recipe.slug} className="memorization-name-row">
+                <Link href={`/practice/${recipe.slug}`} className="memorization-name-link">
+                  <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
+                  <div className="memorization-name-meta">
+                    {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
+                  </div>
+                </Link>
+                <StudyStatusButton source={recipe.source} slug={recipe.slug} compact />
+              </article>
             ))}
           </div>
         </section>

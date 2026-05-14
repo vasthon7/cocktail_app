@@ -19,9 +19,14 @@ export function MobileShell({
             <span>
               <TranslatedInline ko="칵테일 스터디" en="Cocktail Study" />
             </span>
-            <Link href="/settings" className="settings-link">
-              <TranslatedInline ko="설정" en="Settings" />
-            </Link>
+            <div className="header-link-group">
+              <Link href="/profile" className="settings-link">
+                <TranslatedInline ko="내 정보" en="My" />
+              </Link>
+              <Link href="/settings" className="settings-link">
+                <TranslatedInline ko="설정" en="Settings" />
+              </Link>
+            </div>
           </div>
           {backHref ? (
             <div className="top-nav-row">

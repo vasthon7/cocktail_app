@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body data-lang="ko" data-theme="light" data-compact="false" data-show-numbers="true">
+      <body data-lang="ko" data-theme="light" data-show-numbers="true">
         <AppSettingsProvider>{children}</AppSettingsProvider>
       </body>
     </html>

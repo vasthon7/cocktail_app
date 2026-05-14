@@ -16,7 +16,6 @@ type AppSettings = {
   language: AppLanguage;
   theme: AppTheme;
   showOfficialNumbers: boolean;
-  compactMode: boolean;
 };
 
 type AppSettingsContextValue = {
@@ -24,7 +23,6 @@ type AppSettingsContextValue = {
   setLanguage: (language: AppLanguage) => void;
   setTheme: (theme: AppTheme) => void;
   setShowOfficialNumbers: (value: boolean) => void;
-  setCompactMode: (value: boolean) => void;
 };
 
 const STORAGE_KEY = "cocktail-app-settings";
@@ -33,7 +31,6 @@ const defaultSettings: AppSettings = {
   language: "ko",
   theme: "light",
   showOfficialNumbers: true,
-  compactMode: false,
 };
 
 const AppSettingsContext = createContext<AppSettingsContextValue | null>(null);
@@ -41,7 +38,6 @@ const AppSettingsContext = createContext<AppSettingsContextValue | null>(null);
 function applySettingsToDocument(settings: AppSettings) {
   document.body.dataset.lang = settings.language;
   document.body.dataset.theme = settings.theme;
-  document.body.dataset.compact = settings.compactMode ? "true" : "false";
   document.body.dataset.showNumbers = settings.showOfficialNumbers ? "true" : "false";
 }
 
@@ -66,7 +62,6 @@ export function AppSettingsProvider({
         language: parsed.language === "en" ? "en" : "ko",
         theme: parsed.theme === "dark" ? "dark" : "light",
         showOfficialNumbers: parsed.showOfficialNumbers ?? true,
-        compactMode: parsed.compactMode ?? false,
       };
       setSettings(nextSettings);
       applySettingsToDocument(nextSettings);
@@ -86,7 +81,6 @@ export function AppSettingsProvider({
     setTheme: (theme) => setSettings((current) => ({ ...current, theme })),
     setShowOfficialNumbers: (showOfficialNumbers) =>
       setSettings((current) => ({ ...current, showOfficialNumbers })),
-    setCompactMode: (compactMode) => setSettings((current) => ({ ...current, compactMode })),
   }), [settings]);
 
   return (

@@ -1,22 +1,16 @@
 import type { Prisma } from "@prisma/client";
-import cocktailImageMap from "@/data/cocktail-image-map.json";
 import { prisma } from "@/lib/prisma";
 import type { RecipeDataset, RecipeRecord } from "@/lib/types";
 
 export type RecipeGroupKey = "base" | "glass" | "technique" | "garnish";
 export type RecipeSource = "KOREAN_CERT" | "iba";
 
-const typedCocktailImageMap = cocktailImageMap as Record<string, { imageUrl?: string | null } | null>;
-
-const invalidImageSlugs = new Set([
-  "seabreeze",
-  "apricot-cocktail",
-]);
-
-const invalidImageUrlFragments = [
-  "Sea-breeze_in_Hobart",
-  "Whiskey_Old_Fashioned1",
-];
+const localRecipeImageMap: Record<string, string> = {
+  "iba-alexander": "/images/iba/iba-alexander.webp",
+  "iba-americano": "/images/iba/iba-americano.webp",
+  "iba-aviation": "/images/iba/iba-aviation.webp",
+  "iba-bellini": "/images/iba/iba-bellini.webp",
+};
 
 const techniqueKoMap: Record<string, string> = {
   STIR: "스터",
@@ -209,13 +203,10 @@ function createGeneratedCocktailImage(recipe: RecipeWithRelations, nameKo: strin
 }
 
 function resolveRecipeImageUrl(recipe: RecipeWithRelations, nameKo: string | null, nameEn: string | null) {
-  const preferredImageUrl = typedCocktailImageMap[recipe.slug]?.imageUrl ?? recipe.imageUrl ?? null;
-  const shouldDiscardMappedImage =
-    (preferredImageUrl && invalidImageSlugs.has(recipe.slug)) ||
-    invalidImageUrlFragments.some((fragment) => preferredImageUrl?.includes(fragment));
+  const localImageUrl = localRecipeImageMap[recipe.slug] ?? null;
 
-  if (preferredImageUrl && !shouldDiscardMappedImage) {
-    return preferredImageUrl;
+  if (localImageUrl) {
+    return localImageUrl;
   }
 
   return createGeneratedCocktailImage(recipe, nameKo, nameEn);

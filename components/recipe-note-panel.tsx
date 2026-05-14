@@ -2,11 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAppSettings } from "@/components/app-settings-provider";
+import { getRecipeNoteStorageKey } from "@/components/recipe-preferences";
 import { TranslatedInline } from "@/components/translated-inline";
-
-function createStorageKey(source: string, slug: string) {
-  return `cocktail-note:${source}:${slug}`;
-}
 
 export function RecipeNotePanel({
   source,
@@ -18,33 +15,45 @@ export function RecipeNotePanel({
   const {
     settings: { language },
   } = useAppSettings();
-  const storageKey = useMemo(() => createStorageKey(source, slug), [slug, source]);
+  const storageKey = useMemo(() => getRecipeNoteStorageKey(source, slug), [slug, source]);
   const [value, setValue] = useState("");
+  const [savedValue, setSavedValue] = useState("");
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(storageKey);
-    setValue(stored ?? "");
+    const nextValue = stored ?? "";
+    setValue(nextValue);
+    setSavedValue(nextValue);
   }, [storageKey]);
 
-  useEffect(() => {
+  function handleSave() {
     window.localStorage.setItem(storageKey, value);
+    setSavedValue(value);
     setSaved(true);
-    const timer = window.setTimeout(() => setSaved(false), 1200);
-    return () => window.clearTimeout(timer);
-  }, [storageKey, value]);
+    window.setTimeout(() => setSaved(false), 1200);
+  }
+
+  const isDirty = value !== savedValue;
 
   return (
     <section className="detail-group">
       <div className="section-header">
         <h3><TranslatedInline ko="메모" en="Notes" /></h3>
-        <span className="filter-meta">
-          {saved ? (
-            <TranslatedInline ko="저장됨" en="Saved" />
-          ) : (
-            <TranslatedInline ko={`${value.length}자`} en={`${value.length} chars`} />
-          )}
-        </span>
+        <div className="note-panel-actions">
+          <span className="filter-meta">
+            {saved ? (
+              <TranslatedInline ko="저장됨" en="Saved" />
+            ) : isDirty ? (
+              <TranslatedInline ko="저장 안 됨" en="Unsaved" />
+            ) : (
+              <TranslatedInline ko={`${value.length}자`} en={`${value.length} chars`} />
+            )}
+          </span>
+          <button type="button" className="note-save-button" onClick={handleSave}>
+            <TranslatedInline ko="저장" en="Save" />
+          </button>
+        </div>
       </div>
       <textarea
         value={value}

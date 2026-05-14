@@ -3,6 +3,7 @@ import { CocktailImage } from "@/components/cocktail-image";
 import { MeasureInline } from "@/components/measure-inline";
 import { MobileShell } from "@/components/mobile-shell";
 import { RecipeNotePanel } from "@/components/recipe-note-panel";
+import { RecipeFavoriteButton } from "@/components/recipe-preferences";
 import { SwipeNavigator } from "@/components/swipe-navigator";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
@@ -51,6 +52,10 @@ export function RecipeDetailPage({
         nextHref={neighbors.next ? `${basePath}/${neighbors.next.slug}` : null}
       >
         <section className="detail-card">
+          <div className="detail-header-actions">
+            <RecipeFavoriteButton source={recipe.source} slug={recipe.slug} />
+          </div>
+
           <CocktailImage
             imageUrl={recipe.imageUrl}
             nameKo={recipe.name.ko}
@@ -73,9 +78,6 @@ export function RecipeDetailPage({
                 <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
               </p>
             </div>
-            <span className="pill-badge">
-              <TranslatedInline ko={recipe.technique.ko} en={recipe.technique.en} />
-            </span>
           </div>
 
           <div className="fact-grid">

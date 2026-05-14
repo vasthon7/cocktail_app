@@ -29,7 +29,6 @@ export function SettingsPageClient() {
     settings,
     setTheme,
     setShowOfficialNumbers,
-    setCompactMode,
   } = useAppSettings();
 
   return (
@@ -90,14 +89,6 @@ export function SettingsPageClient() {
               <span><TranslatedInline ko="목록과 상세에 번호 표시" en="Show numbers in lists and detail pages" /></span>
             </div>
             <SettingSwitch checked={settings.showOfficialNumbers} onChange={setShowOfficialNumbers} />
-          </div>
-
-          <div className="settings-row">
-            <div>
-              <strong><TranslatedInline ko="압축 보기" en="Compact mode" /></strong>
-              <span><TranslatedInline ko="카드와 목록 간격을 줄여서 표시" en="Reduce spacing in cards and lists" /></span>
-            </div>
-            <SettingSwitch checked={settings.compactMode} onChange={setCompactMode} />
           </div>
         </section>
       </div>

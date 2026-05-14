@@ -6,6 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { useAppSettings, type AppLanguage } from "@/components/app-settings-provider";
 import { MobileShell } from "@/components/mobile-shell";
 import { RecipeCard } from "@/components/recipe-card";
+import { RecipeFavoriteButton } from "@/components/recipe-preferences";
+import { SearchForm } from "@/components/search-form";
 import { TranslatedInline } from "@/components/translated-inline";
 import { withBasePath } from "@/lib/base-path";
 import {
@@ -249,24 +251,17 @@ function RecipeBrowserPageContent({
 
       <div className="stack">
         <section className="surface-card filter-panel filter-tool-panel">
-          <form action={withBasePath(basePath)} className="search-form">
-            {groupKeys.map((group) =>
-              activeFilters[group] ? <input key={group} type="hidden" name={group} value={activeFilters[group]} /> : null,
-            )}
-            {openGroup ? <input type="hidden" name="open" value={openGroup} /> : null}
-            {listView !== "cards" ? <input type="hidden" name="view" value={listView} /> : null}
-            <input
-              type="search"
-              name="q"
-              defaultValue={query}
-              className="search-input"
-              placeholder={language === "ko" ? "칵테일 이름, 재료 검색" : "Search cocktails or ingredients"}
-              aria-label={language === "ko" ? "칵테일 이름 또는 재료 검색" : "Search cocktails or ingredients"}
-            />
-            <button type="submit" className="search-submit">
-              <TranslatedInline ko="검색" en="Search" />
-            </button>
-          </form>
+          <SearchForm
+            action={withBasePath(basePath)}
+            defaultValue={query}
+            hiddenFields={[
+              ...groupKeys.flatMap((group) =>
+                activeFilters[group] ? [{ name: group, value: activeFilters[group]! }] : [],
+              ),
+              ...(openGroup ? [{ name: "open", value: openGroup }] : []),
+              ...(listView !== "cards" ? [{ name: "view", value: listView }] : []),
+            ]}
+          />
 
           <div className="filter-head">
             <h2><TranslatedInline ko="분류 선택" en="Filter Groups" /></h2>
@@ -336,51 +331,52 @@ function RecipeBrowserPageContent({
           </section>
         ) : null}
 
-        <section className="surface-card recipe-list-panel">
-          <div className="section-header">
-            <h2><TranslatedInline ko="레시피 목록" en="Recipes" /></h2>
-            <div className="view-toggle" role="group" aria-label="View toggle">
-              <Link
-                href={createQueryString(basePath, activeFilters, openGroup, "cards", query)}
-                className={`chip${listView === "cards" ? " active-chip" : ""}`}
-              >
-                <TranslatedInline ko="카드" en="Cards" />
-              </Link>
-              <Link
-                href={createQueryString(basePath, activeFilters, openGroup, "names", query)}
-                className={`chip${listView === "names" ? " active-chip" : ""}`}
-              >
-                <TranslatedInline ko="이름" en="Names" />
-              </Link>
-            </div>
+        <div className="section-header list-view-header">
+          <div />
+          <div className="view-toggle" role="group" aria-label="View toggle">
+            <Link
+              href={createQueryString(basePath, activeFilters, openGroup, "cards", query)}
+              className={`chip${listView === "cards" ? " active-chip" : ""}`}
+            >
+              <TranslatedInline ko="카드" en="Cards" />
+            </Link>
+            <Link
+              href={createQueryString(basePath, activeFilters, openGroup, "names", query)}
+              className={`chip${listView === "names" ? " active-chip" : ""}`}
+            >
+              <TranslatedInline ko="이름" en="Names" />
+            </Link>
           </div>
+        </div>
 
-          {filteredRecipes.length > 0 ? (
-            listView === "names" ? (
-              <div className="memorization-name-list">
-                {filteredRecipes.map((recipe) => (
-                  <Link key={recipe.slug} href={`${basePath}/${recipe.slug}`} className="memorization-name-link">
+        {filteredRecipes.length > 0 ? (
+          listView === "names" ? (
+            <div className="memorization-name-list plain-list-view">
+              {filteredRecipes.map((recipe) => (
+                <article key={recipe.slug} className="memorization-name-row">
+                  <Link href={`${basePath}/${recipe.slug}`} className="memorization-name-link">
                     <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
                     {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
                   </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="recipe-list">
-                {filteredRecipes.map((recipe) => (
-                  <RecipeCard key={recipe.slug} recipe={recipe} hrefBase={basePath} />
-                ))}
-              </div>
-            )
+                  <RecipeFavoriteButton source={recipe.source} slug={recipe.slug} compact />
+                </article>
+              ))}
+            </div>
           ) : (
-            <p className="empty-copy">
-              <TranslatedInline
-                ko="현재 검색어와 분류 조건에 맞는 레시피가 없습니다."
-                en="No recipes match the current filters and search term."
-              />
-            </p>
-          )}
-        </section>
+            <div className="recipe-list plain-list-view">
+              {filteredRecipes.map((recipe) => (
+                <RecipeCard key={recipe.slug} recipe={recipe} hrefBase={basePath} />
+              ))}
+            </div>
+          )
+        ) : (
+          <p className="empty-copy">
+            <TranslatedInline
+              ko="현재 검색어와 분류 조건에 맞는 레시피가 없습니다."
+              en="No recipes match the current filters and search term."
+            />
+          </p>
+        )}
       </div>
     </MobileShell>
   );
