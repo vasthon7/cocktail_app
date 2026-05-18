@@ -252,7 +252,7 @@ const ibaNameKoMap: Record<string, string> = {
   "Hanky Panky": "행키 팽키",
   "Hemingway Special": "헤밍웨이 스페셜",
   "Horse's Neck": "홀스 넥",
-  "IBA Tiki": "아이비에이 티키",
+  "IBA Tiki": "IBA Tiki",
   Illegal: "일리걸",
   "Irish Coffee": "아이리시 커피",
   "John Collins": "존 콜린스",
@@ -309,13 +309,19 @@ const ibaNameKoMap: Record<string, string> = {
   "Tommy's Margarita": "토미스 마가리타",
   "Trinidad Sour": "트리니다드 사워",
   Tuxedo: "턱시도",
-  "Ve.N.To": "베.엔.토",
+  "Ve.N.To": "Ve.N.To",
   Vesper: "베스퍼",
   "Vieux Carré": "비유 카레",
   "Whiskey Sour": "위스키 사워",
   "White Lady": "화이트 레이디",
   Zombie: "좀비",
 };
+
+const preservedCocktailNames = new Set([
+  "B-52",
+  "Ve.N.To",
+  "IBA Tiki",
+]);
 
 const koreanCertNameKoOverrides: Record<string, string> = {
   blackrussian: "블랙 러시안",
@@ -783,6 +789,9 @@ function translateIbaCocktailName(value: string | null | undefined) {
   }
 
   const normalized = normalizeApostrophes(value);
+  if (preservedCocktailNames.has(normalized)) {
+    return normalized;
+  }
   const canonical = canonicalizeCocktailName(normalized);
 
   return koreanCertNameKoOverrides[canonical] ?? ibaNameKoMap[normalized] ?? value;
@@ -1161,7 +1170,7 @@ function mapRecipe(recipe: RecipeWithRelations): RecipeRecord {
   const recipeNameEn = recipe.nameEn ?? recipe.nameKo;
   const recipeNameKo = isIbaRecipe
     ? translateIbaCocktailName(recipeNameEn ?? recipe.nameKo)
-    : (recipe.slug === "b-52" ? "비-52" : recipe.nameKo);
+    : ((recipe.nameEn && preservedCocktailNames.has(recipe.nameEn)) ? recipe.nameEn : recipe.nameKo);
 
   return {
     officialNumber: recipe.officialNumber ?? recipe.sortOrder ?? 0,

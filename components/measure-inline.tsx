@@ -7,7 +7,7 @@ const amountKoMap: Record<string, string> = {
 };
 
 const unitKoMap: Record<string, string> = {
-  oz: "온스",
+  oz: "oz",
   tsp: "tsp",
   teaspoon: "teaspoon",
   teaspoons: "teaspoons",

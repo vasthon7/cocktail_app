@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAppSettings } from "@/components/app-settings-provider";
 import { MemorizationDetailClient } from "@/components/memorization-detail-client";
 import type { RecipeRecord } from "@/lib/types";
@@ -25,7 +25,32 @@ export function ExamDrillClient({
   } = useAppSettings();
   const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION);
   const [running, setRunning] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [selectedRecipes, setSelectedRecipes] = useState(() => pickRandomRecipes(recipes, 3));
+  const [answerSummaries, setAnswerSummaries] = useState<Record<string, { total: number; answered: number; correct: number }>>({});
+
+  const handleAnswerStateChange = useCallback(
+    (slug: string, summary: { total: number; answered: number; correct: number }) => {
+      setAnswerSummaries((current) => {
+        const previous = current[slug];
+
+        if (
+          previous &&
+          previous.total === summary.total &&
+          previous.answered === summary.answered &&
+          previous.correct === summary.correct
+        ) {
+          return current;
+        }
+
+        return {
+          ...current,
+          [slug]: summary,
+        };
+      });
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!running || mode !== "timer") {
@@ -37,6 +62,25 @@ export function ExamDrillClient({
         if (current <= 1) {
           window.clearInterval(timer);
           setRunning(false);
+          if (typeof window !== "undefined" && "AudioContext" in window) {
+            const context = new window.AudioContext();
+            const endAt = context.currentTime + 5;
+            const oscillator = context.createOscillator();
+            const gain = context.createGain();
+            oscillator.type = "square";
+            oscillator.frequency.value = 880;
+            gain.gain.setValueAtTime(0.0001, context.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.18, context.currentTime + 0.05);
+            gain.gain.setValueAtTime(0.18, endAt - 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.0001, endAt);
+            oscillator.connect(gain);
+            gain.connect(context.destination);
+            oscillator.start();
+            oscillator.stop(endAt);
+            window.setTimeout(() => {
+              void context.close();
+            }, 5200);
+          }
           return 0;
         }
 
@@ -55,7 +99,22 @@ export function ExamDrillClient({
 
   function rerollRecipes() {
     setSelectedRecipes(pickRandomRecipes(recipes, 3));
+    setSubmitted(false);
+    setAnswerSummaries({});
   }
+
+  const totalSummary = useMemo(
+    () =>
+      Object.values(answerSummaries).reduce(
+        (acc, summary) => ({
+          total: acc.total + summary.total,
+          answered: acc.answered + summary.answered,
+          correct: acc.correct + summary.correct,
+        }),
+        { total: 0, answered: 0, correct: 0 },
+      ),
+    [answerSummaries],
+  );
 
   return (
     <div className="stack">
@@ -98,7 +157,26 @@ export function ExamDrillClient({
               en={mode === "timer" ? "Reset + New 3" : "New Random 3"}
             />
           </button>
+          {mode === "cards" ? (
+            <button
+              type="button"
+              className="action-card compact-action-card"
+              onClick={() => setSubmitted(true)}
+            >
+              <TranslatedInline ko="제출 및 채점" en="Submit and Grade" />
+            </button>
+          ) : null}
         </div>
+        {mode === "cards" && submitted ? (
+          <div className="exam-score-summary">
+            <strong>
+              <TranslatedInline ko={`정답 ${totalSummary.correct} / ${totalSummary.total}`} en={`Correct ${totalSummary.correct} / ${totalSummary.total}`} />
+            </strong>
+            <span>
+              <TranslatedInline ko={`입력 ${totalSummary.answered} / ${totalSummary.total}`} en={`Answered ${totalSummary.answered} / ${totalSummary.total}`} />
+            </span>
+          </div>
+        ) : null}
       </section>
 
       <section className="surface-card">
@@ -128,7 +206,13 @@ export function ExamDrillClient({
                   <strong><TranslatedInline ko={recipe.name.ko} en={recipe.name.en} /></strong>
                   {showOfficialNumbers ? <span>#{String(recipe.officialNumber).padStart(2, "0")}</span> : null}
                 </div>
-                <MemorizationDetailClient recipe={recipe} optionRecipes={recipes} mode="choices" />
+                <MemorizationDetailClient
+                  recipe={recipe}
+                  optionRecipes={recipes}
+                  mode="choices"
+                  submitted={submitted}
+                  onAnswerStateChange={handleAnswerStateChange}
+                />
               </section>
             ))}
           </div>

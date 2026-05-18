@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { notifyStudyRecordsReset } from "@/components/recipe-preferences";
 import { LanguageToggle } from "@/components/language-toggle";
 import { MobileShell } from "@/components/mobile-shell";
 import { TranslatedInline } from "@/components/translated-inline";
@@ -30,6 +32,31 @@ export function SettingsPageClient() {
     setTheme,
     setShowOfficialNumbers,
   } = useAppSettings();
+  const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
+  const [resetMessage, setResetMessage] = useState<"idle" | "done">("idle");
+
+  function clearStoredStudyRecords() {
+    const removablePrefixes = [
+      "cocktail-favorite:",
+      "cocktail-study-status:",
+      "cocktail-note:",
+    ];
+
+    const keysToRemove: string[] = [];
+
+    for (let index = 0; index < window.localStorage.length; index += 1) {
+      const key = window.localStorage.key(index);
+
+      if (key && removablePrefixes.some((prefix) => key.startsWith(prefix))) {
+        keysToRemove.push(key);
+      }
+    }
+
+    keysToRemove.forEach((key) => window.localStorage.removeItem(key));
+    notifyStudyRecordsReset();
+    setResetMessage("done");
+    setIsResetConfirmOpen(false);
+  }
 
   return (
     <MobileShell currentPath="/settings" backHref="/">
@@ -90,6 +117,59 @@ export function SettingsPageClient() {
             </div>
             <SettingSwitch checked={settings.showOfficialNumbers} onChange={setShowOfficialNumbers} />
           </div>
+        </section>
+
+        <section className="surface-card settings-section">
+          <div className="section-header">
+            <h2><TranslatedInline ko="기록 초기화" en="Clear Records" /></h2>
+          </div>
+          <div className="settings-row settings-reset-row">
+            <div>
+              <strong><TranslatedInline ko="학습 기록 전부 지우기" en="Erase all study records" /></strong>
+              <span>
+                <TranslatedInline
+                  ko="즐겨찾기, 메모, 외움 체크를 한 번에 초기화합니다."
+                  en="Clear favorites, notes, and memory status in one action."
+                />
+              </span>
+            </div>
+            <button
+              type="button"
+              className="danger-action-button"
+              onClick={() => {
+                setResetMessage("idle");
+                setIsResetConfirmOpen(true);
+              }}
+            >
+              <TranslatedInline ko="전체 초기화" en="Clear All" />
+            </button>
+          </div>
+
+          {isResetConfirmOpen ? (
+            <div className="reset-confirm-card">
+              <strong><TranslatedInline ko="정말 초기화할까요?" en="Clear everything?" /></strong>
+              <span>
+                <TranslatedInline
+                  ko="이 작업은 되돌릴 수 없습니다. 메모, 즐겨찾기, 외움 체크가 모두 지워집니다."
+                  en="This cannot be undone. Notes, favorites, and memory status will all be removed."
+                />
+              </span>
+              <div className="reset-confirm-actions">
+                <button type="button" className="secondary-action-button" onClick={() => setIsResetConfirmOpen(false)}>
+                  <TranslatedInline ko="취소" en="Cancel" />
+                </button>
+                <button type="button" className="danger-action-button" onClick={clearStoredStudyRecords}>
+                  <TranslatedInline ko="초기화 확인" en="Confirm Clear" />
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {resetMessage === "done" ? (
+            <p className="reset-done-copy">
+              <TranslatedInline ko="기록을 초기화했습니다." en="Study records were cleared." />
+            </p>
+          ) : null}
         </section>
       </div>
     </MobileShell>

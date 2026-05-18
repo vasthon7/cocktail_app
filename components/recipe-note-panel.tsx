@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAppSettings } from "@/components/app-settings-provider";
-import { getRecipeNoteStorageKey } from "@/components/recipe-preferences";
+import { STUDY_RECORDS_RESET_EVENT, getRecipeNoteStorageKey } from "@/components/recipe-preferences";
 import { TranslatedInline } from "@/components/translated-inline";
 
 export function RecipeNotePanel({
@@ -21,10 +21,19 @@ export function RecipeNotePanel({
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(storageKey);
-    const nextValue = stored ?? "";
-    setValue(nextValue);
-    setSavedValue(nextValue);
+    function syncNote() {
+      const stored = window.localStorage.getItem(storageKey);
+      const nextValue = stored ?? "";
+      setValue(nextValue);
+      setSavedValue(nextValue);
+    }
+
+    syncNote();
+    window.addEventListener(STUDY_RECORDS_RESET_EVENT, syncNote);
+
+    return () => {
+      window.removeEventListener(STUDY_RECORDS_RESET_EVENT, syncNote);
+    };
   }, [storageKey]);
 
   function handleSave() {

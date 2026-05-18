@@ -35,61 +35,66 @@ export function RecipeCard({
 
   return (
     <article className="recipe-card">
+      <div className="recipe-card-favorite">
+        <RecipeFavoriteButton source={recipe.source} slug={recipe.slug} compact />
+      </div>
       <Link href={`${hrefBase}/${recipe.slug}`} className="recipe-card-link">
-        <div className="recipe-card-media">
-          <CocktailImage
-            imageUrl={recipe.imageUrl}
-            nameKo={recipe.name.ko}
-            nameEn={recipe.name.en}
-          />
-          <div className="recipe-card-favorite">
-            <RecipeFavoriteButton source={recipe.source} slug={recipe.slug} compact />
-          </div>
-        </div>
-
-        <div className="recipe-topline">
-          <div>
-            <h3>
-              <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
-            </h3>
-            {showOfficialNumbers ? (
-              <div className="recipe-meta">
-                #{String(recipe.officialNumber).padStart(2, "0")}
-              </div>
-            ) : null}
-          </div>
-          <span className="pill-badge">
-            <TranslatedInline ko={recipe.technique.ko} en={recipe.technique.en} />
-          </span>
-        </div>
-        <div className="recipe-summary-meta">
-          {showGlass ? (
-            <p className="recipe-summary">
-              <span className="meta-label meta-label-glass">
-                <TranslatedInline ko="글라스" en="Glass" />
-              </span>{" "}
-              <TranslatedInline ko={recipe.glass.ko} en={recipe.glass.raw} />
-            </p>
-          ) : null}
-          <p className="recipe-summary">
-            <span className="meta-label meta-label-garnish">
-              <TranslatedInline ko="가니쉬" en="Garnish" />
-            </span>{" "}
-            <TranslatedInline ko={garnishKo} en={garnishEn} />
-          </p>
-        </div>
-        <div className="ingredient-pills">
-          {recipe.ingredients.slice(0, 3).map((ingredient) => (
-            <span key={`${recipe.slug}-${ingredient.orderIndex}`} className="chip">
-              <TranslatedInline ko={ingredient.name} en={ingredient.raw} />
-              {ingredient.amountText || ingredient.unit ? (
-                <>
-                  {" "}
-                  <MeasureInline amountText={ingredient.amountText} unit={ingredient.unit} />
-                </>
+        <div className="recipe-card-body">
+          <div className="recipe-topline">
+            <div>
+              <h3>
+                <TranslatedInline ko={recipe.name.ko} en={recipe.name.en} />
+              </h3>
+              {showOfficialNumbers ? (
+                <div className="recipe-meta">
+                  #{String(recipe.officialNumber).padStart(2, "0")}
+                </div>
               ) : null}
-            </span>
-          ))}
+            </div>
+          </div>
+          <div className="recipe-card-main">
+            <div className="recipe-card-media">
+              <CocktailImage
+                imageUrl={recipe.imageUrl}
+                nameKo={recipe.name.ko}
+                nameEn={recipe.name.en}
+              />
+            </div>
+            <div className="recipe-card-ingredients">
+              {recipe.ingredients.map((ingredient) => (
+                <div key={`${recipe.slug}-${ingredient.orderIndex}`} className="recipe-ingredient-line">
+                  <strong><TranslatedInline ko={ingredient.name} en={ingredient.raw} /></strong>
+                  {ingredient.amountText || ingredient.unit ? (
+                    <span>
+                      <MeasureInline amountText={ingredient.amountText} unit={ingredient.unit} />
+                    </span>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="recipe-summary-meta">
+            <p className="recipe-summary">
+              <span className="meta-label">
+                <TranslatedInline ko="기법" en="Method" />
+              </span>{" "}
+              <TranslatedInline ko={recipe.technique.ko} en={recipe.technique.en} />
+            </p>
+            {showGlass ? (
+              <p className="recipe-summary">
+                <span className="meta-label meta-label-glass">
+                  <TranslatedInline ko="글라스" en="Glass" />
+                </span>{" "}
+                <TranslatedInline ko={recipe.glass.ko} en={recipe.glass.raw} />
+              </p>
+            ) : null}
+            <p className="recipe-summary">
+              <span className="meta-label meta-label-garnish">
+                <TranslatedInline ko="가니쉬" en="Garnish" />
+              </span>{" "}
+              <TranslatedInline ko={garnishKo} en={garnishEn} />
+            </p>
+          </div>
         </div>
       </Link>
     </article>

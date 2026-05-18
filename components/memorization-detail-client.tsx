@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useMemo, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { formatMeasureEn, formatMeasureKo } from "@/components/measure-inline";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
@@ -9,6 +9,12 @@ type ChoiceOption = {
   id: string;
   ko: string;
   en: string;
+};
+
+type ChoiceAnswerSummary = {
+  total: number;
+  answered: number;
+  correct: number;
 };
 
 function uniqOptions(options: ChoiceOption[]) {
@@ -178,15 +184,17 @@ function ChoiceDropdown({
   options,
   onSelect,
   onClose,
+  style,
 }: {
   titleKo: string;
   titleEn: string;
   options: ChoiceOption[];
   onSelect: (option: ChoiceOption) => void;
   onClose: () => void;
+  style?: CSSProperties;
 }) {
   return (
-    <div className="choice-dropdown">
+    <div className="choice-dropdown" style={style}>
       <div className="choice-sheet-head">
         <h3><TranslatedInline ko={titleKo} en={titleEn} /></h3>
         <button type="button" className="choice-sheet-close" onClick={onClose}>
@@ -220,6 +228,8 @@ function ChoiceField({
   onOpen,
   onSelect,
   onClose,
+  submitted = false,
+  correctOption,
 }: {
   fieldKey: string;
   titleKo: string;
@@ -231,14 +241,56 @@ function ChoiceField({
   onOpen: (key: string) => void;
   onSelect: (key: string, option: ChoiceOption) => void;
   onClose: () => void;
+  submitted?: boolean;
+  correctOption: ChoiceOption;
 }) {
   const isOpen = openKey === fieldKey;
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [dropdownStyle, setDropdownStyle] = useState<CSSProperties>();
+
+  useEffect(() => {
+    if (!isOpen || !triggerRef.current) {
+      return;
+    }
+
+    const buttonRect = triggerRef.current.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    const dropdownWidth = Math.min(240, viewportWidth - 24);
+    const left = Math.min(
+      Math.max(12, buttonRect.left),
+      Math.max(12, viewportWidth - dropdownWidth - 12),
+    );
+    const estimatedHeight = Math.min(320, Math.max(140, options.length * 42 + 56));
+    const belowTop = buttonRect.bottom + 6;
+    const aboveTop = buttonRect.top - estimatedHeight - 6;
+    const top = belowTop + estimatedHeight <= viewportHeight - 12
+      ? belowTop
+      : Math.max(12, aboveTop);
+
+    setDropdownStyle({
+      position: "fixed",
+      top,
+      left,
+      width: dropdownWidth,
+      maxWidth: dropdownWidth,
+      zIndex: 50,
+    });
+  }, [isOpen, options.length]);
+
+  const isCorrect = selected?.id === correctOption.id;
+  const resultClass = submitted
+    ? isCorrect
+      ? " correct-choice-part"
+      : " incorrect-choice-part"
+    : "";
 
   return (
     <div className="choice-field">
       <button
+        ref={triggerRef}
         type="button"
-        className={`memorization-step-part fixed-choice-part${selected ? " revealed-memorization-button" : ""}`}
+        className={`memorization-step-part fixed-choice-part${selected ? " revealed-memorization-button" : ""}${resultClass}`}
         onClick={() => (isOpen ? onClose() : onOpen(fieldKey))}
       >
         {selected ? (
@@ -255,6 +307,7 @@ function ChoiceField({
           titleKo={titleKo}
           titleEn={titleEn}
           options={options}
+          style={dropdownStyle}
           onClose={onClose}
           onSelect={(option) => onSelect(fieldKey, option)}
         />
@@ -310,9 +363,13 @@ function RevealMode({
 function ChoiceMode({
   recipe,
   optionRecipes,
+  submitted = false,
+  onAnswerStateChange,
 }: {
   recipe: RecipeRecord;
   optionRecipes: RecipeRecord[];
+  submitted?: boolean;
+  onAnswerStateChange?: (slug: string, summary: ChoiceAnswerSummary) => void;
 }) {
   const [selectedValues, setSelectedValues] = useState<Record<string, ChoiceOption>>({});
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -337,6 +394,47 @@ function ChoiceMode({
     setOpenKey(null);
   }
 
+  const summary = useMemo<ChoiceAnswerSummary>(() => {
+    const correctChecks = [
+      {
+        key: "technique",
+        correctId: recipe.technique.normalizedKey ?? recipe.technique.en ?? recipe.technique.ko ?? "technique",
+      },
+      {
+        key: "glass",
+        correctId: recipe.glass.normalizedKey,
+      },
+      {
+        key: "garnish",
+        correctId: recipe.garnish.normalizedKey,
+      },
+      ...recipe.ingredients.flatMap((ingredient, index) => [
+        { key: `ingredient-name-${index}`, correctId: ingredient.raw },
+        { key: `ingredient-amount-${index}`, correctId: ingredient.amountText ?? "none" },
+        { key: `ingredient-unit-${index}`, correctId: ingredient.unit ?? "none" },
+      ]),
+    ];
+
+    return correctChecks.reduce(
+      (acc, check) => {
+        const value = selectedValues[check.key];
+        const answered = Boolean(value);
+        const correct = value?.id === check.correctId;
+
+        return {
+          total: acc.total + 1,
+          answered: acc.answered + (answered ? 1 : 0),
+          correct: acc.correct + (correct ? 1 : 0),
+        };
+      },
+      { total: 0, answered: 0, correct: 0 },
+    );
+  }, [recipe, selectedValues]);
+
+  useEffect(() => {
+    onAnswerStateChange?.(recipe.slug, summary);
+  }, [onAnswerStateChange, recipe.slug, summary]);
+
   return (
     <>
       <div className="memorization-grid">
@@ -359,6 +457,12 @@ function ChoiceMode({
           onOpen={setOpenKey}
           onClose={() => setOpenKey(null)}
           onSelect={handleSelect}
+          submitted={submitted}
+          correctOption={{
+            id: recipe.technique.normalizedKey ?? recipe.technique.en ?? recipe.technique.ko ?? "technique",
+            ko: recipe.technique.ko ?? "기법 없음",
+            en: recipe.technique.en ?? "Method",
+          }}
         />
         <ChoiceField
           fieldKey="glass"
@@ -379,6 +483,12 @@ function ChoiceMode({
           onOpen={setOpenKey}
           onClose={() => setOpenKey(null)}
           onSelect={handleSelect}
+          submitted={submitted}
+          correctOption={{
+            id: recipe.glass.normalizedKey,
+            ko: recipe.glass.ko ?? recipe.glass.raw,
+            en: recipe.glass.raw,
+          }}
         />
         <ChoiceField
           fieldKey="garnish"
@@ -399,6 +509,12 @@ function ChoiceMode({
           onOpen={setOpenKey}
           onClose={() => setOpenKey(null)}
           onSelect={handleSelect}
+          submitted={submitted}
+          correctOption={{
+            id: recipe.garnish.normalizedKey,
+            ko: recipe.garnish.ko ?? recipe.garnish.raw,
+            en: recipe.garnish.raw,
+          }}
         />
       </div>
 
@@ -428,6 +544,12 @@ function ChoiceMode({
                   onOpen={setOpenKey}
                   onClose={() => setOpenKey(null)}
                   onSelect={handleSelect}
+                  submitted={submitted}
+                  correctOption={{
+                    id: ingredient.raw,
+                    ko: ingredient.nameKo ?? ingredient.name,
+                    en: ingredient.nameEn ?? ingredient.raw,
+                  }}
                 />
                 <ChoiceField
                   fieldKey={`ingredient-amount-${index}`}
@@ -448,6 +570,12 @@ function ChoiceMode({
                   onOpen={setOpenKey}
                   onClose={() => setOpenKey(null)}
                   onSelect={handleSelect}
+                  submitted={submitted}
+                  correctOption={{
+                    id: ingredient.amountText ?? "none",
+                    ko: formatMeasureKo(ingredient.amountText, null) || "없음",
+                    en: formatMeasureEn(ingredient.amountText, null) || "None",
+                  }}
                 />
                 <ChoiceField
                   fieldKey={`ingredient-unit-${index}`}
@@ -468,6 +596,12 @@ function ChoiceMode({
                   onOpen={setOpenKey}
                   onClose={() => setOpenKey(null)}
                   onSelect={handleSelect}
+                  submitted={submitted}
+                  correctOption={{
+                    id: ingredient.unit ?? "none",
+                    ko: formatMeasureKo(null, ingredient.unit) || "없음",
+                    en: formatMeasureEn(null, ingredient.unit) || "None",
+                  }}
                 />
               </div>
             </div>
@@ -482,13 +616,24 @@ export function MemorizationDetailClient({
   recipe,
   optionRecipes,
   mode = "reveal",
+  submitted = false,
+  onAnswerStateChange,
 }: {
   recipe: RecipeRecord;
   optionRecipes?: RecipeRecord[];
   mode?: "reveal" | "choices";
+  submitted?: boolean;
+  onAnswerStateChange?: (slug: string, summary: ChoiceAnswerSummary) => void;
 }) {
   if (mode === "choices") {
-    return <ChoiceMode recipe={recipe} optionRecipes={optionRecipes?.length ? optionRecipes : [recipe]} />;
+    return (
+      <ChoiceMode
+        recipe={recipe}
+        optionRecipes={optionRecipes?.length ? optionRecipes : [recipe]}
+        submitted={submitted}
+        onAnswerStateChange={onAnswerStateChange}
+      />
+    );
   }
 
   return <RevealMode recipe={recipe} />;

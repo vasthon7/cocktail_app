@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { TranslatedInline } from "@/components/translated-inline";
 
 export type StudyStatus = "" | "mastered" | "difficult";
+export const STUDY_RECORDS_RESET_EVENT = "cocktail-study-records-reset";
 
 function createRecipePreferenceId(source: string, slug: string) {
   return `${source}:${slug}`;
@@ -48,12 +49,25 @@ function writeStudyStatus(source: string, slug: string, value: StudyStatus) {
   window.localStorage.setItem(getStudyStatusStorageKey(source, slug), value);
 }
 
+export function notifyStudyRecordsReset() {
+  window.dispatchEvent(new Event(STUDY_RECORDS_RESET_EVENT));
+}
+
 export function useRecipeFavorite(source: string, slug: string) {
   const [isFavorite, setIsFavorite] = useState(false);
   const storageKey = useMemo(() => getFavoriteStorageKey(source, slug), [slug, source]);
 
   useEffect(() => {
-    setIsFavorite(readFavorite(source, slug));
+    function syncFavorite() {
+      setIsFavorite(readFavorite(source, slug));
+    }
+
+    syncFavorite();
+    window.addEventListener(STUDY_RECORDS_RESET_EVENT, syncFavorite);
+
+    return () => {
+      window.removeEventListener(STUDY_RECORDS_RESET_EVENT, syncFavorite);
+    };
   }, [source, slug, storageKey]);
 
   function toggleFavorite() {
@@ -75,7 +89,16 @@ export function useRecipeStudyStatus(source: string, slug: string) {
   const storageKey = useMemo(() => getStudyStatusStorageKey(source, slug), [slug, source]);
 
   useEffect(() => {
-    setStatus(readStudyStatus(source, slug));
+    function syncStatus() {
+      setStatus(readStudyStatus(source, slug));
+    }
+
+    syncStatus();
+    window.addEventListener(STUDY_RECORDS_RESET_EVENT, syncStatus);
+
+    return () => {
+      window.removeEventListener(STUDY_RECORDS_RESET_EVENT, syncStatus);
+    };
   }, [source, slug, storageKey]);
 
   function updateStatus(next: StudyStatus) {

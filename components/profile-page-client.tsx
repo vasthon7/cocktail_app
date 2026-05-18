@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAppSettings } from "@/components/app-settings-provider";
 import { MobileShell } from "@/components/mobile-shell";
 import { RecipeNotePanel } from "@/components/recipe-note-panel";
-import { RecipeFavoriteButton, StudyStatusBadge, getFavoriteStorageKey } from "@/components/recipe-preferences";
+import { RecipeFavoriteButton, STUDY_RECORDS_RESET_EVENT, StudyStatusBadge, getFavoriteStorageKey } from "@/components/recipe-preferences";
 import { TranslatedInline } from "@/components/translated-inline";
 import type { RecipeRecord } from "@/lib/types";
 
@@ -28,11 +28,20 @@ export function ProfilePageClient({
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
 
   useEffect(() => {
-    const favorites = recipes
-      .filter((recipe) => window.localStorage.getItem(getFavoriteStorageKey(recipe.source, recipe.slug)) === "1")
-      .map((recipe) => `${recipe.source}:${recipe.slug}`);
+    function syncFavorites() {
+      const favorites = recipes
+        .filter((recipe) => window.localStorage.getItem(getFavoriteStorageKey(recipe.source, recipe.slug)) === "1")
+        .map((recipe) => `${recipe.source}:${recipe.slug}`);
 
-    setFavoriteIds(favorites);
+      setFavoriteIds(favorites);
+    }
+
+    syncFavorites();
+    window.addEventListener(STUDY_RECORDS_RESET_EVENT, syncFavorites);
+
+    return () => {
+      window.removeEventListener(STUDY_RECORDS_RESET_EVENT, syncFavorites);
+    };
   }, [recipes]);
 
   const favoriteRecipes = useMemo(
