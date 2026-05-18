@@ -1,12 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAppSettings } from "@/components/app-settings-provider";
 import { MemorizationDetailClient } from "@/components/memorization-detail-client";
 import type { RecipeRecord } from "@/lib/types";
 import { TranslatedInline } from "@/components/translated-inline";
 
 const EXAM_DURATION = 7 * 60;
+
+type AlarmRefs = {
+  context: AudioContext | null;
+  timeoutId: number | null;
+  oscillators: OscillatorNode[];
+};
 
 function pickRandomRecipes<T>(items: T[], count: number) {
   const shuffled = [...items].sort(() => Math.random() - 0.5);
@@ -28,6 +34,74 @@ export function ExamDrillClient({
   const [submitted, setSubmitted] = useState(false);
   const [selectedRecipes, setSelectedRecipes] = useState(() => pickRandomRecipes(recipes, 3));
   const [answerSummaries, setAnswerSummaries] = useState<Record<string, { total: number; answered: number; correct: number }>>({});
+  const alarmRefs = useRef<AlarmRefs>({
+    context: null,
+    timeoutId: null,
+    oscillators: [],
+  });
+
+  const stopAlarm = useCallback(() => {
+    const currentAlarm = alarmRefs.current;
+
+    if (currentAlarm.timeoutId) {
+      window.clearTimeout(currentAlarm.timeoutId);
+      currentAlarm.timeoutId = null;
+    }
+
+    currentAlarm.oscillators.forEach((oscillator) => {
+      try {
+        oscillator.stop();
+      } catch {}
+    });
+    currentAlarm.oscillators = [];
+
+    if (currentAlarm.context) {
+      void currentAlarm.context.close();
+      currentAlarm.context = null;
+    }
+  }, []);
+
+  const playAlarm = useCallback(() => {
+    if (typeof window === "undefined" || !("AudioContext" in window)) {
+      return;
+    }
+
+    stopAlarm();
+
+    const context = new window.AudioContext();
+    const oscillators: OscillatorNode[] = [];
+    const startAt = context.currentTime;
+    const totalDuration = 5;
+    const beepDuration = 0.18;
+    const pauseDuration = 0.12;
+    const cycles = Math.floor(totalDuration / (beepDuration + pauseDuration));
+
+    for (let index = 0; index < cycles; index += 1) {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const cycleStart = startAt + index * (beepDuration + pauseDuration);
+
+      oscillator.type = "square";
+      oscillator.frequency.value = index % 2 === 0 ? 880 : 740;
+      gain.gain.setValueAtTime(0.0001, cycleStart);
+      gain.gain.exponentialRampToValueAtTime(0.16, cycleStart + 0.02);
+      gain.gain.setValueAtTime(0.16, cycleStart + Math.max(0.04, beepDuration - 0.05));
+      gain.gain.exponentialRampToValueAtTime(0.0001, cycleStart + beepDuration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(cycleStart);
+      oscillator.stop(cycleStart + beepDuration);
+      oscillators.push(oscillator);
+    }
+
+    alarmRefs.current = {
+      context,
+      oscillators,
+      timeoutId: window.setTimeout(() => {
+        stopAlarm();
+      }, totalDuration * 1000 + 120),
+    };
+  }, [stopAlarm]);
 
   const handleAnswerStateChange = useCallback(
     (slug: string, summary: { total: number; answered: number; correct: number }) => {
@@ -62,25 +136,7 @@ export function ExamDrillClient({
         if (current <= 1) {
           window.clearInterval(timer);
           setRunning(false);
-          if (typeof window !== "undefined" && "AudioContext" in window) {
-            const context = new window.AudioContext();
-            const endAt = context.currentTime + 5;
-            const oscillator = context.createOscillator();
-            const gain = context.createGain();
-            oscillator.type = "square";
-            oscillator.frequency.value = 880;
-            gain.gain.setValueAtTime(0.0001, context.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.18, context.currentTime + 0.05);
-            gain.gain.setValueAtTime(0.18, endAt - 0.2);
-            gain.gain.exponentialRampToValueAtTime(0.0001, endAt);
-            oscillator.connect(gain);
-            gain.connect(context.destination);
-            oscillator.start();
-            oscillator.stop(endAt);
-            window.setTimeout(() => {
-              void context.close();
-            }, 5200);
-          }
+          playAlarm();
           return 0;
         }
 
@@ -89,7 +145,9 @@ export function ExamDrillClient({
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [mode, running]);
+  }, [mode, playAlarm, running]);
+
+  useEffect(() => stopAlarm, [stopAlarm]);
 
   const timeLabel = useMemo(() => {
     const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
@@ -145,6 +203,7 @@ export function ExamDrillClient({
             className="action-card accent compact-action-card"
             onClick={() => {
               if (mode === "timer") {
+                stopAlarm();
                 setRunning(false);
                 setSecondsLeft(EXAM_DURATION);
               }

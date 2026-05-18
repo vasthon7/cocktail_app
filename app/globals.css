@@ -607,6 +607,19 @@ body[data-theme="dark"] .study-mode-card {
   color: #7d445f;
 }
 
+body[data-theme="dark"] .action-card {
+  background: rgba(58, 58, 58, 0.96);
+  border-color: rgba(126, 200, 227, 0.22);
+  color: #f3f4f6;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+body[data-theme="dark"] .action-card.accent {
+  background: rgba(95, 63, 76, 0.92);
+  border-color: rgba(241, 200, 215, 0.34);
+  color: #ffe7f0;
+}
+
 .compact-action-card {
   min-height: 40px;
   padding: 9px 12px;
