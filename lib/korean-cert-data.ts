@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { RecipeDataset, RecipeRecord } from "@/lib/types";
@@ -5,12 +7,87 @@ import type { RecipeDataset, RecipeRecord } from "@/lib/types";
 export type RecipeGroupKey = "base" | "glass" | "technique" | "garnish";
 export type RecipeSource = "KOREAN_CERT" | "iba";
 
-const localRecipeImageMap: Record<string, string> = {
-  "iba-alexander": "/images/iba/iba-alexander.webp",
-  "iba-americano": "/images/iba/iba-americano.webp",
-  "iba-aviation": "/images/iba/iba-aviation.webp",
-  "iba-bellini": "/images/iba/iba-bellini.webp",
+const supportedImageExtensions = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"]);
+
+const localRecipeImageDirectories = [
+  {
+    absolutePath: path.join(process.cwd(), "public/images/cocktails"),
+    publicPath: "/images/cocktails",
+  },
+  {
+    absolutePath: path.join(process.cwd(), "public/image/cocktails"),
+    publicPath: "/image/cocktails",
+  },
+  {
+    absolutePath: path.join(process.cwd(), "public/images/iba"),
+    publicPath: "/images/iba",
+  },
+  {
+    absolutePath: path.join(process.cwd(), "public/image/iba"),
+    publicPath: "/image/iba",
+  },
+  {
+    absolutePath: path.join(process.cwd(), "public/images"),
+    publicPath: "/images",
+  },
+  {
+    absolutePath: path.join(process.cwd(), "public/image"),
+    publicPath: "/image",
+  },
+] as const;
+
+const localRecipeImageSlugAliases: Record<string, string[]> = {
+  "iba-bees-knees": ["iba-bee-s-knees"],
+  "iba-horses-neck": ["iba-horse-s-neck"],
+  "iba-iba-tiki": ["iba-tiki"],
+  "iba-tiki": ["iba-iba-tiki"],
 };
+
+function loadLocalRecipeImageMap() {
+  const imageMap: Record<string, string> = {};
+
+  for (const directory of localRecipeImageDirectories) {
+    if (!fs.existsSync(directory.absolutePath)) {
+      continue;
+    }
+
+    for (const entry of fs.readdirSync(directory.absolutePath, { withFileTypes: true })) {
+      if (!entry.isFile()) {
+        continue;
+      }
+
+      const extension = path.extname(entry.name).toLowerCase();
+
+      if (!supportedImageExtensions.has(extension)) {
+        continue;
+      }
+
+      const slug = entry.name.slice(0, -extension.length);
+
+      if (!imageMap[slug]) {
+        imageMap[slug] = `${directory.publicPath}/${entry.name}`;
+      }
+    }
+  }
+
+  return imageMap;
+}
+
+const localRecipeImageMap = loadLocalRecipeImageMap();
+
+function resolveLocalRecipeImageUrl(slug: string) {
+  const candidateSlugs = [slug, ...(localRecipeImageSlugAliases[slug] ?? [])];
+
+  for (const candidateSlug of candidateSlugs) {
+    const imageUrl = localRecipeImageMap[candidateSlug];
+
+    if (imageUrl) {
+      return imageUrl;
+    }
+  }
+
+  return null;
+}
 
 const techniqueKoMap: Record<string, string> = {
   STIR: "스터",
@@ -203,10 +280,14 @@ function createGeneratedCocktailImage(recipe: RecipeWithRelations, nameKo: strin
 }
 
 function resolveRecipeImageUrl(recipe: RecipeWithRelations, nameKo: string | null, nameEn: string | null) {
-  const localImageUrl = localRecipeImageMap[recipe.slug] ?? null;
+  const localImageUrl = resolveLocalRecipeImageUrl(recipe.slug);
 
   if (localImageUrl) {
     return localImageUrl;
+  }
+
+  if (recipe.imageUrl) {
+    return recipe.imageUrl;
   }
 
   return createGeneratedCocktailImage(recipe, nameKo, nameEn);

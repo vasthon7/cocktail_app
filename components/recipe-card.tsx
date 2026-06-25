@@ -63,9 +63,11 @@ export function RecipeCard({
             <div className="recipe-card-ingredients">
               {recipe.ingredients.map((ingredient) => (
                 <div key={`${recipe.slug}-${ingredient.orderIndex}`} className="recipe-ingredient-line">
-                  <strong><TranslatedInline ko={ingredient.name} en={ingredient.raw} /></strong>
+                  <strong className="recipe-ingredient-name">
+                    <TranslatedInline ko={ingredient.name} en={ingredient.raw} />
+                  </strong>
                   {ingredient.amountText || ingredient.unit ? (
-                    <span>
+                    <span className="recipe-ingredient-measure">
                       <MeasureInline amountText={ingredient.amountText} unit={ingredient.unit} />
                     </span>
                   ) : null}

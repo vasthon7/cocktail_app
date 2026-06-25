@@ -9,6 +9,7 @@
     "db:prepare": "prisma generate && prisma db push && npm run seed",
     "start": "next start",
     "lint": "next lint",
+    "generate:iba-images": "node scripts/generate-iba-images.mjs",
     "parse:rcp": "node scripts/parse-rcp.mjs",
     "build:dataset": "node scripts/build-korean-cert-dataset.mjs",
     "build:seed-preview": "node scripts/build-prisma-seed-preview.mjs",
